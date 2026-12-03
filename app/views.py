@@ -17,8 +17,9 @@ def products(request):
     return render(request, 'products.html',{'products':products})
 
 def gallery(request):
-    image=Gallery.objects.all()
-    return render(request, 'gallery.html', {'image': image})
+    image = Gallery.objects.all()
+    products = Product.objects.all()
+    return render(request, 'gallery.html', {'image': image, 'products': products})
 
 def contact(request):
     return render(request, 'contact.html')
