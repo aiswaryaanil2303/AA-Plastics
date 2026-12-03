@@ -3,8 +3,12 @@ from .models import Gallery,Product
 # Register your models here.
 
 
+class ProductAdmin(admin.ModelAdmin):
+    list_display = ('name', 'price')
+
+
 admin.site.register(Gallery)
-admin.site.register(Product)
+admin.site.register(Product, ProductAdmin)
 
 
 admin.site.site_header = "AA Plastics Admin"
