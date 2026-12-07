@@ -1,5 +1,6 @@
 """Django settings for A.A. Plastics corporate web application."""
 import os
+import shutil
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -12,6 +13,12 @@ SECRET_KEY = os.environ.get(
 DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() in ('1', 'true', 'yes')
 
 ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+if os.environ.get('VERCEL'):
+    ALLOWED_HOSTS.append('.vercel.app')
+    vercel_url = os.environ.get('VERCEL_URL')
+    if vercel_url:
+        ALLOWED_HOSTS.append(vercel_url)
+    CSRF_TRUSTED_ORIGINS = ['https://*.vercel.app']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -54,10 +61,17 @@ TEMPLATES = [
 WSGI_APPLICATION = 'aaplastics_site.wsgi.application'
 ASGI_APPLICATION = 'aaplastics_site.asgi.application'
 
+DB_PATH = BASE_DIR / 'db.sqlite3'
+if os.environ.get('VERCEL'):
+    tmp_db = Path('/tmp/db.sqlite3')
+    if not tmp_db.exists() and DB_PATH.exists():
+        shutil.copy2(DB_PATH, tmp_db)
+    DB_PATH = tmp_db
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'NAME': DB_PATH,
     }
 }
 

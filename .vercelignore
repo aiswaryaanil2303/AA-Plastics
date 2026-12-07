@@ -1,0 +1,12 @@
+.git
+.aistudio
+.venv
+venv
+node_modules
+dist
+design
+staticfiles
+public/assets/aistudio
+*.log
+__pycache__
+*.py[cod]
