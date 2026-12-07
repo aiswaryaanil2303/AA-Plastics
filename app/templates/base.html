@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}AA Plastics{% endblock %}</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{% static 'css/output.css' %}">
+
+  <!-- AOS -->
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Roboto:wght@300;400&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- fevicon -->
+  <link rel="icon" type="image/png" href="{% static 'images/logo.png' %}">
+
+</head>
+
+
+<style>
+  /* Full screen loader wrapper */
+  #loader {
+    position: fixed;
+    inset: 0;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+  }
+
+  /* ========== Uiverse.io Loader (bociKond) ========== */
+  .loader {
+    width: 44.8px;
+    height: 44.8px;
+    color: #cd1e1e;
+    /* Change this to match your theme */
+    position: relative;
+    background: radial-gradient(11.2px, currentColor 94%, #0000);
+    margin-top: 15px;
+    /* space below logo */
+  }
+
+  .loader:before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: radial-gradient(10.08px at bottom right, #0000 94%, currentColor) top left,
+      radial-gradient(10.08px at bottom left, #0000 94%, currentColor) top right,
+      radial-gradient(10.08px at top right, #0000 94%, currentColor) bottom left,
+      radial-gradient(10.08px at top left, #0000 94%, currentColor) bottom right;
+    background-size: 22.4px 22.4px;
+    background-repeat: no-repeat;
+    animation: loader 1.5s infinite cubic-bezier(0.3, 1, 0, 1);
+  }
+
+  @keyframes loader {
+    33% {
+      inset: -11.2px;
+      transform: rotate(0deg);
+    }
+
+    66% {
+      inset: -11.2px;
+      transform: rotate(90deg);
+    }
+
+    100% {
+      inset: 0;
+      transform: rotate(90deg);
+    }
+  }
+</style>
+
+<style>
+  body {
+    font-family: 'Poppins', 'Roboto', sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+</style>
+
+<body class="bg-white text-black overflow-x-hidden">
+
+
+  <!-- loader  -->
+
+  <div id="loader">
+    <!-- Logo -->
+    <img src="{% static 'images/logo.png' %}" alt="Logo" style="width:120px;">
+    <!-- Custom Loader -->
+    <div class="loader"></div>
+  </div>
+
+
+
+  <!-- Navbar -->
+  <header id="navbar"
+    class="fixed top-0 left-0 w-full z-50 bg-white/70 text-black shadow-md transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 flex items-center justify-between py-4">
+
+      <!-- Left Nav -->
+      <nav class="hidden md:flex space-x-6">
+        <a href="{% url 'home' %}" class="hover:text-red-400 transition">Home</a>
+        <a href="{% url 'about' %}" class="hover:text-red-400 transition">About</a>
+        <a href="{% url 'services' %}" class="hover:text-red-400 transition">Services</a>
+      </nav>
+
+      <!-- Logo -->
+      <a href="{% url 'home' %}" class="flex-shrink-0">
+        <img src="{% static 'images/logo.png' %}" class="h-16" alt="AA Plastics Logo" />
+      </a>
+
+      <!-- Right Nav -->
+      <nav class="hidden md:flex space-x-6">
+        <a href="{% url 'products' %}" class="hover:text-red-400 transition">Products</a>
+        <a href="{% url 'gallery' %}" class="hover:text-red-400 transition">Gallery</a>
+        <a href="{% url 'contact' %}" class="hover:text-red-400 transition">Contact</a>
+      </nav>
+
+      <!-- Mobile Toggle -->
+      <div class="md:hidden">
+        <button id="mobile-btn">
+          <i id="hamburger-icon" class="fas fa-bars text-black text-3xl transition"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-in Mobile Menu -->
+  <!-- Slide-in Mobile Menu -->
+  <div id="mobile-menu"
+    class="fixed top-0 right-0 h-full w-64 bg-black text-white z-[999] transform translate-x-full transition-transform duration-500 ease-in-out md:hidden flex flex-col pt-10 space-y-6 px-6">
+
+    <!-- Close Button -->
+    <button id="close-btn" class="absolute top-8 right-4 text-white text-2xl hover:text-red-400 transition">
+      <i class="fas fa-times"></i>
+    </button>
+
+    <a href="{% url 'home' %}" class="hover:text-red-400 text-lg mt-10">Home</a>
+    <a href="{% url 'about' %}" class="hover:text-red-400 text-lg">About</a>
+    <a href="{% url 'services' %}" class="hover:text-red-400 text-lg">Services</a>
+    <a href="{% url 'products' %}" class="hover:text-red-400 text-lg">Products</a>
+    <a href="{% url 'gallery' %}" class="hover:text-red-400 text-lg">Gallery</a>
+    <a href="{% url 'contact' %}" class="hover:text-red-400 text-lg">Contact</a>
+  </div>
+
+
+  <!-- Floating Buttons -->
+  <div class="fixed bottom-6 right-6 flex flex-col items-end gap-4 z-50" data-aos="slide-up" data-aos-duration="500">
+    <!-- WhatsApp -->
+    <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer"
+      class="bg-green-500 text-white rounded-2xl p-4 shadow-lg hover:bg-green-600 transition animate-pulse">
+      <i class="fab fa-whatsapp text-xl"></i>
+    </a>
+
+    <!-- Call -->
+    <a href="tel:+919876543210"
+      class="bg-blue-500 text-white rounded-2xl p-4 shadow-lg hover:bg-blue-600 transition animate-pulse">
+      <i class="fas fa-phone-alt text-xl"></i>
+    </a>
+  </div>
+
+  <!-- Main Content -->
+  {% block content %}
+  {% endblock %}
+
+  <!-- Footer -->
+  <footer class="bg-gray-900  text-white">
+    <div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
+      <div class="space-y-4">
+        <img src="{% static 'images/logo.png' %}" alt="Logo" class="h-16">
+        <p class="text-sm text-gray-400">Delivering quality products and services with excellence and innovation.</p>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li><a href="{% url 'home' %}" class="hover:text-red-400">Home</a></li>
+          <li><a href="{% url 'about' %}" class="hover:text-red-400">About</a></li>
+          <li><a href="{% url 'services' %}" class="hover:text-red-400">Services</a></li>
+          <li><a href="{% url 'products' %}" class="hover:text-red-400">Products</a></li>
+          <li><a href="{% url 'gallery' %}" class="hover:text-red-400">Gallery</a></li>
+          <li><a href="{% url 'contact' %}" class="hover:text-red-400">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Contact</h3>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li>Phone: <a href="tel:+1234567890" class="hover:text-red-400">+91 8111863109</a></li>
+          <li>A.A PLASTICS , PIPELINE ROAD, AVANAVANCHERY P.O, ATTINGAL , TRIVANDRUM , KERALA
+            PIN:695101</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-lg font-semibold mb-4">Follow Us</h3>
+        <div class="flex space-x-4 text-gray-400 text-2xl">
+          <a href="#" class="hover:text-red-400"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="hover:text-red-400"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-700 mt-10">
+      <div
+        class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center text-sm text-gray-500">
+        <p>&copy; 2025 AA Plastics. All rights reserved.</p>
+        <p>Designed by <a href="https://inspirezesttechnologies.com/" target="_blank" class="text-gray-200">InspireZest
+            Technologies Pvt
+            Ltd</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- AOS -->
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1200,        // Animation duration (ms)
+      once: true,           // Animate every time you scroll up/down
+      offset: 200,           // Distance (px) before element triggers
+      easing: 'ease-in-out', // Smooth easing effect
+      mirror: true,          // Animates elements when scrolling back
+      anchorPlacement: 'top-bottom', // Defines where animation starts
+    });
+  </script>
+
+  <!-- Scroll Navbar & Mobile Menu Slide -->
+  <script>
+    const navbar = document.getElementById('navbar');
+    const hamburgerIcon = document.getElementById('hamburger-icon');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileBtn = document.getElementById('mobile-btn');
+
+
+
+    // Slide-in Mobile Menu Toggle
+    let isOpen = false;
+    mobileBtn.addEventListener('click', () => {
+      isOpen = !isOpen;
+      if (isOpen) {
+        mobileMenu.classList.remove('translate-x-full');
+        mobileMenu.classList.add('translate-x-0');
+      } else {
+        mobileMenu.classList.add('translate-x-full');
+        mobileMenu.classList.remove('translate-x-0');
+      }
+    });
+
+
+    // Close button inside mobile menu
+    const closeBtn = document.getElementById('close-btn');
+
+    closeBtn.addEventListener('click', () => {
+      mobileMenu.classList.add('translate-x-full');
+      mobileMenu.classList.remove('translate-x-0');
+      isOpen = false;
+    });
+
+  </script>
+
+
+  <script>
+    // Hide loader once page fully loads
+    window.addEventListener("load", function () {
+      document.getElementById("loader").style.display = "none";
+      document.getElementById("content").classList.remove("d-none");
+    });
+  </script>
+
+
+</body>
+
+</html>
