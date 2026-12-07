@@ -1,0 +1,276 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About Us — A.A. Plastics Factory | Attingal, Kerala{% endblock %}
+{% block body_attrs %}data-active-page="about"{% endblock %}
+
+{% block body %}
+<div class="min-h-screen flex flex-col bg-pgp-bg text-pgp-ink">
+  {% include 'partials/header.html' %}
+
+  <main class="flex-1">
+    <!-- 1. ABOUT HERO BANNER -->
+    <section class="relative -mt-4 pt-4 bg-pgp-darker text-white overflow-hidden min-h-[380px] py-20 md:py-28 flex flex-col justify-center items-center">
+      <div aria-hidden="true" class="absolute inset-0 overflow-hidden">
+        <img
+          src="{% static 'images/plastic_blow_molding_line_1796464280044.jpg' %}"
+          alt="A.A. Plastics Factory automated blow molding production floor"
+          class="w-full h-full object-cover opacity-40"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#232222]/75 via-[#232222]/55 to-[#232222]/90"></div>
+      </div>
+
+      <div class="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col items-center text-center gap-5">
+        <span class="font-mono text-xs uppercase tracking-widest text-[#F2F1EF]/85">
+          A.A. Plastics Factory
+        </span>
+
+        <h1 class="font-serif font-normal text-5xl sm:text-6xl lg:text-[72px] leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
+          About Us
+        </h1>
+
+        <p class="font-mono text-xs sm:text-sm uppercase tracking-widest text-[#F2F1EF]/90">
+          A.A. Plastics — Crafted for Brands. Trusted for Quality.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. OUR STORY & HERITAGE -->
+    <section class="bg-white border-b border-pgp-border">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+          <div class="lg:col-span-6 flex flex-col justify-center gap-6">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-px bg-pgp-orange" aria-hidden="true"></span>
+              <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
+                A.A. Plastics Factory
+              </span>
+            </div>
+
+            <h2 class="font-serif font-normal text-4xl sm:text-5xl text-pgp-ink leading-tight">
+              Crafted for Brands.
+              <br />
+              Trusted for Quality.
+            </h2>
+
+            <div class="flex flex-col gap-4 text-base text-pgp-muted leading-relaxed max-w-2xl">
+              <p>
+                Established in 2005, A.A. Plastics has been a trusted name in the plastic
+                manufacturing industry for nearly two decades. From day one, our journey has been
+                marked by exceptional service, unwavering quality, and the incredible support of our
+                valued customers — our extended brotherhood.
+              </p>
+              <p>
+                Our growth has been nothing short of phenomenal. Like a silkworm transforming into a
+                magnificent butterfly, we have evolved from a humble beginning into a prominent
+                force in the industry. The golden key to our success lies in our commitment to
+                flexibility in customization, consistency in quality, and on-time delivery — every
+                time.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 py-5 border-y border-pgp-border max-w-2xl">
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-pgp-orange">01.</div>
+                <div class="font-serif text-lg text-pgp-ink mt-0.5">Flexibility in Customization</div>
+              </div>
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-pgp-orange">02.</div>
+                <div class="font-serif text-lg text-pgp-ink mt-0.5">Consistency in Quality</div>
+              </div>
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-pgp-orange">03.</div>
+                <div class="font-serif text-lg text-pgp-ink mt-0.5">On-Time Delivery — Every Time</div>
+              </div>
+            </div>
+
+            <p class="font-serif italic text-xl text-pgp-ink">
+              A.A. Plastics — Crafted for Brands. Trusted for Quality.
+            </p>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="h-full min-h-[380px] rounded-2xl overflow-hidden border border-pgp-border bg-pgp-dark">
+              <img
+                src="{% static 'images/pet_bottle_conveyor_dark_1796464279557.jpg' %}"
+                alt="Crystal-clear food-grade bottles on the A.A. Plastics Factory automated conveyor"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. OUR VISION & MISSION -->
+    <section class="bg-pgp-soft border-b border-pgp-border py-20">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
+              Purpose &amp; Direction
+            </span>
+            <h2 class="font-serif font-normal text-3xl sm:text-5xl text-pgp-ink mt-1">
+              Our Vision &amp; Mission
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-pgp-muted max-w-md leading-relaxed">
+            Guided by innovation, state-of-the-art technology, and customer-first values since 2005.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="bg-white border border-pgp-border rounded-2xl p-8 flex flex-col gap-4 border-t-4 border-t-pgp-orange">
+            <div class="font-mono text-xs uppercase tracking-wider text-pgp-muted">
+              <span class="text-pgp-orange font-medium">01.</span> Vision Statement
+            </div>
+            <h3 class="font-serif font-normal text-3xl text-pgp-ink">
+              Our Vision
+            </h3>
+            <p class="text-base text-pgp-muted leading-relaxed">
+              To be the most innovative and trusted plastic manufacturing brand in India, delivering
+              premium-quality solutions that meet evolving market needs and exceed customer
+              expectations.
+            </p>
+          </article>
+
+          <article class="bg-white border border-pgp-border rounded-2xl p-8 flex flex-col gap-4 border-t-4 border-t-pgp-dark">
+            <div class="font-mono text-xs uppercase tracking-wider text-pgp-muted">
+              <span class="text-pgp-orange font-medium">02.</span> Mission Statement
+            </div>
+            <h3 class="font-serif font-normal text-3xl text-pgp-ink">
+              Our Mission
+            </h3>
+            <p class="text-base text-pgp-muted leading-relaxed">
+              To empower brands with customized, sustainable, and high-quality plastic packaging
+              solutions, driven by innovation, state-of-the-art technology, and customer-first
+              values.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OUR JOURNEY -->
+    <section class="bg-white border-b border-pgp-border py-20">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
+              Milestones
+            </span>
+            <h2 class="font-serif font-normal text-3xl sm:text-5xl text-pgp-ink mt-1">
+              Our Journey
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-pgp-muted max-w-md leading-relaxed">
+            From humble beginnings to industry leadership — we’ve come a long way.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {% for step in journey_steps %}
+          <article class="bg-pgp-soft border border-pgp-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+            <div class="flex flex-col gap-3">
+              <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange tabular-nums">
+                {{ step.number }}
+              </span>
+              <h3 class="font-serif font-normal text-2xl text-pgp-ink">
+                {{ step.title }}
+              </h3>
+              <p class="text-sm text-pgp-muted leading-relaxed">
+                {{ step.description }}
+              </p>
+            </div>
+            <div class="w-10 h-0.5 bg-pgp-orange/60" aria-hidden="true"></div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OUR SUSTAINABILITY PROMISE -->
+    <section class="bg-pgp-soft border-b border-pgp-border py-20">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
+              Responsible Packaging
+            </span>
+            <h2 class="font-serif font-normal text-3xl sm:text-5xl text-pgp-ink mt-1">
+              Our Sustainability Promise
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-pgp-muted max-w-lg leading-relaxed">
+            At A.A. Plastics, we believe great packaging doesn’t have to come at the cost of the
+            planet.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {% for pillar in sustainability_pillars %}
+          <article class="bg-white border border-pgp-border rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-12">
+            <div class="sm:col-span-5 h-56 sm:h-auto bg-pgp-dark overflow-hidden">
+              <img
+                src="{% static pillar.static_img %}"
+                alt="{{ pillar.alt }}"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="sm:col-span-7 p-6 sm:p-8 flex flex-col justify-center gap-3">
+              <div class="font-mono text-xs text-pgp-muted">
+                <span class="text-pgp-orange font-medium">{{ pillar.number }}</span>
+                <span>{{ pillar.kicker }}</span>
+              </div>
+              <h3 class="font-serif font-normal text-2xl sm:text-3xl text-pgp-ink">
+                {{ pillar.title }}
+              </h3>
+              <p class="text-sm text-pgp-muted leading-relaxed">
+                {{ pillar.description }}
+              </p>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CALL TO ACTION -->
+    <section class="bg-white py-16">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
+            Partner With Us
+          </span>
+          <h2 class="font-serif font-normal text-3xl sm:text-4xl text-pgp-ink">
+            Ready to craft packaging that elevates your brand?
+          </h2>
+          <p class="text-sm sm:text-base text-pgp-muted leading-relaxed">
+            Connect with our Attingal manufacturing desk for custom molds, PET &amp; HDPE samples,
+            and bulk dispatch schedules.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href="{% url 'core:home' %}#contact"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors whitespace-nowrap"
+          >
+            <span>Get Free Quote</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+            </svg>
+          </a>
+          <a
+            href="{% url 'core:home' %}#products"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-pgp-border bg-white text-pgp-ink text-xs font-medium uppercase tracking-wider hover:border-pgp-ink transition-colors whitespace-nowrap"
+          >
+            <span>Explore Products</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {% include 'partials/footer.html' %}
+</div>
+{% endblock %}

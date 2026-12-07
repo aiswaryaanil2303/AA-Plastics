@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-pgp-bg: #F2F1EF;
+  --color-pgp-soft: #E9E7E4;
+  --color-pgp-dark: #232222;
+  --color-pgp-darker: #232222;
+  --color-pgp-ink: #232222;
+  --color-pgp-muted: #5C5957;
+  --color-pgp-border: #DCD9D4;
+  --color-pgp-orange: #9C2327;
+  --color-pgp-orange-dark: #7A1A1D;
+  --color-pgp-accent: #9C2327;
+
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 112px;
+  }
+
+  :focus-visible {
+    outline: 2px solid #9C2327;
+    outline-offset: 2px;
+  }
+}
+
+.pgp-nav-link {
+  position: relative;
+}
+
+.pgp-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background-color: #9C2327;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pgp-nav-link:hover::after,
+.pgp-nav-link[aria-current="page"]::after {
+  width: 100%;
+}
+
+@keyframes heroKenBurnsA {
+  0% {
+    transform: scale(1.02) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes heroKenBurnsB {
+  0% {
+    transform: scale(1.08) translate3d(1.2%, -0.5%, 0);
+  }
+  100% {
+    transform: scale(1.01) translate3d(-0.6%, 0.8%, 0);
+  }
+}
+
+.hero-reel-a {
+  animation: heroKenBurnsA 12s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-reel-b {
+  animation: heroKenBurnsB 12s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-reel-paused {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-reel-a,
+  .hero-reel-b {
+    animation: none !important;
+    transform: none !important;
+  }
+  .pgp-nav-link::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,59 @@
+<header
+  id="pgp-header"
+  class="sticky top-0 z-40 transition-all duration-300 rounded-b-2xl bg-white shadow-[0_6px_24px_-8px_rgba(0,0,0,0.25)]"
+>
+  <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+    <div class="h-20 md:h-24 flex items-center justify-between gap-8">
+      <a
+        href="{% url 'core:home' %}"
+        aria-label="A.A. Plastics Home"
+        class="flex items-center shrink-0 transition-transform duration-300 hover:scale-[1.02]"
+      >
+        {% include 'partials/brand_logo.html' with variant='light' %}
+      </a>
+
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-8 xl:gap-12 text-base font-medium text-pgp-ink">
+        <a href="{% url 'core:home' %}" data-section="top" class="pgp-nav-link whitespace-nowrap shrink-0 transition-colors hover:text-pgp-orange">Home</a>
+        <a href="{% url 'core:about' %}" data-section="about" class="pgp-nav-link whitespace-nowrap shrink-0 transition-colors hover:text-pgp-orange">About</a>
+        <a href="{% url 'core:home' %}#services" data-section="services" class="pgp-nav-link whitespace-nowrap shrink-0 transition-colors hover:text-pgp-orange">Services</a>
+        <a href="{% url 'core:products' %}" data-section="products" class="pgp-nav-link whitespace-nowrap shrink-0 transition-colors hover:text-pgp-orange">Products</a>
+        <a href="{% url 'core:home' %}#gallery" data-section="gallery" class="pgp-nav-link whitespace-nowrap shrink-0 transition-colors hover:text-pgp-orange">Gallery</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a
+          href="{% url 'core:home' %}#contact"
+          class="inline-flex items-center justify-center px-7 py-3 rounded-full bg-pgp-dark text-white text-[13px] font-semibold uppercase tracking-wider hover:bg-pgp-orange transition-colors whitespace-nowrap shrink-0"
+        >
+          Contact
+        </a>
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          aria-controls="pgp-mobile-drawer"
+          class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-pgp-border text-pgp-ink hover:border-pgp-ink transition-colors"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pgp-mobile-drawer" class="hidden lg:hidden border-t border-pgp-border bg-white px-4 py-4 rounded-b-2xl">
+    <nav aria-label="Mobile Primary" class="flex flex-col gap-1 text-base font-medium">
+      <a href="{% url 'core:home' %}" data-section="top" class="mobile-nav-link px-3 py-2.5 rounded-lg transition-colors text-pgp-ink hover:bg-pgp-soft">Home</a>
+      <a href="{% url 'core:about' %}" data-section="about" class="mobile-nav-link px-3 py-2.5 rounded-lg transition-colors text-pgp-ink hover:bg-pgp-soft">About</a>
+      <a href="{% url 'core:home' %}#services" data-section="services" class="mobile-nav-link px-3 py-2.5 rounded-lg transition-colors text-pgp-ink hover:bg-pgp-soft">Services</a>
+      <a href="{% url 'core:products' %}" data-section="products" class="mobile-nav-link px-3 py-2.5 rounded-lg transition-colors text-pgp-ink hover:bg-pgp-soft">Products</a>
+      <a href="{% url 'core:home' %}#gallery" data-section="gallery" class="mobile-nav-link px-3 py-2.5 rounded-lg transition-colors text-pgp-ink hover:bg-pgp-soft">Gallery</a>
+      <a href="{% url 'core:home' %}#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg text-pgp-ink hover:bg-pgp-soft transition-colors">Contact</a>
+    </nav>
+  </div>
+</header>

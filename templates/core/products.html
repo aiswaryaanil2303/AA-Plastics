@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Products — A.A. Plastics | PET &amp; HDPE Bottle Catalog{% endblock %}
+{% block body_attrs %}data-active-page="products"{% endblock %}
+
+{% block body %}
+<div class="min-h-screen flex flex-col bg-pgp-bg text-pgp-ink">
+  {% include 'partials/header.html' %}
+
+  <main class="flex-1">
+    <!-- 1. PRODUCTS HERO BANNER -->
+    <section class="relative -mt-4 pt-4 bg-pgp-darker text-white overflow-hidden min-h-[340px] py-20 md:py-24 flex flex-col justify-center items-center">
+      <div aria-hidden="true" class="absolute inset-0 overflow-hidden">
+        <img
+          src="{% static 'images/pet_bottle_conveyor_dark_1796464279557.jpg' %}"
+          alt="A.A. Plastics PET and HDPE bottle production line"
+          class="w-full h-full object-cover opacity-40"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#232222]/75 via-[#232222]/55 to-[#232222]/90"></div>
+      </div>
+
+      <div class="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col items-center text-center gap-5">
+        <span class="font-mono text-xs uppercase tracking-widest text-[#F2F1EF]/85">
+          Product Range · {{ total_products_count }} Molded Designs
+        </span>
+
+        <h1 class="font-serif font-normal text-5xl sm:text-6xl lg:text-[72px] leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
+          Our Signature Bottles
+        </h1>
+
+        <p class="text-sm sm:text-base text-[#F2F1EF]/90 max-w-2xl leading-relaxed">
+          Precision-molded PET and HDPE bottles crafted for beverages, edible oils, home care,
+          cosmetics, and custom brand packaging.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. FULL PRODUCT CATALOG GRID -->
+    <section class="bg-white border-b border-pgp-border py-16 md:py-20">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-6 border-b border-pgp-border">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
+              Official Catalog
+            </span>
+            <h2 class="font-serif font-normal text-3xl sm:text-4xl text-pgp-ink mt-1">
+              Explore All Bottles
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by resin type">
+            <button
+              type="button"
+              data-category="all"
+              aria-pressed="true"
+              class="product-filter-btn px-5 py-2 rounded-full text-xs font-mono transition-colors cursor-pointer whitespace-nowrap bg-pgp-dark text-white"
+            >
+              All ({{ total_products_count }})
+            </button>
+            <button
+              type="button"
+              data-category="pet"
+              aria-pressed="false"
+              class="product-filter-btn px-5 py-2 rounded-full text-xs font-mono transition-colors cursor-pointer whitespace-nowrap border border-pgp-border bg-white text-pgp-ink hover:border-pgp-ink"
+            >
+              PET
+            </button>
+            <button
+              type="button"
+              data-category="hdpe"
+              aria-pressed="false"
+              class="product-filter-btn px-5 py-2 rounded-full text-xs font-mono transition-colors cursor-pointer whitespace-nowrap border border-pgp-border bg-white text-pgp-ink hover:border-pgp-ink"
+            >
+              HDPE
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {% for product in products %}
+          <article
+            data-category="{{ product.category }}"
+            data-name="{{ product.name }}"
+            data-category-label="{{ product.category_label }}"
+            data-img="{{ product.resolved_img }}"
+            data-summary="{{ product.summary }}"
+            data-capacities="{{ product.capacities }}"
+            data-neck-finish="{{ product.neck_finish }}"
+            data-resin-grade="{{ product.resin_grade }}"
+            data-lead-time="{{ product.lead_time }}"
+            class="product-card bg-pgp-soft border border-pgp-border rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:shadow-[0_22px_44px_-16px_rgba(22,21,20,0.14)] hover:border-pgp-orange/40"
+          >
+            <button type="button" class="product-card-trigger text-left flex flex-col h-full w-full cursor-pointer group">
+              <div class="aspect-[3/2] w-full bg-white overflow-hidden">
+                <img
+                  src="{{ product.resolved_img }}"
+                  alt="{{ product.name }}"
+                  loading="lazy"
+                  class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+                />
+              </div>
+
+              <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="font-mono text-[11px] uppercase tracking-wider text-pgp-orange font-medium">
+                      {{ product.category_label }}
+                    </span>
+                    <span class="font-mono text-[11px] text-pgp-muted tabular-nums">
+                      {{ product.capacities }}
+                    </span>
+                  </div>
+                  <h3 class="font-serif font-normal text-xl text-pgp-ink group-hover:text-pgp-orange transition-colors leading-snug">
+                    {{ product.name }}
+                  </h3>
+                  <p class="text-xs text-pgp-muted leading-relaxed">
+                    {{ product.summary }}
+                  </p>
+                </div>
+
+                <div class="pt-3 border-t border-pgp-border flex items-center justify-between gap-2 text-xs font-mono text-pgp-ink">
+                  <span>{{ product.neck_finish }}</span>
+                  <span class="text-pgp-orange group-hover:translate-x-0.5 transition-transform">View Specs →</span>
+                </div>
+              </div>
+            </button>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% include 'partials/bottle_modal.html' %}
+    </section>
+
+    <!-- 3. CUSTOM MOLDING CTA -->
+    <section class="bg-pgp-soft py-16">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
+            Custom Tooling &amp; Bulk Orders
+          </span>
+          <h2 class="font-serif font-normal text-3xl sm:text-4xl text-pgp-ink">
+            Need custom bottle weights, colour tints, or brand embossing?
+          </h2>
+          <p class="text-sm sm:text-base text-pgp-muted leading-relaxed">
+            Our Attingal manufacturing facility supports custom blow molds, resin grade matching,
+            and scheduled bulk deliveries across India.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href="{% url 'core:home' %}#contact"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors whitespace-nowrap"
+          >
+            <span>Request Custom Quote</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+            </svg>
+          </a>
+          <a
+            href="{% url 'core:about' %}"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-pgp-border bg-white text-pgp-ink text-xs font-medium uppercase tracking-wider hover:border-pgp-ink transition-colors whitespace-nowrap"
+          >
+            <span>About Us</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  {% include 'partials/footer.html' %}
+</div>
+{% endblock %}

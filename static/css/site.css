@@ -1,0 +1,63 @@
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 112px;
+}
+
+:focus-visible {
+  outline: 2px solid #9C2327;
+  outline-offset: 2px;
+}
+
+.pgp-nav-link {
+  position: relative;
+}
+
+.pgp-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background-color: #9C2327;
+  transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pgp-nav-link:hover::after,
+.pgp-nav-link[aria-current="page"]::after {
+  width: 100%;
+}
+
+.accordion-panel {
+  flex-basis: 0;
+  transition: flex-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.accordion-panel-img {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-panel-scrim {
+  transition: background 0.6s ease;
+}
+
+.accordion-vertical-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pgp-nav-link::after,
+  .accordion-panel,
+  .accordion-panel-img,
+  .accordion-panel-scrim {
+    transition: none !important;
+  }
+}

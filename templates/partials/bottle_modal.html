@@ -1,0 +1,79 @@
+<!-- Bottle Technical Spec Modal -->
+<div
+  id="bottle-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="bottle-modal-title"
+  class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4"
+>
+  <div class="bg-white border border-pgp-border rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+    <div class="flex items-center justify-between px-6 py-4 border-b border-pgp-border bg-pgp-soft">
+      <div class="flex items-center gap-2 text-xs font-mono text-pgp-muted">
+        <span id="bottle-modal-category" class="text-pgp-orange font-medium"></span>
+        <span aria-hidden="true">·</span>
+        <span>Specification Sheet</span>
+      </div>
+      <button
+        id="bottle-modal-close"
+        type="button"
+        aria-label="Close specification sheet"
+        class="w-8 h-8 rounded-full border border-pgp-border bg-white flex items-center justify-center text-pgp-ink hover:border-pgp-ink transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="p-6 flex flex-col gap-5">
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+        <div class="sm:col-span-5 aspect-[3/2] rounded-xl bg-pgp-soft border border-pgp-border overflow-hidden">
+          <img id="bottle-modal-img" src="" alt="" class="w-full h-full object-cover" />
+        </div>
+        <div class="sm:col-span-7 flex flex-col gap-2">
+          <h3 id="bottle-modal-title" class="font-serif font-normal text-2xl text-pgp-ink"></h3>
+          <p id="bottle-modal-summary" class="text-sm text-pgp-muted leading-relaxed"></p>
+        </div>
+      </div>
+
+      <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-pgp-border text-xs">
+        <div class="bg-pgp-soft rounded-xl p-3">
+          <dt class="font-mono uppercase tracking-wider text-pgp-muted">Capacities</dt>
+          <dd id="bottle-modal-capacities" class="text-pgp-ink font-medium mt-1 tabular-nums"></dd>
+        </div>
+        <div class="bg-pgp-soft rounded-xl p-3">
+          <dt class="font-mono uppercase tracking-wider text-pgp-muted">Neck Finish</dt>
+          <dd id="bottle-modal-neck" class="text-pgp-ink font-medium mt-1 tabular-nums"></dd>
+        </div>
+        <div class="bg-pgp-soft rounded-xl p-3">
+          <dt class="font-mono uppercase tracking-wider text-pgp-muted">Resin Compliance</dt>
+          <dd id="bottle-modal-resin" class="text-pgp-ink font-medium mt-1"></dd>
+        </div>
+        <div class="bg-pgp-soft rounded-xl p-3">
+          <dt class="font-mono uppercase tracking-wider text-pgp-muted">Dispatch Lead Time</dt>
+          <dd id="bottle-modal-lead" class="text-pgp-ink font-medium mt-1 tabular-nums"></dd>
+        </div>
+      </dl>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button
+          id="bottle-modal-cancel"
+          type="button"
+          class="px-4 py-2.5 rounded-full border border-pgp-border text-xs font-mono text-pgp-ink hover:border-pgp-ink transition-colors cursor-pointer"
+        >
+          Close
+        </button>
+        <button
+          id="bottle-modal-request"
+          type="button"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors cursor-pointer whitespace-nowrap"
+        >
+          <span>Request Sample</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,6 @@
+{
+  "name": "A.A. Plastics",
+  "description": "Food-grade PET & HDPE containers engineered by precision and molded to perfection in Attingal, Kerala.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

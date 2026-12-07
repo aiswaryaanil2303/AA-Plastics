@@ -1,0 +1,646 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A.A. Plastics — Molded to Perfection | Attingal, Kerala</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pgp: {
+              bg: '#FFFFFF',
+              soft: '#F8F7F4',
+              dark: '#161514',
+              darker: '#0E0D0C',
+              ink: '#222222',
+              muted: '#5C5A56',
+              border: '#E5E2DC',
+              orange: '#C2410C',
+              orangeDark: '#9A3412'
+            }
+          },
+          fontFamily: {
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .pgp-header {
+      transition: box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+    .pgp-header.is-scrolled {
+      background-color: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 8px 28px -10px rgba(22, 21, 20, 0.12);
+    }
+    .pgp-nav-link {
+      position: relative;
+    }
+    .pgp-nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0%;
+      height: 2px;
+      background-color: #E85D22;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pgp-nav-link:hover::after,
+    .pgp-nav-link[aria-current="page"]::after {
+      width: 100%;
+    }
+    .preserve-3d {
+      transform-style: preserve-3d;
+    }
+    .tilt-card {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .tilt-card:hover {
+      box-shadow: 0 22px 44px -16px rgba(22, 21, 20, 0.14);
+    }
+  </style>
+</head>
+<body class="bg-pgp-bg text-pgp-ink font-sans antialiased">
+
+  <div class="min-h-screen flex flex-col">
+
+    <!-- PGP-Style Clean White Header with Utility Strip & Animated Underline Nav -->
+    <header id="pgp-header" class="pgp-header sticky top-0 z-40 bg-white border-b border-pgp-border">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-8">
+        <!-- Top Utility Row -->
+        <div class="hidden md:flex items-center justify-end gap-6 py-2 border-b border-pgp-border/60 text-xs text-pgp-muted">
+          <span class="font-mono">Attingal, Kerala · Est. 2005</span>
+          <a href="#faq" class="hover:text-pgp-ink transition-colors">FAQs</a>
+          <a href="#bottles" class="hover:text-pgp-ink transition-colors">Lineup</a>
+          <a href="#contact" class="hover:text-pgp-ink transition-colors">+91 8111863109</a>
+        </div>
+
+        <!-- Main Nav Row -->
+        <div class="h-16 flex items-center justify-between gap-6">
+          <a href="#top" class="flex items-center gap-3 shrink-0 transition-transform duration-300 hover:scale-[1.03]">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq2NFhPmhuVUXLwdSJyXQZk1_HDhwrDAlgfgN0zNj00eZlYuSQ4JUHPAXm6gSLZQzjiQC6A49PQwEkWfsfidtNbnSHJtavTg0HYG7XfVEDYybGyYB9YQLqkXPa7XVNEgdIgnq13SgMGD6FFz5fITb-VydE0s9IjIG7HTMo9UH37w4venjdxiTxv0_T84n1hhPxxCZiVK9kID3LBH2SteIc0itgGMIBCaeXFrwEQ8bzBnmOXOUbtxMse5Ks" alt="A.A. Plastics" class="h-11 w-auto object-contain mix-blend-multiply" data-stitch-original-src="01aa21f161ed9df9===../../uploads/image-7d7ece.png">
+          </a>
+
+          <nav aria-label="Primary" class="hidden lg:flex items-center gap-8 text-sm font-medium text-pgp-ink">
+            <a href="#top" aria-current="page" class="pgp-nav-link text-pgp-orange font-semibold whitespace-nowrap">Home</a>
+            <a href="#sectors" class="pgp-nav-link hover:text-pgp-orange transition-colors whitespace-nowrap">Industries</a>
+            <a href="#services" class="pgp-nav-link hover:text-pgp-orange transition-colors whitespace-nowrap">Services</a>
+            <a href="#bottles" class="pgp-nav-link hover:text-pgp-orange transition-colors whitespace-nowrap">Products</a>
+            <a href="#faq" class="pgp-nav-link hover:text-pgp-orange transition-colors whitespace-nowrap">About &amp; FAQ</a>
+          </nav>
+
+          <div class="flex items-center gap-3">
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-pgp-dark text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange transition-colors whitespace-nowrap">
+              <span>Contact Us</span>
+              <span class="w-2 h-2 rounded-full bg-pgp-orange"></span>
+            </a>
+            <button id="pgp-mobile-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-pgp-border text-pgp-ink">
+              <span class="material-symbols-outlined text-xl" aria-hidden="true">menu</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Drawer -->
+      <div id="pgp-mobile-drawer" class="hidden lg:hidden border-t border-pgp-border bg-white px-4 py-4">
+        <nav aria-label="Mobile Primary" class="flex flex-col gap-1 text-sm font-medium">
+          <a href="#top" class="px-3 py-2 rounded-lg bg-orange-50 text-pgp-orange font-semibold">Home</a>
+          <a href="#sectors" class="px-3 py-2 rounded-lg text-pgp-ink hover:bg-pgp-soft">Industries</a>
+          <a href="#services" class="px-3 py-2 rounded-lg text-pgp-ink hover:bg-pgp-soft">Services</a>
+          <a href="#bottles" class="px-3 py-2 rounded-lg text-pgp-ink hover:bg-pgp-soft">Products</a>
+          <a href="#faq" class="px-3 py-2 rounded-lg text-pgp-ink hover:bg-pgp-soft">About &amp; FAQ</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- FULL-BLEED MANUFACTURING VIDEO HERO (PGP First Signature Composition) -->
+      <section class="relative bg-pgp-darker text-white overflow-hidden">
+        <video id="hero-mfg-video" autoplay muted loop playsinline poster="../../images/factory_blow_molding.jpg" class="absolute inset-0 w-full h-full object-cover opacity-55">
+          <source src="../../uploads/20261204-0544-51-5953285-41f1e5.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/80"></div>
+
+        <div class="relative z-10 max-w-[1040px] mx-auto px-4 md:px-8 py-28 sm:py-36 lg:py-44 flex flex-col items-center text-center gap-8">
+          <span class="font-mono text-xs uppercase tracking-widest text-orange-300">A.A. PLASTICS · ATTINGAL, KERALA</span>
+
+          <h1 class="font-serif font-medium text-4xl sm:text-6xl lg:text-[68px] leading-tight tracking-tight text-white max-w-4xl">
+            Engineered by Precision,<br>Molded to Perfection
+          </h1>
+
+          <p class="text-base sm:text-lg text-stone-200 max-w-2xl leading-relaxed">
+            Food-grade PET &amp; HDPE containers crafted for Kerala’s leading beverage, edible oil, sauce, and pharmaceutical brands.
+          </p>
+
+          <a href="#sectors" aria-label="Scroll to Industries" class="mt-4 w-11 h-11 rounded-full bg-pgp-orange text-white flex items-center justify-center hover:bg-pgp-orangeDark hover:scale-105 transition-all shadow-lg">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">arrow_downward</span>
+          </a>
+        </div>
+
+        <button id="hero-video-toggle" type="button" class="absolute bottom-5 right-5 z-20 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/60 border border-white/20 text-xs font-mono text-white hover:bg-black/80 transition-colors">
+          <span class="material-symbols-outlined text-sm" aria-hidden="true">pause</span>
+          <span>Pause Video</span>
+        </button>
+      </section>
+
+      <!-- INTERACTIVE INDUSTRY SHOWCASE CAROUSEL + 3D VIEWER (PGP First 1/2/3 Carousel) -->
+      <section id="sectors" class="max-w-[1280px] mx-auto px-4 md:px-8 py-20 border-b border-pgp-border">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <!-- Left: Editorial Slide Copy & Controls -->
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-px bg-pgp-orange"></span>
+              <span id="sector-eyebrow" class="font-mono text-xs uppercase tracking-widest text-pgp-orange">01 · BEVERAGE &amp; MINERAL WATER</span>
+            </div>
+
+            <h2 id="sector-title" class="font-serif font-medium text-3xl sm:text-5xl text-pgp-ink leading-tight">
+              Beverage &amp; Mineral Water
+            </h2>
+
+            <p id="sector-desc" class="text-base text-pgp-muted leading-relaxed max-w-xl">
+              We manufacture crystal-clear food-grade PET bottles engineered for high-speed carbonated, mineral water, and juice bottling lines across Kerala.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#bottles" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-pgp-dark text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange transition-colors">
+                <span>Explore More</span>
+                <span class="material-symbols-outlined text-base" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+
+            <!-- PGP Previous / Next + 1 2 3 Pagination -->
+            <div class="pt-6 border-t border-pgp-border flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4 font-mono text-xs uppercase tracking-wider">
+                <button type="button" id="sector-prev" class="text-pgp-muted hover:text-pgp-orange transition-colors">Previous</button>
+                <span class="text-pgp-border">/</span>
+                <button type="button" id="sector-next" class="text-pgp-ink font-semibold hover:text-pgp-orange transition-colors">Next</button>
+              </div>
+              <div class="flex items-center gap-2 font-mono text-xs">
+                <button type="button" data-slide="0" class="sector-dot w-8 h-8 rounded-full bg-pgp-orange text-white font-semibold">1</button>
+                <button type="button" data-slide="1" class="sector-dot w-8 h-8 rounded-full border border-pgp-border text-pgp-muted hover:border-pgp-ink">2</button>
+                <button type="button" data-slide="2" class="sector-dot w-8 h-8 rounded-full border border-pgp-border text-pgp-muted hover:border-pgp-ink">3</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Studio Image + Interactive 3D Bottle Toggle -->
+          <div class="lg:col-span-6">
+            <div class="bg-pgp-soft border border-pgp-border rounded-2xl p-4 sm:p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-mono text-[11px] uppercase tracking-wider text-pgp-muted">MOLD PREVIEW</span>
+                <div class="inline-flex rounded-full bg-white border border-pgp-border p-0.5 font-mono text-[11px]">
+                  <button type="button" id="pgp-view-photo" class="px-3 py-1 rounded-full bg-pgp-dark text-white">Studio</button>
+                  <button type="button" id="pgp-view-3d" class="px-3 py-1 rounded-full text-pgp-ink hover:text-pgp-orange">3D Model</button>
+                </div>
+              </div>
+
+              <div id="pgp-photo-stage" class="w-full h-80 sm:h-96 rounded-xl bg-white border border-pgp-border overflow-hidden flex items-center justify-center p-4">
+                <img id="sector-img" src="https://lh3.googleusercontent.com/aida/ALJJyrCoflv1HhpnP7EM64uAfzeVHw_by3683kGPMhNSvnf-1qjBOcIQgnUMLtFcrbCHgdJxU_EB6huOWFaCQXZbloNzj9oqqgZHVzVpMVkZw3Z1xPltIfJjb-dDKmEijSOOGIS67Tyhe25eBJg2SN3qMbAvpGfBJ5rpeePyO3GfHMPfynxIIcvN-hYedTGZouwWuezXg_n-td58PAndvwR4wMDPQ-1qv81u9rYDB6KIvJfUcf-8eWuhiLS3TRvb" alt="Beverage &amp; Mineral Water PET Bottle" class="w-full h-full object-contain transition-all duration-300" data-stitch-original-src="f88c85ac3ef20e01===../../uploads/image-460032.png">
+              </div>
+
+              <div id="pgp-3d-stage" class="hidden w-full h-80 sm:h-96 rounded-xl bg-pgp-dark border border-pgp-border overflow-hidden relative cursor-grab active:cursor-grabbing flex items-center justify-center">
+                <span class="font-mono text-xs text-stone-400">Loading 3D Bottle...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3-COLUMN BESPOKE CAPABILITIES (PGP Decoration / Bespoke Design / Packaging) -->
+      <section id="services" class="bg-pgp-soft py-20 border-b border-pgp-border">
+        <div class="max-w-[1280px] mx-auto px-4 md:px-8">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <article class="tilt-card preserve-3d bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCKTWkSweXhtHE1xtTanKnJALA_546zDeb3SlzzQhpM_7Zslx_3b8GeO_tRT7y_skKNdrF0VnJw7XLjTz_dlkaYEIe2axDbwIdfUjap493e_Ab5-XbHpvVj36txQbCsKvvaP2q_4gLdSCluYWn4Izry5bPj72dAIlcp0HBla3mOJQ6UFfa2Yw45G8LsOxD_hdL7NXWo4EUuNlFIjL01Mbh-47-LFna9O9KrsGimgLTXQrPGKvDVLdID4nwJUkwt" alt="Automated stretch blow molding machinery" class="w-full h-56 object-cover" data-stitch-original-src="ed7e6cacba21733f===../../images/factory_blow_molding.jpg">
+              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <h3 class="font-serif font-semibold text-2xl text-pgp-ink">Precision Stretch Blowing</h3>
+                  <p class="text-sm text-pgp-muted mt-2 leading-relaxed">
+                    Multi-cavity preform injection and biaxial stretch-blow molding in Attingal for uniform wall thickness and glass-like clarity.
+                  </p>
+                </div>
+                <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-pgp-orange font-semibold hover:underline">
+                  <span>Know More</span>
+                  <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="tilt-card preserve-3d bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBlst8zCYNn69JVGF_Ld0Vl8lpY6TKFyrEDwNKcQB0jjhTLJYQBv6ta1V4wxyHwSboa6_OkSpfyXVwUTSYCSKwVzW246B5FSf1CygcYuVbanUK1RSQL3i6JM1Kv7x9vOI21sOgrTdal4LqOJgk0E0Kgc-Q6Exr-yEVO7hk5xYGuZEjxk_AD-xjt0WkiQdhZLHKrW-Sf95J_d9flivN-dYTI0SAN9hDyu2Npj2QKw0bXaxPF_CFkjiB8" alt="Custom bottle mold tooling" class="w-full h-56 object-cover" data-stitch-original-src="63720ca715b2a4da===../../images/why_machinery.jpg">
+              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <h3 class="font-serif font-semibold text-2xl text-pgp-ink">Customised Bespoke Mold</h3>
+                  <p class="text-sm text-pgp-muted mt-2 leading-relaxed">
+                    Translating your brand silhouette into custom neck finishes, embossed shoulders, and tailored gram weights built for your filling line.
+                  </p>
+                </div>
+                <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-pgp-orange font-semibold hover:underline">
+                  <span>Know More</span>
+                  <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+
+            <article class="tilt-card preserve-3d bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC63msfbWjO6t8oFRlGy9R1vDxsqRh_-X3hic4kMfVpeye4x6UTj6c5cGDilTDm5xDH-Fbjpz_Gp_xX1rVc8FbZ6HQfNFvy8L4vfBo1W2-tw7L9wByX0Lnd8PjEhG50lQF3ifIaag8y74V6_GCmUjJLc318tJTlRblDA60w9g4Ob268jBHrlyttBXQqLYWbkUXd1tTuXcnNTG1k50wF8TWBhqwzGbbJl-_fYZC6QRIDC-e7" alt="Quality control and bulk dispatch" class="w-full h-56 object-cover" data-stitch-original-src="136229cce67c306f===../../images/why_team.jpg">
+              <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                <div>
+                  <h3 class="font-serif font-semibold text-2xl text-pgp-ink">Bulk Supply &amp; Inline QC</h3>
+                  <p class="text-sm text-pgp-muted mt-2 leading-relaxed">
+                    Every batch is tested for top-load strength and zero-leak thread tolerance before 5-day regional dispatch across Kerala.
+                  </p>
+                </div>
+                <a href="#contact" class="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-wider text-pgp-orange font-semibold hover:underline">
+                  <span>Know More</span>
+                  <span class="material-symbols-outlined text-sm" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLEAN BOTTLE LINEUP (Visual Cards Only, No Cluttered Descriptions) -->
+      <section id="bottles" class="max-w-[1280px] mx-auto px-4 md:px-8 py-20 border-b border-pgp-border">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">PRODUCT RANGE</span>
+            <h2 class="font-serif font-medium text-3xl sm:text-4xl text-pgp-ink mt-1">Our Signature Bottles</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-cat="all" class="pgp-cat-btn px-4 py-1.5 rounded-full text-xs font-mono bg-pgp-dark text-white">All</button>
+            <button type="button" data-cat="pet" class="pgp-cat-btn px-4 py-1.5 rounded-full text-xs font-mono border border-pgp-border bg-white text-pgp-ink">PET</button>
+            <button type="button" data-cat="hdpe" class="pgp-cat-btn px-4 py-1.5 rounded-full text-xs font-mono border border-pgp-border bg-white text-pgp-ink">HDPE</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article data-type="pet" class="tilt-card preserve-3d bg-pgp-soft border border-pgp-border rounded-2xl p-4 flex flex-col gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCoflv1HhpnP7EM64uAfzeVHw_by3683kGPMhNSvnf-1qjBOcIQgnUMLtFcrbCHgdJxU_EB6huOWFaCQXZbloNzj9oqqgZHVzVpMVkZw3Z1xPltIfJjb-dDKmEijSOOGIS67Tyhe25eBJg2SN3qMbAvpGfBJ5rpeePyO3GfHMPfynxIIcvN-hYedTGZouwWuezXg_n-td58PAndvwR4wMDPQ-1qv81u9rYDB6KIvJfUcf-8eWuhiLS3TRvb" alt="Mineral Water PET" class="h-48 w-full object-contain rounded-xl bg-white" data-stitch-original-src="f88c85ac3ef20e01===../../uploads/image-460032.png">
+            <h3 class="font-serif font-semibold text-lg text-pgp-ink">Mineral Water PET</h3>
+          </article>
+
+          <article data-type="pet" class="tilt-card preserve-3d bg-pgp-soft border border-pgp-border rounded-2xl p-4 flex flex-col gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD1OSNUnDuYHwPkRIYL3axV6flKz2QFfKM7OjU_1TdUgO63URUx8CAYCPbd6dN30E0kbPdzs2cu5RYVZItMpbvYqf0XAw4Ufxwe3JTAAVD0ZsipCvN86lD76ZuQVnP338GWyGSzzoolo0RVu6oSoljFMgmXj83IXivjMcvxImjLOPcpNq3HWKnwQHaiARFuUWSiHh6afC4rBf8PTdNqx75-L9j95pD9M9PHlpxH3Zcgv5Uq8-wmgnif4GF_iI4" alt="Sauce &amp; Syrup" class="h-48 w-full object-contain rounded-xl bg-white" data-stitch-original-src="7a2d4b35e9b7d584===../../images/bottle_sauce_syrup.jpg">
+            <h3 class="font-serif font-semibold text-lg text-pgp-ink">Sauce &amp; Syrup</h3>
+          </article>
+
+          <article data-type="hdpe" class="tilt-card preserve-3d bg-pgp-soft border border-pgp-border rounded-2xl p-4 flex flex-col gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrARt4VlKD0d8YZhRiogte11HXfYIeGae2KLYvdsYN4dlNRCl_yxWkE-XrG0E6AZiIHfSNk566Jpb5O6kMtBQ9S3wTdmokQVaXEBkUxEU3bocl6uDBlAz1dZhLYTYOL4h2OVtFkZocF2-oaLAUjm-hMS5MecN821t08fdnqHF-OvLxHb4CuNLj1b9NeXDHaS00nIZcD9N0rDAWsBcAm9MFPDGuCsVgKbW_KnPDI6VCfYJBsRc9WT6F19Yg" alt="Edible Oil Jerry" class="h-48 w-full object-contain rounded-xl bg-white" data-stitch-original-src="4fbb1bb892ec373c===../../images/bottle_hdpe_oil.jpg">
+            <h3 class="font-serif font-semibold text-lg text-pgp-ink">Edible Oil Jerry</h3>
+          </article>
+
+          <article data-type="hdpe" class="tilt-card preserve-3d bg-pgp-soft border border-pgp-border rounded-2xl p-4 flex flex-col gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9iLWaXXViuv_cCtN5qDWBlRHBQ1DA7bc4oMZiP8QDQHz5yhhtTdA8DnO2FkZVGifyNBGisAWiCjXCWcAum5qEGF453p5AQ4q7I6co2nwN9cSg9e9R4ged_HduLHlJUqAuqiYcdxy6e7Fy0HQN6B8oQTzRSs-daK7ADtgJfsOGoqrdNVGdRKkenzotWYqXLkvlvFvVUKeOVyBE9vFxgFSglaJ54c_Pfkl8-po6Ee_1R2ydiKdwafiZCWnpQAE" alt="Pharma Tablet" class="h-48 w-full object-contain rounded-xl bg-white" data-stitch-original-src="9a45a32965da0fee===../../images/bottle_pharma_hdpe.jpg">
+            <h3 class="font-serif font-semibold text-lg text-pgp-ink">Pharma Tablet</h3>
+          </article>
+        </div>
+      </section>
+
+      <!-- FREQUENTLY ASKED QUESTIONS (PGP First Signature Accordion) -->
+      <section id="faq" class="max-w-[960px] mx-auto px-4 md:px-8 py-20">
+        <h2 class="font-serif font-medium text-3xl sm:text-4xl text-pgp-ink text-center mb-10">
+          Frequently Asked Questions
+        </h2>
+
+        <div class="divide-y divide-pgp-border border-y border-pgp-border">
+          <div class="py-5">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-serif font-medium text-lg sm:text-xl text-pgp-ink">
+              <span>What does A.A. Plastics manufacture, and where is your plant located?</span>
+              <span class="material-symbols-outlined text-pgp-orange shrink-0" aria-hidden="true">remove</span>
+            </button>
+            <div class="faq-body pt-3 text-sm text-pgp-muted leading-relaxed">
+              Founded in 2005 in Avanavanchery, Attingal (Trivandrum, Kerala), A.A. Plastics manufactures food-grade PET and HDPE bottles for mineral water, edible oils, sauces, syrups, cosmetics, and pharmaceuticals.
+            </div>
+          </div>
+
+          <div class="py-5">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-serif font-medium text-lg sm:text-xl text-pgp-ink">
+              <span>Are your PET and HDPE containers 100% virgin food-grade?</span>
+              <span class="material-symbols-outlined text-pgp-orange shrink-0" aria-hidden="true">add</span>
+            </button>
+            <div class="faq-body hidden pt-3 text-sm text-pgp-muted leading-relaxed">
+              Yes. All beverage, food, and pharmaceutical bottles are molded exclusively from 100% virgin FSSAI- and FDA-compliant PET and HDPE resins with closed-loop desiccant drying.
+            </div>
+          </div>
+
+          <div class="py-5">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-serif font-medium text-lg sm:text-xl text-pgp-ink">
+              <span>Can A.A. Plastics develop custom bottle molds and neck finishes?</span>
+              <span class="material-symbols-outlined text-pgp-orange shrink-0" aria-hidden="true">add</span>
+            </button>
+            <div class="faq-body hidden pt-3 text-sm text-pgp-muted leading-relaxed">
+              Yes. We support custom bottle silhouettes, gram-weight optimization, and precision neck finishes (28mm PCO, 38mm induction seal, flip-top, and CRC caps) tailored to your automated filling line.
+            </div>
+          </div>
+
+          <div class="py-5">
+            <button type="button" class="faq-toggle w-full flex items-center justify-between gap-4 text-left font-serif font-medium text-lg sm:text-xl text-pgp-ink">
+              <span>What is the typical dispatch lead time across Kerala?</span>
+              <span class="material-symbols-outlined text-pgp-orange shrink-0" aria-hidden="true">add</span>
+            </button>
+            <div class="faq-body hidden pt-3 text-sm text-pgp-muted leading-relaxed">
+              Standard catalog bottles dispatch within 5 business days from our Attingal facility, with scheduled monthly bulk deliveries across Trivandrum, Kollam, Kochi, and Thrissur.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PRE-FOOTER CONTACT BAND (PGP First Dual CTA) -->
+      <section id="contact" class="bg-pgp-soft border-t border-pgp-border py-16">
+        <div class="max-w-[1280px] mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 flex flex-col gap-3">
+            <h2 class="font-serif font-medium text-3xl text-pgp-ink">Do you want more information?</h2>
+            <p class="text-sm text-pgp-muted">
+              Contact our Attingal sales desk now and our packaging team will be glad to help you with samples and bulk pricing.
+            </p>
+            <div class="font-mono text-xs text-pgp-ink pt-1">
+              +91 8111863109 · Avanavanchery, Attingal, Kerala 695103
+            </div>
+          </div>
+
+          <form id="pgp-contact-form" class="lg:col-span-6 bg-white border border-pgp-border rounded-2xl p-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <input type="text" required placeholder="Your Name" class="rounded-xl border-pgp-border text-sm focus:border-pgp-orange focus:ring-pgp-orange">
+            <input type="text" required placeholder="Phone / WhatsApp" class="rounded-xl border-pgp-border text-sm focus:border-pgp-orange focus:ring-pgp-orange">
+            <input type="text" placeholder="Company &amp; Monthly Volume" class="sm:col-span-2 rounded-xl border-pgp-border text-sm focus:border-pgp-orange focus:ring-pgp-orange">
+            <div class="sm:col-span-2 flex items-center justify-between gap-4">
+              <button type="submit" class="px-6 py-2.5 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orangeDark transition-colors">
+                Contact Us
+              </button>
+              <span id="pgp-form-msg" class="hidden font-mono text-xs text-pgp-orange">Thank you. Our Attingal team will call you shortly.</span>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- DARK FOOTER -->
+    <footer class="bg-pgp-darker text-stone-300 py-12">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-xs font-mono">
+        <div class="text-white font-serif text-base">Engineered by Precision, Molded to Perfection</div>
+        <div>Attingal · Trivandrum · Kerala</div>
+        <div>© 2026 A.A. Plastics · +91 8111863109</div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script data-stitch-original-script="f88c85ac3ef20e01===../../uploads/image-460032.png|||4fbb1bb892ec373c===../../images/bottle_hdpe_oil.jpg|||9a45a32965da0fee===../../images/bottle_pharma_hdpe.jpg">
+    (function () {
+      // Sticky Header Scroll State
+      const header = document.getElementById('pgp-header');
+      window.addEventListener('scroll', () => {
+        if (header) header.classList.toggle('is-scrolled', window.scrollY > 20);
+      }, { passive: true });
+
+      const mobileBtn = document.getElementById('pgp-mobile-btn');
+      const mobileDrawer = document.getElementById('pgp-mobile-drawer');
+      if (mobileBtn && mobileDrawer) {
+        mobileBtn.addEventListener('click', () => {
+          const open = !mobileDrawer.classList.contains('hidden');
+          mobileDrawer.classList.toggle('hidden', open);
+          mobileBtn.setAttribute('aria-expanded', String(!open));
+        });
+      }
+
+      // 3D Tilt on Cards
+      document.querySelectorAll('.tilt-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width - 0.5) * 6;
+          const y = ((e.clientY - r.top) / r.height - 0.5) * -6;
+          card.style.transform = `perspective(900px) rotateX(${y}deg) rotateY(${x}deg) translateY(-2px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = '';
+        });
+      });
+
+      // PGP 1 / 2 / 3 Industry Carousel
+      const slides = [
+        {
+          eyebrow: '01 · BEVERAGE & MINERAL WATER',
+          title: 'Beverage & Mineral Water',
+          desc: 'We manufacture crystal-clear food-grade PET bottles engineered for high-speed carbonated, mineral water, and juice bottling lines across Kerala.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCoflv1HhpnP7EM64uAfzeVHw_by3683kGPMhNSvnf-1qjBOcIQgnUMLtFcrbCHgdJxU_EB6huOWFaCQXZbloNzj9oqqgZHVzVpMVkZw3Z1xPltIfJjb-dDKmEijSOOGIS67Tyhe25eBJg2SN3qMbAvpGfBJ5rpeePyO3GfHMPfynxIIcvN-hYedTGZouwWuezXg_n-td58PAndvwR4wMDPQ-1qv81u9rYDB6KIvJfUcf-8eWuhiLS3TRvb',
+          shape: 'water'
+        },
+        {
+          eyebrow: '02 · FOOD, SAUCES & EDIBLE OIL',
+          title: 'Food & Edible Oils',
+          desc: 'High-barrier HDPE jerry cans and squeezable PET sauce bottles tailored to lock in freshness, resist oil seepage, and protect shelf life.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrARt4VlKD0d8YZhRiogte11HXfYIeGae2KLYvdsYN4dlNRCl_yxWkE-XrG0E6AZiIHfSNk566Jpb5O6kMtBQ9S3wTdmokQVaXEBkUxEU3bocl6uDBlAz1dZhLYTYOL4h2OVtFkZocF2-oaLAUjm-hMS5MecN821t08fdnqHF-OvLxHb4CuNLj1b9NeXDHaS00nIZcD9N0rDAWsBcAm9MFPDGuCsVgKbW_KnPDI6VCfYJBsRc9WT6F19Yg',
+          shape: 'oil'
+        },
+        {
+          eyebrow: '03 · PHARMACEUTICALS & HYGIENE',
+          title: 'Pharmaceuticals',
+          desc: 'Precision-molded HDPE tablet jars and syrup bottles with ±0.15 mm neck tolerances for tamper-evident and child-resistant closures.',
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrB9iLWaXXViuv_cCtN5qDWBlRHBQ1DA7bc4oMZiP8QDQHz5yhhtTdA8DnO2FkZVGifyNBGisAWiCjXCWcAum5qEGF453p5AQ4q7I6co2nwN9cSg9e9R4ged_HduLHlJUqAuqiYcdxy6e7Fy0HQN6B8oQTzRSs-daK7ADtgJfsOGoqrdNVGdRKkenzotWYqXLkvlvFvVUKeOVyBE9vFxgFSglaJ54c_Pfkl8-po6Ee_1R2ydiKdwafiZCWnpQAE',
+          shape: 'pharma'
+        }
+      ];
+      let currentSlide = 0;
+
+      function renderSlide(idx) {
+        currentSlide = (idx + slides.length) % slides.length;
+        const s = slides[currentSlide];
+        document.getElementById('sector-eyebrow').textContent = s.eyebrow;
+        document.getElementById('sector-title').textContent = s.title;
+        document.getElementById('sector-desc').textContent = s.desc;
+        document.getElementById('sector-img').src = s.img;
+        document.getElementById('sector-img').alt = s.title;
+        document.querySelectorAll('.sector-dot').forEach((d, i) => {
+          d.className = i === currentSlide
+            ? 'sector-dot w-8 h-8 rounded-full bg-pgp-orange text-white font-semibold'
+            : 'sector-dot w-8 h-8 rounded-full border border-pgp-border text-pgp-muted hover:border-pgp-ink';
+        });
+        update3DShape(s.shape);
+      }
+
+      document.getElementById('sector-prev').addEventListener('click', () => renderSlide(currentSlide - 1));
+      document.getElementById('sector-next').addEventListener('click', () => renderSlide(currentSlide + 1));
+      document.querySelectorAll('.sector-dot').forEach(dot => {
+        dot.addEventListener('click', () => renderSlide(parseInt(dot.dataset.slide, 10)));
+      });
+
+      // Bottle Filter
+      document.querySelectorAll('.pgp-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pgp-cat-btn').forEach(b => {
+            b.className = 'pgp-cat-btn px-4 py-1.5 rounded-full text-xs font-mono border border-pgp-border bg-white text-pgp-ink';
+          });
+          btn.className = 'pgp-cat-btn px-4 py-1.5 rounded-full text-xs font-mono bg-pgp-dark text-white';
+          const cat = btn.dataset.cat;
+          document.querySelectorAll('#bottles article').forEach(card => {
+            card.classList.toggle('hidden', cat !== 'all' && card.dataset.type !== cat);
+          });
+        });
+      });
+
+      // FAQ Accordion
+      document.querySelectorAll('.faq-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const body = btn.nextElementSibling;
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const isHidden = body.classList.contains('hidden');
+          body.classList.toggle('hidden', !isHidden);
+          if (icon) icon.textContent = isHidden ? 'remove' : 'add';
+        });
+      });
+
+      // Contact Form
+      document.getElementById('pgp-contact-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('pgp-form-msg').classList.remove('hidden');
+      });
+
+      // 3D Stage Toggle
+      const btnPhoto = document.getElementById('pgp-view-photo');
+      const btn3d = document.getElementById('pgp-view-3d');
+      const stagePhoto = document.getElementById('pgp-photo-stage');
+      const stage3d = document.getElementById('pgp-3d-stage');
+      let threeReady = false;
+      let bottleMesh = null, bottleMat = null, capMesh = null;
+
+      const profiles = {
+        water: { pts: [[0,-1.35],[0.50,-1.35],[0.54,-1.2],[0.52,0.45],[0.44,0.78],[0.20,1.02],[0.20,1.22],[0.23,1.22]], capY: 1.32, capR: 0.23, color: 0xeaf4f8, opacity: 0.85 },
+        oil: { pts: [[0,-1.35],[0.62,-1.35],[0.66,-1.15],[0.64,0.42],[0.55,0.76],[0.27,1.02],[0.27,1.22],[0.30,1.22]], capY: 1.32, capR: 0.30, color: 0xfde68a, opacity: 0.92 },
+        pharma: { pts: [[0,-1.0],[0.48,-1.0],[0.52,-0.88],[0.52,0.35],[0.46,0.58],[0.28,0.78],[0.28,0.96],[0.31,0.96]], capY: 1.08, capR: 0.32, color: 0xf5f5f4, opacity: 0.96 }
+      };
+
+      function update3DShape(key) {
+        if (!bottleMesh || !bottleMat || !capMesh || typeof THREE === 'undefined') return;
+        const p = profiles[key] || profiles.water;
+        bottleMesh.geometry.dispose();
+        bottleMesh.geometry = new THREE.LatheGeometry(p.pts.map(pt => new THREE.Vector2(pt[0], pt[1])), 48);
+        bottleMat.color.setHex(p.color);
+        bottleMat.opacity = p.opacity;
+        capMesh.geometry.dispose();
+        capMesh.geometry = new THREE.CylinderGeometry(p.capR, p.capR, 0.28, 36);
+        capMesh.position.y = p.capY;
+      }
+
+      btnPhoto.addEventListener('click', () => {
+        stagePhoto.classList.remove('hidden');
+        stage3d.classList.add('hidden');
+        btnPhoto.className = 'px-3 py-1 rounded-full bg-pgp-dark text-white';
+        btn3d.className = 'px-3 py-1 rounded-full text-pgp-ink hover:text-pgp-orange';
+      });
+
+      btn3d.addEventListener('click', () => {
+        stagePhoto.classList.add('hidden');
+        stage3d.classList.remove('hidden');
+        btn3d.className = 'px-3 py-1 rounded-full bg-pgp-dark text-white';
+        btnPhoto.className = 'px-3 py-1 rounded-full text-pgp-ink hover:text-pgp-orange';
+        if (!threeReady) {
+          threeReady = true;
+          init3D();
+        }
+      });
+
+      function init3D() {
+        if (typeof THREE === 'undefined') {
+          stage3d.innerHTML = '<span class="font-mono text-xs text-stone-300">3D Viewer Ready</span>';
+          return;
+        }
+        stage3d.innerHTML = '';
+        const w = stage3d.clientWidth || 440;
+        const h = stage3d.clientHeight || 340;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 100);
+        camera.position.set(0, 0.3, 5.1);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(w, h);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        stage3d.appendChild(renderer.domElement);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+        const key = new THREE.DirectionalLight(0xfff7ed, 1.2);
+        key.position.set(3, 5, 4);
+        scene.add(key);
+        const rim = new THREE.DirectionalLight(0xe85d22, 0.8);
+        rim.position.set(-4, 2, -3);
+        scene.add(rim);
+
+        const p = profiles[slides[currentSlide].shape];
+        bottleMat = new THREE.MeshPhysicalMaterial({
+          color: p.color,
+          transparent: true,
+          opacity: p.opacity,
+          roughness: 0.12,
+          metalness: 0.05,
+          clearcoat: 1.0
+        });
+        const capMat = new THREE.MeshStandardMaterial({ color: 0xe85d22, roughness: 0.35 });
+        const group = new THREE.Group();
+        bottleMesh = new THREE.Mesh(new THREE.LatheGeometry(p.pts.map(pt => new THREE.Vector2(pt[0], pt[1])), 48), bottleMat);
+        capMesh = new THREE.Mesh(new THREE.CylinderGeometry(p.capR, p.capR, 0.28, 36), capMat);
+        capMesh.position.y = p.capY;
+        group.add(bottleMesh, capMesh);
+        scene.add(group);
+
+        let dragging = false, px = 0, py = 0;
+        stage3d.addEventListener('pointerdown', (e) => { dragging = true; px = e.clientX; py = e.clientY; });
+        window.addEventListener('pointerup', () => { dragging = false; });
+        window.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          group.rotation.y += (e.clientX - px) * 0.012;
+          group.rotation.x = Math.max(-0.5, Math.min(0.5, group.rotation.x + (e.clientY - py) * 0.008));
+          px = e.clientX;
+          py = e.clientY;
+        });
+
+        function animate() {
+          requestAnimationFrame(animate);
+          if (!dragging) group.rotation.y += 0.008;
+          renderer.render(scene, camera);
+        }
+        animate();
+      }
+
+      const heroVideo = document.getElementById('hero-mfg-video');
+      const heroVideoToggle = document.getElementById('hero-video-toggle');
+      if (heroVideo && heroVideoToggle) {
+        heroVideoToggle.addEventListener('click', () => {
+          const icon = heroVideoToggle.querySelector('.material-symbols-outlined');
+          const label = heroVideoToggle.querySelector('span:last-child');
+          if (heroVideo.paused) {
+            heroVideo.play();
+            if (icon) icon.textContent = 'pause';
+            if (label) label.textContent = 'Pause Video';
+          } else {
+            heroVideo.pause();
+            if (icon) icon.textContent = 'play_arrow';
+            if (label) label.textContent = 'Play Video';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

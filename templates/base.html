@@ -1,0 +1,51 @@
+{% load static %}
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="{% static 'assets/aa-plastics-favicon.png' %}" />
+    <title>{% block title %}A.A. Plastics — Molded to Perfection | Attingal, Kerala{% endblock %}</title>
+    <meta
+      name="description"
+      content="Food-grade PET & HDPE containers crafted for Kerala's leading beverage, edible oil, sauce, and pharmaceutical brands. Est. 2005 in Attingal, Kerala."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'pgp-bg': '#F2F1EF',
+              'pgp-soft': '#E9E7E4',
+              'pgp-dark': '#232222',
+              'pgp-darker': '#232222',
+              'pgp-ink': '#232222',
+              'pgp-muted': '#5C5957',
+              'pgp-border': '#DCD9D4',
+              'pgp-orange': '#9C2327',
+              'pgp-orange-dark': '#7A1A1D',
+              'pgp-accent': '#9C2327',
+            },
+            fontFamily: {
+              serif: ['"DM Serif Display"', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+              mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}" />
+  </head>
+  <body {% block body_attrs %}{% endblock %} class="bg-pgp-bg text-pgp-ink font-sans antialiased selection:bg-pgp-orange/15 selection:text-pgp-orange">
+    {% block body %}{% endblock %}
+    <script src="{% static 'js/main.js' %}"></script>
+  </body>
+</html>

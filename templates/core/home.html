@@ -1,0 +1,760 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block body %}
+<div id="top" class="min-h-screen flex flex-col bg-pgp-bg text-pgp-ink">
+  {% include 'partials/header.html' %}
+
+  <main class="flex-1">
+    <!-- 1. HERO SECTION -->
+    <section class="relative -mt-4 pt-4 bg-pgp-darker text-white overflow-hidden min-h-[560px] h-[calc(100vh-48px)] max-h-[880px] flex flex-col justify-center items-center">
+      <div aria-hidden="true" class="absolute inset-0 overflow-hidden">
+        <video
+          id="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="{% static 'images/plastic_blow_molding_line_1796464280044.jpg' %}"
+          class="w-full h-full object-cover opacity-55"
+        >
+          <source src="{% static 'assets/plastic_factory_premium.mp4' %}" type="video/mp4" />
+        </video>
+        <img
+          id="hero-fallback-img"
+          src="{% static 'images/plastic_blow_molding_line_1796464280044.jpg' %}"
+          alt="Automated PET plastic blow molding line at A.A. Plastics"
+          class="hidden w-full h-full object-cover opacity-45"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#232222]/65 via-[#232222]/40 to-[#232222]/85"></div>
+      </div>
+
+      <div class="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col items-center text-center">
+        <h1 class="font-serif font-normal text-5xl sm:text-6xl lg:text-[84px] leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
+          Fired by Imagination,
+          <br />
+          Molded to Perfection
+        </h1>
+      </div>
+
+      <a
+        href="#about"
+        aria-label="Scroll to explore"
+        class="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 w-9 h-9 rounded-full bg-pgp-accent text-white flex items-center justify-center hover:bg-pgp-orange-dark hover:scale-105 transition-all shadow-[0_8px_24px_rgba(156,35,39,0.45)]"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6" />
+        </svg>
+      </a>
+
+      <button
+        id="hero-video-toggle"
+        type="button"
+        aria-pressed="false"
+        class="absolute bottom-5 right-5 z-20 hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/50 backdrop-blur-sm border border-white/15 text-xs font-mono text-white/90 hover:bg-black/80 transition-colors cursor-pointer whitespace-nowrap"
+      >
+        <svg id="hero-pause-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10 6v12m4-12v12" />
+        </svg>
+        <svg id="hero-play-icon" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 5v14l11-7z" />
+        </svg>
+        <span id="hero-toggle-label">Pause Video</span>
+      </button>
+    </section>
+
+    <!-- KPI Proof Strip -->
+    <div class="bg-white border-b border-pgp-border">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-pgp-border">
+        {% for metric in hero_metrics %}
+        <div class="py-6 px-4 flex flex-col items-center lg:items-start text-center lg:text-left gap-1">
+          <span class="font-serif text-3xl sm:text-4xl text-pgp-ink tabular-nums">
+            {{ metric.value }}
+          </span>
+          <span class="font-mono text-xs text-pgp-muted uppercase tracking-wider">
+            {{ metric.label }}
+          </span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- 2. ABOUT SECTION -->
+    <section id="about" class="bg-white border-b border-pgp-border">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
+          <div class="lg:col-span-6 flex flex-col justify-center gap-6">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-px bg-pgp-orange" aria-hidden="true"></span>
+              <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
+                About A.A. Plastics
+              </span>
+            </div>
+
+            <h2 class="font-serif font-normal text-4xl sm:text-5xl text-pgp-ink leading-tight">
+              Two Decades of Excellence
+            </h2>
+
+            <div class="flex flex-col gap-4 text-base text-pgp-muted leading-relaxed max-w-2xl">
+              <p>
+                Established in 2005, A.A. Plastics has been a trusted name in the plastic
+                manufacturing industry for nearly two decades, delivering exceptional quality and
+                innovative solutions to businesses worldwide.
+              </p>
+              <p>
+                Our growth has been nothing short of phenomenal, driven by our commitment to
+                precision engineering, sustainable practices, and customer satisfaction. We've
+                built lasting partnerships with leading brands across industries.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6 py-4 border-y border-pgp-border max-w-lg">
+              <div>
+                <div class="font-serif text-3xl text-pgp-ink tabular-nums">15+</div>
+                <div class="font-mono text-xs text-pgp-muted uppercase tracking-wider mt-1">
+                  Years of Excellence
+                </div>
+              </div>
+              <div>
+                <div class="font-serif text-3xl text-pgp-ink tabular-nums">500+</div>
+                <div class="font-mono text-xs text-pgp-muted uppercase tracking-wider mt-1">
+                  Global Clients
+                </div>
+              </div>
+            </div>
+
+            <div class="pt-1 flex flex-wrap items-center gap-3">
+              <a
+                href="{% url 'core:about' %}"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-pgp-dark text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange transition-colors whitespace-nowrap"
+              >
+                <span>Learn More</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+                </svg>
+              </a>
+              <a
+                href="#services"
+                class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-pgp-border bg-white text-pgp-ink text-xs font-medium uppercase tracking-wider hover:border-pgp-ink transition-colors whitespace-nowrap"
+              >
+                <span>Our Services</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <div class="h-full min-h-[360px] rounded-2xl overflow-hidden border border-pgp-border bg-pgp-dark">
+              <img
+                src="{% static 'images/plastic_blow_molding_line_1796464280044.jpg' %}"
+                alt="A.A. Plastics automated PET blow molding facility in Attingal"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Why Choose Us -->
+      <div class="bg-pgp-soft border-t border-pgp-border py-16">
+        <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
+                Why Choose Us
+              </span>
+              <h3 class="font-serif font-normal text-3xl sm:text-4xl text-pgp-ink mt-1">
+                Excellence in Every Detail
+              </h3>
+            </div>
+            <p class="text-sm text-pgp-muted max-w-md leading-relaxed">
+              We go beyond plastic manufacturing — we deliver innovation, reliability, and value
+              that drives your business forward.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {% for item in why_choose_us %}
+            <article class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-3">
+              <div class="font-mono text-xs text-pgp-muted">
+                <span class="text-pgp-orange font-medium">{{ item.number }}</span>
+                <span>{{ item.kicker }}</span>
+              </div>
+              <h4 class="font-serif font-normal text-2xl text-pgp-ink">
+                {{ item.title }}
+              </h4>
+              <p class="text-sm text-pgp-muted leading-relaxed">
+                {{ item.description }}
+              </p>
+            </article>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SERVICES SECTION (AccordionGallery) -->
+    <section id="services" class="bg-white py-20 border-b border-pgp-border">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
+              Our Services
+            </span>
+            <h2 class="font-serif font-normal text-3xl sm:text-5xl text-pgp-ink mt-1">
+              What We Offer
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-pgp-muted max-w-md leading-relaxed">
+            Delivering innovation in plastic manufacturing with precision, speed, and
+            sustainability for businesses of all sizes.
+          </p>
+        </div>
+
+        <!-- Desktop Horizontal Expanding Accordion -->
+        <div
+          id="accordion-desktop"
+          class="hidden lg:flex w-full items-stretch"
+          style="height: 460px; gap: 10px;"
+        >
+          {% for service in services %}
+          <div
+            role="region"
+            aria-label="{{ service.title }}"
+            tabindex="0"
+            style="border-radius: 16px;"
+            class="accordion-panel relative overflow-hidden cursor-pointer select-none border border-pgp-border"
+          >
+            <div aria-hidden="true" class="accordion-panel-img absolute inset-0">
+              <img
+                src="{% static service.static_img %}"
+                alt="{{ service.alt }}"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <div aria-hidden="true" class="accordion-panel-scrim absolute inset-0"></div>
+            <div aria-hidden="true" class="accordion-top-bar absolute top-0 inset-x-0 h-1 bg-pgp-orange transition-opacity duration-300 opacity-0"></div>
+
+            <div class="relative z-10 h-full p-6 flex flex-col justify-between text-white">
+              <div class="flex items-center justify-between gap-2">
+                <span class="accordion-index font-mono text-xs tabular-nums transition-colors text-white/75">
+                  {{ service.number }}
+                </span>
+              </div>
+
+              <div class="accordion-collapsed-label flex-1 flex items-end justify-center pb-2">
+                <span class="accordion-vertical-label font-serif text-lg tracking-wide text-white/95 whitespace-nowrap">
+                  {{ service.title }}
+                </span>
+              </div>
+
+              <div class="accordion-expanded-content hidden flex flex-col gap-3 max-w-md">
+                <h3 class="font-serif font-normal text-3xl text-white leading-tight">
+                  {{ service.title }}
+                </h3>
+                <p class="text-sm text-[#F2F1EF]/90 leading-relaxed">
+                  {{ service.description }}
+                </p>
+                <div class="pt-1">
+                  <button
+                    type="button"
+                    data-inquiry-topic="{{ service.inquiry_topic }}"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <span>Learn More</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <!-- Mobile & Tablet Vertical Accordion Stack -->
+        <div class="flex lg:hidden flex-col" style="gap: 10px;">
+          {% for service in services %}
+          <div
+            style="border-radius: 16px;"
+            class="accordion-mobile-item relative overflow-hidden border border-pgp-border transition-all duration-300"
+          >
+            <button
+              type="button"
+              aria-expanded="false"
+              class="accordion-mobile-trigger relative w-full text-left overflow-hidden cursor-pointer block"
+            >
+              <div aria-hidden="true" class="accordion-mobile-img absolute inset-0 transition-all duration-500">
+                <img
+                  src="{% static service.static_img %}"
+                  alt="{{ service.alt }}"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div aria-hidden="true" class="accordion-mobile-scrim absolute inset-0"></div>
+              <div class="accordion-mobile-inner relative z-10 p-5 flex flex-col justify-end text-white transition-all duration-300 min-h-[76px] justify-center">
+                <div class="flex items-center gap-3">
+                  <span class="font-mono text-xs text-white/80 tabular-nums">{{ service.number }}</span>
+                  <h3 class="font-serif text-xl sm:text-2xl text-white">{{ service.title }}</h3>
+                </div>
+                <div class="accordion-mobile-desc hidden flex flex-col gap-3 pt-1">
+                  <p class="text-sm text-[#F2F1EF]/90 leading-relaxed">{{ service.description }}</p>
+                </div>
+              </div>
+            </button>
+
+            <div class="accordion-mobile-action hidden relative z-10 bg-[#232222] px-5 pb-5">
+              <button
+                type="button"
+                data-inquiry-topic="{{ service.inquiry_topic }}"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>Learn More</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PRODUCTS SECTION -->
+    <section id="products" class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-20 border-b border-pgp-border">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
+            PRODUCT RANGE
+          </span>
+          <h2 class="font-serif font-normal text-3xl sm:text-4xl text-pgp-ink mt-1">
+            Our Signature Bottles
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          {% if products %}
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter by resin type">
+            <button
+              type="button"
+              data-category="all"
+              aria-pressed="true"
+              class="product-filter-btn px-4 py-1.5 rounded-full text-xs font-mono transition-colors cursor-pointer whitespace-nowrap bg-pgp-dark text-white"
+            >
+              All
+            </button>
+            <button
+              type="button"
+              data-category="pet"
+              aria-pressed="false"
+              class="product-filter-btn px-4 py-1.5 rounded-full text-xs font-mono transition-colors cursor-pointer whitespace-nowrap border border-pgp-border bg-white text-pgp-ink hover:border-pgp-ink"
+            >
+              PET
+            </button>
+            <button
+              type="button"
+              data-category="hdpe"
+              aria-pressed="false"
+              class="product-filter-btn px-4 py-1.5 rounded-full text-xs font-mono transition-colors cursor-pointer whitespace-nowrap border border-pgp-border bg-white text-pgp-ink hover:border-pgp-ink"
+            >
+              HDPE
+            </button>
+          </div>
+          {% endif %}
+          <a
+            href="{% url 'core:products' %}"
+            class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors whitespace-nowrap"
+          >
+            <span>View All ({{ total_products_count }})</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      {% if not products %}
+      <div class="bg-white border border-pgp-border rounded-2xl p-8 sm:p-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div class="flex flex-col gap-2 max-w-xl">
+          <h3 class="font-serif text-2xl text-pgp-ink">
+            Official Product Catalog
+          </h3>
+          <p class="text-sm text-pgp-muted leading-relaxed">
+            Our PET bottles, HDPE containers, and custom plastic packaging lineup can be
+            requested directly from our Attingal team for samples, neck specifications, and bulk
+            pricing.
+          </p>
+        </div>
+        <a
+          href="{% url 'core:products' %}"
+          class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-pgp-dark text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange transition-colors cursor-pointer whitespace-nowrap shrink-0 w-fit"
+        >
+          <span>View Catalog</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+          </svg>
+        </a>
+      </div>
+      {% else %}
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {% for product in products %}
+        <article
+          data-category="{{ product.category }}"
+          data-name="{{ product.name }}"
+          data-category-label="{{ product.category_label }}"
+          data-img="{{ product.resolved_img }}"
+          data-summary="{{ product.summary }}"
+          data-capacities="{{ product.capacities }}"
+          data-neck-finish="{{ product.neck_finish }}"
+          data-resin-grade="{{ product.resin_grade }}"
+          data-lead-time="{{ product.lead_time }}"
+          class="product-card bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:shadow-[0_22px_44px_-16px_rgba(22,21,20,0.14)] hover:border-pgp-orange/40"
+        >
+          <button type="button" class="product-card-trigger text-left flex flex-col h-full w-full cursor-pointer group">
+            <div class="aspect-[3/2] w-full bg-pgp-soft overflow-hidden">
+              <img
+                src="{{ product.resolved_img }}"
+                alt="{{ product.name }}"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-pgp-orange font-medium">
+                    {{ product.category_label }}
+                  </span>
+                  <span class="font-mono text-[11px] text-pgp-muted tabular-nums">
+                    {{ product.capacities }}
+                  </span>
+                </div>
+                <h3 class="font-serif font-normal text-lg text-pgp-ink group-hover:text-pgp-orange transition-colors">
+                  {{ product.name }}
+                </h3>
+              </div>
+              <div class="pt-2.5 border-t border-pgp-border flex items-center justify-between gap-2 text-xs font-mono text-pgp-muted">
+                <span>{{ product.neck_finish }}</span>
+                <span class="text-pgp-orange">Specs →</span>
+              </div>
+            </div>
+          </button>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% include 'partials/bottle_modal.html' %}
+    </section>
+
+    <!-- 5. GALLERY SECTION -->
+    <section id="gallery" class="bg-pgp-soft py-20 border-b border-pgp-border">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
+              Facility &amp; Tooling Gallery
+            </span>
+            <h2 class="font-serif font-normal text-3xl sm:text-4xl text-pgp-ink mt-1">
+              Inside A.A. Plastics
+            </h2>
+          </div>
+          <p class="text-sm text-pgp-muted max-w-md leading-relaxed">
+            A closer look at our stretch blow-molding bays, CNC cavity tooling, and inline quality
+            testing in Attingal.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {% for item in gallery_items %}
+          <button
+            type="button"
+            data-title="{{ item.title }}"
+            data-caption="{{ item.caption }}"
+            data-img="{% static item.static_img %}"
+            data-alt="{{ item.alt }}"
+            class="gallery-card-trigger group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:shadow-[0_20px_40px_-16px_rgba(22,21,20,0.14)] cursor-pointer"
+          >
+            <div class="h-56 w-full overflow-hidden bg-pgp-dark">
+              <img
+                src="{% static item.static_img %}"
+                alt="{{ item.alt }}"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+            </div>
+            <div class="p-5 flex flex-col gap-1.5">
+              <h3 class="font-serif font-normal text-xl text-pgp-ink group-hover:text-pgp-orange transition-colors">
+                {{ item.title }}
+              </h3>
+              <p class="text-xs text-pgp-muted leading-relaxed">
+                {{ item.caption }}
+              </p>
+            </div>
+          </button>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Lightbox Preview -->
+      <div
+        id="gallery-lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="gallery-lightbox-title"
+        class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+      >
+        <div class="bg-pgp-darker border border-white/15 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl text-white">
+          <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
+            <div class="font-mono text-xs text-stone-300">
+              <span id="gallery-lightbox-counter" class="text-pgp-accent tabular-nums">01 / 06</span>
+              <span class="mx-2" aria-hidden="true">·</span>
+              <span id="gallery-lightbox-title"></span>
+            </div>
+            <button
+              id="gallery-lightbox-close"
+              type="button"
+              aria-label="Close gallery preview"
+              class="w-8 h-8 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div class="relative aspect-video bg-black">
+            <img id="gallery-lightbox-img" src="" alt="" class="w-full h-full object-cover" />
+          </div>
+          <div class="px-5 py-4 flex items-center justify-between gap-4 border-t border-white/10">
+            <p id="gallery-lightbox-caption" class="text-sm text-stone-300"></p>
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                id="gallery-lightbox-prev"
+                type="button"
+                aria-label="Previous image"
+                class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+              </button>
+              <button
+                id="gallery-lightbox-next"
+                type="button"
+                aria-label="Next image"
+                class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TESTIMONIALS SECTION -->
+    <section id="testimonials" class="bg-white py-20 border-b border-pgp-border">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
+              Client Stories
+            </span>
+            <h2 class="font-serif font-normal text-3xl sm:text-5xl text-pgp-ink mt-1">
+              What Our Clients Say
+            </h2>
+            <p class="text-sm sm:text-base text-pgp-muted mt-3 max-w-xl">
+              Discover why leading brands trust A.A. Plastics for their packaging solutions.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button
+              id="testimonial-prev"
+              type="button"
+              aria-label="Previous client testimonials"
+              class="w-10 h-10 rounded-full border border-pgp-border bg-white text-pgp-ink flex items-center justify-center hover:border-pgp-ink hover:text-pgp-orange transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <span id="testimonial-counter" class="font-mono text-xs text-pgp-muted tabular-nums min-w-12 text-center">
+              01 / 05
+            </span>
+            <button
+              id="testimonial-next"
+              type="button"
+              aria-label="Next client testimonials"
+              class="w-10 h-10 rounded-full border border-pgp-border bg-white text-pgp-ink flex items-center justify-center hover:border-pgp-ink hover:text-pgp-orange transition-colors cursor-pointer"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {% for item in testimonials %}
+          <article class="testimonial-card bg-pgp-soft border border-pgp-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <blockquote class="font-serif text-lg sm:text-xl text-pgp-ink leading-relaxed">
+              &ldquo;{{ item.quote }}&rdquo;
+            </blockquote>
+
+            <div class="pt-4 border-t border-pgp-border flex flex-col gap-0.5">
+              <div class="font-medium text-sm text-pgp-ink">{{ item.name }}</div>
+              <div class="font-mono text-xs text-pgp-muted">
+                {{ item.role }}, {{ item.company }}
+              </div>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. CONTACT SECTION -->
+    <section id="contact" class="bg-pgp-soft py-20">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-6 flex flex-col gap-5">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
+              Ready to Get Started?
+            </span>
+            <h2 class="font-serif font-normal text-3xl sm:text-5xl text-pgp-ink mt-1">
+              Let's Create Something Amazing Together
+            </h2>
+          </div>
+
+          <p class="text-sm sm:text-base text-pgp-muted max-w-2xl leading-relaxed">
+            Transform your packaging vision into reality with our precision engineering, expert
+            consultation, and dedicated service. Join hundreds of satisfied clients who trust
+            A.A. Plastics.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4 border-t border-pgp-border">
+            <div class="flex items-start gap-3">
+              <svg class="w-4 h-4 text-pgp-orange shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-pgp-muted">Call Us</div>
+                <a href="tel:{{ brand.phone_href }}" class="text-sm font-medium text-pgp-ink hover:text-pgp-orange transition-colors tabular-nums">
+                  {{ brand.phone }}
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3">
+              <svg class="w-4 h-4 text-pgp-orange shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-pgp-muted">Email Us</div>
+                <a href="mailto:{{ brand.email }}" class="text-sm font-medium text-pgp-ink hover:text-pgp-orange transition-colors">
+                  {{ brand.email }}
+                </a>
+              </div>
+            </div>
+
+            <div class="sm:col-span-2 flex items-start gap-3">
+              <svg class="w-4 h-4 text-pgp-orange shrink-0 mt-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <div>
+                <div class="font-mono text-[11px] uppercase tracking-wider text-pgp-muted">Visit Us</div>
+                <address class="not-italic text-sm text-pgp-ink leading-relaxed">
+                  {{ brand.address }}
+                </address>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form
+          id="quote-form"
+          novalidate
+          class="lg:col-span-6 bg-white border border-pgp-border rounded-2xl p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-4"
+        >
+          {% csrf_token %}
+          <div class="sm:col-span-2 pb-1">
+            <h3 class="font-serif text-2xl text-pgp-ink">Get Free Quote</h3>
+          </div>
+
+          <div>
+            <label for="contact-name" class="sr-only">Your Name</label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              required
+              placeholder="Your Name"
+              class="w-full rounded-xl border border-pgp-border px-3.5 py-2.5 text-sm text-pgp-ink placeholder:text-pgp-muted/70 focus:border-pgp-orange focus:outline-none focus:ring-1 focus:ring-pgp-orange"
+            />
+          </div>
+
+          <div>
+            <label for="contact-phone" class="sr-only">Phone / WhatsApp</label>
+            <input
+              id="contact-phone"
+              name="phone"
+              type="tel"
+              required
+              placeholder="Phone / WhatsApp"
+              class="w-full rounded-xl border border-pgp-border px-3.5 py-2.5 text-sm text-pgp-ink placeholder:text-pgp-muted/70 focus:border-pgp-orange focus:outline-none focus:ring-1 focus:ring-pgp-orange tabular-nums"
+            />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="contact-email" class="sr-only">Email Address</label>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              placeholder="Email Address (Optional)"
+              class="w-full rounded-xl border border-pgp-border px-3.5 py-2.5 text-sm text-pgp-ink placeholder:text-pgp-muted/70 focus:border-pgp-orange focus:outline-none focus:ring-1 focus:ring-pgp-orange"
+            />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="contact-company" class="sr-only">Company &amp; Monthly Volume</label>
+            <input
+              id="contact-company"
+              name="company_volume"
+              type="text"
+              placeholder="Company, Bottle Type & Monthly Volume"
+              class="w-full rounded-xl border border-pgp-border px-3.5 py-2.5 text-sm text-pgp-ink placeholder:text-pgp-muted/70 focus:border-pgp-orange focus:outline-none focus:ring-1 focus:ring-pgp-orange"
+            />
+          </div>
+
+          <p id="contact-error" role="alert" class="hidden sm:col-span-2 font-mono text-xs text-red-700"></p>
+
+          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-4 pt-1">
+            <button
+              id="contact-submit"
+              type="submit"
+              class="px-6 py-3 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors cursor-pointer whitespace-nowrap"
+            >
+              Get Free Quote
+            </button>
+
+            <span id="contact-success" role="status" class="hidden inline-flex items-center gap-1.5 font-mono text-xs text-pgp-orange">
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Thank you. Our Attingal team will call you shortly.</span>
+            </span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  {% include 'partials/footer.html' %}
+</div>
+{% endblock %}

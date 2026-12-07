@@ -1,0 +1,498 @@
+import json
+import re
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+from django.http import JsonResponse
+from django.shortcuts import render
+from django.templatetags.static import static
+from django.views.decorators.http import require_GET, require_POST
+from .models import Product, QuoteInquiry
+
+BRAND_INFO = {
+    'name': 'A.A. Plastics',
+    'tagline': 'Delivering quality products and services with excellence and innovation.',
+    'established': 'Since 2005',
+    'phone': '+91 8111863109',
+    'phone_href': '+918111863109',
+    'email': 'info@aaplastics.com',
+    'address': 'A.A PLASTICS, PIPELINE ROAD, AVANAVANCHERY P.O, ATTINGAL, TRIVANDRUM, KERALA PIN: 695101',
+    'copyright': '© 2025 AA Plastics. All rights reserved.',
+    'designed_by': 'Designed by InspireZest Technologies Pvt Ltd',
+}
+
+HERO_METRICS = [
+    {'value': '15+', 'label': 'Years Experience'},
+    {'value': '500+', 'label': 'Happy Clients'},
+    {'value': '1M+', 'label': 'Products Made'},
+    {'value': 'ISO Certified', 'label': 'A.A. Plastics Factory · Est. 2005'},
+]
+
+WHY_CHOOSE_US = [
+    {
+        'id': 'advanced-machinery',
+        'number': '01.',
+        'kicker': 'Advanced Machinery',
+        'title': 'Advanced Machinery',
+        'description': 'Cutting-edge equipment ensures high precision manufacturing and faster production cycles.',
+    },
+    {
+        'id': 'skilled-workforce',
+        'number': '02.',
+        'kicker': 'Skilled Workforce',
+        'title': 'Expert Team',
+        'description': 'Trained professionals committed to delivering flawless products with attention to every detail.',
+    },
+    {
+        'id': 'client-success',
+        'number': '03.',
+        'kicker': 'Client Success',
+        'title': 'Client-Centric',
+        'description': 'We prioritize client needs and provide tailored solutions with exceptional service quality.',
+    },
+]
+
+SERVICES = [
+    {
+        'id': 'custom-molding',
+        'number': '01.',
+        'title': 'Custom Molding',
+        'description': 'Tailored plastic molding solutions for brands with unique requirements — from innovative shapes to premium finishes.',
+        'inquiry_topic': 'Custom Molding',
+        'static_img': 'images/plastic_mold_tooling_macro_1796464280508.jpg',
+        'alt': 'Precision CNC-machined custom plastic blow mold cavities',
+    },
+    {
+        'id': 'pet-hdpe-bottling',
+        'number': '02.',
+        'title': 'PET & HDPE Bottling',
+        'description': 'Manufacturing premium-grade PET and HDPE bottles with superior durability and safety assurance.',
+        'inquiry_topic': 'PET & HDPE Bottling',
+        'static_img': 'images/plastic_blow_molding_line_1796464280044.jpg',
+        'alt': 'Automated PET bottle stretch blow molding machine',
+    },
+    {
+        'id': 'packaging-solutions',
+        'number': '03.',
+        'title': 'Packaging Solutions',
+        'description': 'From concept to delivery — comprehensive packaging solutions that enhance shelf presence.',
+        'inquiry_topic': 'Packaging Solutions',
+        'static_img': 'images/pet_bottle_conveyor_dark_1796464279557.jpg',
+        'alt': 'Crystal-clear food-grade bottles on automated conveyor line',
+    },
+    {
+        'id': 'sustainable-products',
+        'number': '04.',
+        'title': 'Sustainable Products',
+        'description': 'Eco-conscious products made using recyclable materials that support environmental sustainability.',
+        'inquiry_topic': 'Sustainable Products',
+        'static_img': 'images/sustainable_rpet_preforms_1796619417405.jpg',
+        'alt': 'Recycled rPET pellets and translucent eco-grade bottle preforms in stainless hopper',
+    },
+    {
+        'id': 'bulk-fulfillment',
+        'number': '05.',
+        'title': 'Bulk Order Fulfillment',
+        'description': 'High-capacity production facilities to handle large-scale orders with speed and quality.',
+        'inquiry_topic': 'Bulk Order Fulfillment',
+        'static_img': 'images/bulk_bottle_dispatch_bay_1796619417504.jpg',
+        'alt': 'Shrink-wrapped pallets of food-grade PET bottles ready for bulk dispatch',
+    },
+    {
+        'id': 'product-innovation',
+        'number': '06.',
+        'title': 'Product Innovation',
+        'description': 'Our R&D team collaborates with clients to bring unique packaging concepts to life.',
+        'inquiry_topic': 'Product Innovation',
+        'static_img': 'images/bottle_precision_qc_lab_1796619418774.jpg',
+        'alt': 'Digital vernier calipers measuring PET bottle neck tolerance in R&D lab',
+    },
+]
+
+GALLERY_ITEMS = [
+    {
+        'id': 'stretch-blow-floor',
+        'title': 'Stretch Blow Molding Line',
+        'caption': 'Infrared preform heating & automated multi-cavity bottle forming.',
+        'static_img': 'images/plastic_blow_molding_line_1796464280044.jpg',
+        'alt': 'Automated PET plastic bottle stretch blow molding machine',
+    },
+    {
+        'id': 'conveyor-inspection',
+        'title': 'High-Speed Conveyor Line',
+        'caption': 'Crystal-clear PET beverage bottles aligned for inline quality checks.',
+        'static_img': 'images/pet_bottle_conveyor_dark_1796464279557.jpg',
+        'alt': 'Clear PET bottles moving along stainless steel factory conveyor',
+    },
+    {
+        'id': 'cnc-mold-cavity',
+        'title': 'CNC Mirror-Finish Mold Tooling',
+        'caption': 'Custom precision stainless steel cavities built for tight neck tolerances.',
+        'static_img': 'images/plastic_mold_tooling_macro_1796464280508.jpg',
+        'alt': 'Mirror-finish stainless steel bottle blow mold cavity',
+    },
+    {
+        'id': 'sustainable-resins',
+        'title': 'Virgin & Recycled Preforms',
+        'caption': 'Desiccant-dried food-grade PET & rPET resin hoppers in Attingal.',
+        'static_img': 'images/sustainable_rpet_preforms_1796619417405.jpg',
+        'alt': 'Recycled rPET resin pellets and bottle preforms',
+    },
+    {
+        'id': 'bulk-dispatch-bay',
+        'title': 'High-Capacity Dispatch Bay',
+        'caption': 'Shrink-wrapped palletized inventory staged for scheduled Kerala delivery.',
+        'static_img': 'images/bulk_bottle_dispatch_bay_1796619417504.jpg',
+        'alt': 'Palletized bottles staged in automated plastics factory warehouse',
+    },
+    {
+        'id': 'qc-metrology-lab',
+        'title': 'Inline QC & Metrology Lab',
+        'caption': 'Digital thread calibration, top-load testing, and batch verification.',
+        'static_img': 'images/bottle_precision_qc_lab_1796619418774.jpg',
+        'alt': 'Precision caliper inspection on molded PET bottle neck',
+    },
+]
+
+TESTIMONIALS = [
+    {
+        'id': 'rajesh-kumar',
+        'name': 'Rajesh Kumar',
+        'role': 'CEO',
+        'company': 'FreshPack Ltd.',
+        'quote': 'A.A. Plastics exceeded our expectations with exceptional quality and timely delivery. Their attention to detail is remarkable.',
+    },
+    {
+        'id': 'priya-sharma',
+        'name': 'Priya Sharma',
+        'role': 'Director',
+        'company': 'EcoBottle Co.',
+        'quote': 'Outstanding service and innovative solutions. A.A. Plastics helped us create sustainable packaging that perfectly represents our brand.',
+    },
+    {
+        'id': 'amit-patel',
+        'name': 'Amit Patel',
+        'role': 'Founder',
+        'company': 'DrinkPure',
+        'quote': 'The quality of their PET bottles is unmatched. Professional team, reliable delivery, and competitive pricing make them our preferred partner.',
+    },
+    {
+        'id': 'sneha-reddy',
+        'name': 'Sneha Reddy',
+        'role': 'Marketing Head',
+        'company': 'CleanCorp',
+        'quote': 'A.A. Plastics transformed our packaging vision into reality. Their custom molding solutions gave us the competitive edge we needed.',
+    },
+    {
+        'id': 'vikash-singh',
+        'name': 'Vikash Singh',
+        'role': 'Operations Manager',
+        'company': 'FlexiPack',
+        'quote': 'Reliable, efficient, and always on time. A.A. Plastics handles our bulk orders seamlessly, maintaining consistent quality throughout.',
+    },
+]
+
+
+ABOUT_JOURNEY = [
+    {
+        'number': '01.',
+        'title': 'Early Days',
+        'description': 'Started with a small unit and a big dream — focused on quality and service since day one.',
+    },
+    {
+        'number': '02.',
+        'title': 'Rapid Expansion',
+        'description': 'Invested in advanced molding machines, expanded team, and started bulk production for leading brands.',
+    },
+    {
+        'number': '03.',
+        'title': 'Nationwide Reach',
+        'description': 'Built trusted relationships with brands across India, recognized for quality and on-time delivery.',
+    },
+    {
+        'number': '04.',
+        'title': 'Future Forward',
+        'description': 'Constantly innovating and adopting eco-friendly practices to serve the next generation of brands.',
+    },
+]
+
+SUSTAINABILITY_PILLARS = [
+    {
+        'number': '01.',
+        'kicker': 'Circular Materials',
+        'title': 'Eco-Conscious Manufacturing',
+        'description': 'We actively use recycled and recyclable materials to reduce our environmental footprint and promote green practices.',
+        'static_img': 'images/sustainable_rpet_preforms_1796619417405.jpg',
+        'alt': 'Recycled rPET resin pellets and translucent eco-grade bottle preforms',
+    },
+    {
+        'number': '02.',
+        'kicker': 'Responsible Production',
+        'title': 'Energy Efficient Operations',
+        'description': 'Our facility uses energy-efficient machinery to lower emissions and maintain responsible resource usage.',
+        'static_img': 'images/bottle_precision_qc_lab_1796619418774.jpg',
+        'alt': 'Precision quality control and energy-efficient manufacturing operations at A.A. Plastics',
+    },
+]
+
+
+CATALOG_PRODUCTS = [
+    {
+        'id': 'ergonomic-swirl-contour',
+        'name': 'Ergonomic Swirl Contour Bottle',
+        'category': 'pet',
+        'category_label': 'PET',
+        'img_url': 'assets/products/product-01-swirl-contour.jpg',
+        'is_static': True,
+        'summary': 'Curved ergonomic dishwash and liquid detergent PET bottle with molded swirl grip ribs for effortless pouring.',
+        'capacities': '500 ml, 750 ml, 1 L',
+        'neck_finish': '28 mm PCO / Flip-Top',
+        'resin_grade': 'Virgin Crystal-Clear PET',
+        'lead_time': '5–7 Business Days',
+    },
+    {
+        'id': 'ergonomic-trigger-spray',
+        'name': 'Ergonomic Trigger Spray Bottle',
+        'category': 'pet',
+        'category_label': 'PET',
+        'img_url': 'assets/products/product-02-trigger-spray.jpg',
+        'is_static': True,
+        'summary': 'Contoured finger-grip spray bottle engineered for surface cleaners, sanitizers, glass care, and home care triggers.',
+        'capacities': '500 ml, 750 ml',
+        'neck_finish': '28/410 Trigger Neck',
+        'resin_grade': 'Chemical-Resistant Virgin PET',
+        'lead_time': '5–7 Business Days',
+    },
+    {
+        'id': 'opaque-white-ribbed',
+        'name': 'Opaque White Ribbed Bottle',
+        'category': 'hdpe',
+        'category_label': 'HDPE',
+        'img_url': 'assets/products/product-03-white-ribbed.jpg',
+        'is_static': True,
+        'summary': 'High-opacity white ribbed bottle built for light-sensitive dairy, agro-care, and household chemical formulations.',
+        'capacities': '500 ml, 1 L',
+        'neck_finish': '28 mm / 38 mm Screw Neck',
+        'resin_grade': 'Food-Grade High-Density PE / Opaque',
+        'lead_time': '5–7 Business Days',
+    },
+    {
+        'id': 'classic-ribbed-water',
+        'name': 'Classic Ribbed Water Bottle',
+        'category': 'pet',
+        'category_label': 'PET',
+        'img_url': 'assets/products/product-04-clear-ribbed-water.jpg',
+        'is_static': True,
+        'summary': 'Lightweight horizontal-ribbed mineral water bottle offering high top-load crush strength for high-speed bottling lines.',
+        'capacities': '500 ml, 1 L, 2 L',
+        'neck_finish': '28 mm PCO 1881',
+        'resin_grade': 'Food-Grade Virgin PET (IS 14543)',
+        'lead_time': '3–5 Business Days',
+    },
+    {
+        'id': 'tall-flat-cylinder',
+        'name': 'Tall Flat-Shoulder Cylinder Bottle',
+        'category': 'pet',
+        'category_label': 'PET',
+        'img_url': 'assets/products/product-05-tall-flat-cylinder.jpg',
+        'is_static': True,
+        'summary': 'Sleek straight-walled cylindrical bottle with crisp flat shoulders for lotions, toners, handwash, and personal care.',
+        'capacities': '200 ml, 300 ml, 500 ml',
+        'neck_finish': '24/410 & 28/410',
+        'resin_grade': 'Cosmetic-Grade Crystal PET',
+        'lead_time': '5–7 Business Days',
+    },
+    {
+        'id': 'slim-round-shoulder',
+        'name': 'Slim Round-Shoulder Bottle',
+        'category': 'pet',
+        'category_label': 'PET',
+        'img_url': 'assets/products/product-06-slim-round-shoulder.jpg',
+        'is_static': True,
+        'summary': 'Slender tall silhouette with smooth round shoulders designed for hair oils, mist sprays, and premium beverages.',
+        'capacities': '150 ml, 250 ml, 400 ml',
+        'neck_finish': '24/410 Screw / Mist',
+        'resin_grade': 'Food & Cosmetic Grade PET',
+        'lead_time': '5–7 Business Days',
+    },
+    {
+        'id': 'ribbed-globe-round',
+        'name': 'Ribbed Globe Round Bottle',
+        'category': 'pet',
+        'category_label': 'PET',
+        'img_url': 'assets/products/product-07-ribbed-globe.jpg',
+        'is_static': True,
+        'summary': 'Compact spherical ribbed bottle ideal for honey, specialty juices, confectionery, and boutique food packaging.',
+        'capacities': '200 ml, 300 ml, 500 ml',
+        'neck_finish': '28 mm / 38 mm CTC',
+        'resin_grade': 'Food-Grade Virgin PET',
+        'lead_time': '5–7 Business Days',
+    },
+    {
+        'id': 'emerald-ribbed-oil',
+        'name': 'Emerald Ribbed Edible Oil Bottle',
+        'category': 'pet',
+        'category_label': 'PET',
+        'img_url': 'assets/products/product-08-green-ribbed-oil.jpg',
+        'is_static': True,
+        'summary': 'UV-tinted green ribbed bottle crafted to protect coconut oil, sesame oil, herbal oils, and specialty liquids.',
+        'capacities': '500 ml, 1 L',
+        'neck_finish': '28 mm Oil-Spout Neck',
+        'resin_grade': 'Food-Grade Tinted Virgin PET',
+        'lead_time': '5–7 Business Days',
+    },
+    {
+        'id': 'tall-boston-round',
+        'name': 'Tall Boston Round Bullet Bottle',
+        'category': 'pet',
+        'category_label': 'PET',
+        'img_url': 'assets/products/product-09-tall-boston-round.jpg',
+        'is_static': True,
+        'summary': 'Smooth unribbed rounded-shoulder bottle offering a clean 360-degree label panel for cosmetics, syrups, and beverages.',
+        'capacities': '300 ml, 500 ml, 750 ml',
+        'neck_finish': '24/410 & 28/410',
+        'resin_grade': 'Food & Pharma Grade Virgin PET',
+        'lead_time': '5–7 Business Days',
+    },
+    {
+        'id': 'compact-flat-cylinder',
+        'name': 'Compact Flat-Shoulder Cylinder Bottle',
+        'category': 'pet',
+        'category_label': 'PET',
+        'img_url': 'assets/products/product-10-short-flat-cylinder.jpg',
+        'is_static': True,
+        'summary': 'Compact straight-sided flat-shoulder bottle tailored for serums, travel-size toiletries, concentrates, and oils.',
+        'capacities': '100 ml, 150 ml, 200 ml',
+        'neck_finish': '20/410 & 24/410',
+        'resin_grade': 'Cosmetic-Grade Virgin PET',
+        'lead_time': '5–7 Business Days',
+    },
+    {
+        'id': 'square-faceted-long-neck',
+        'name': 'Square Faceted Long-Neck Bottle',
+        'category': 'pet',
+        'category_label': 'PET',
+        'img_url': 'assets/products/product-11-square-long-neck.jpg',
+        'is_static': True,
+        'summary': 'Sharp chamfered square profile with an elongated pouring neck for gourmet sauces, vinegar, syrups, and spirits.',
+        'capacities': '500 ml, 750 ml, 1 L',
+        'neck_finish': '28 mm ROPP / Tamper-Evident',
+        'resin_grade': 'Food-Grade Heavy-Wall PET',
+        'lead_time': '7–10 Business Days',
+    },
+]
+
+
+def _get_catalog_products():
+    db_products = Product.objects.filter(is_active=True)
+    if db_products.exists():
+        items = []
+        for product in db_products:
+            items.append({
+                'id': f'db-{product.pk}',
+                'name': product.name,
+                'category': product.category,
+                'category_label': product.get_category_display(),
+                'resolved_img': (
+                    product.image.url
+                    if product.image
+                    else static('images/pet_bottle_conveyor_dark_1796464279557.jpg')
+                ),
+                'summary': product.summary,
+                'capacities': product.capacities,
+                'neck_finish': product.neck_finish,
+                'resin_grade': product.resin_grade,
+                'lead_time': product.lead_time,
+            })
+        return items
+
+    return [
+        {**item, 'resolved_img': static(item['img_url'])}
+        for item in CATALOG_PRODUCTS
+    ]
+
+
+@require_GET
+def home(request):
+    all_products = _get_catalog_products()
+    context = {
+        'brand': BRAND_INFO,
+        'hero_metrics': HERO_METRICS,
+        'why_choose_us': WHY_CHOOSE_US,
+        'services': SERVICES,
+        'products': all_products[:4],
+        'total_products_count': len(all_products),
+        'gallery_items': GALLERY_ITEMS,
+        'testimonials': TESTIMONIALS,
+    }
+    return render(request, 'core/home.html', context)
+
+
+@require_GET
+def about(request):
+    context = {
+        'brand': BRAND_INFO,
+        'journey_steps': ABOUT_JOURNEY,
+        'sustainability_pillars': SUSTAINABILITY_PILLARS,
+    }
+    return render(request, 'core/about.html', context)
+
+
+@require_GET
+def products(request):
+    all_products = _get_catalog_products()
+    context = {
+        'brand': BRAND_INFO,
+        'products': all_products,
+        'total_products_count': len(all_products),
+    }
+    return render(request, 'core/products.html', context)
+
+
+@require_POST
+def submit_quote(request):
+    if request.content_type and 'application/json' in request.content_type:
+        try:
+            payload = json.loads(request.body.decode('utf-8'))
+        except json.JSONDecodeError:
+            return JsonResponse({'ok': False, 'error': 'Invalid request payload.'}, status=400)
+    else:
+        payload = request.POST
+
+    name = str(payload.get('name', '')).strip()
+    phone = str(payload.get('phone', '')).strip()
+    email = str(payload.get('email', '')).strip()
+    company_volume = str(payload.get('company_volume', '')).strip()
+
+    if len(name) < 2:
+        return JsonResponse(
+            {'ok': False, 'error': 'Please enter your name so our sales desk can address you.'},
+            status=400,
+        )
+
+    digits_only = re.sub(r'\D', '', phone)
+    if len(digits_only) < 7:
+        return JsonResponse(
+            {'ok': False, 'error': 'Please enter a valid phone or WhatsApp number.'},
+            status=400,
+        )
+
+    if email:
+        try:
+            validate_email(email)
+        except ValidationError:
+            return JsonResponse(
+                {'ok': False, 'error': 'Please enter a valid email address.'},
+                status=400,
+            )
+
+    QuoteInquiry.objects.create(
+        name=name[:120],
+        phone=phone[:40],
+        email=email[:254],
+        company_volume=company_volume[:255],
+    )
+
+    return JsonResponse(
+        {'ok': True, 'message': 'Thank you. Our Attingal team will call you shortly.'},
+        status=201,
+    )
