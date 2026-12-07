@@ -204,10 +204,21 @@
               What We Offer
             </h2>
           </div>
-          <p class="text-sm sm:text-base text-pgp-muted max-w-md leading-relaxed">
-            Delivering innovation in plastic manufacturing with precision, speed, and
-            sustainability for businesses of all sizes.
-          </p>
+          <div class="flex flex-col sm:flex-row sm:items-end gap-4">
+            <p class="text-sm sm:text-base text-pgp-muted max-w-md leading-relaxed">
+              Delivering innovation in plastic manufacturing with precision, speed, and
+              sustainability for businesses of all sizes.
+            </p>
+            <a
+              href="{% url 'core:services' %}"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors whitespace-nowrap shrink-0 w-fit"
+            >
+              <span>View All Services</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+              </svg>
+            </a>
+          </div>
         </div>
 
         <!-- Desktop Horizontal Expanding Accordion -->

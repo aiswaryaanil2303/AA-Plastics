@@ -2,6 +2,7 @@ import json
 import re
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
+from django.db import OperationalError
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.templatetags.static import static
@@ -383,8 +384,13 @@ CATALOG_PRODUCTS = [
 
 
 def _get_catalog_products():
-    db_products = Product.objects.filter(is_active=True)
-    if db_products.exists():
+    try:
+        db_products = Product.objects.filter(is_active=True)
+        has_db_products = db_products.exists()
+    except OperationalError:
+        has_db_products = False
+
+    if has_db_products:
         items = []
         for product in db_products:
             items.append({
@@ -435,6 +441,100 @@ def about(request):
         'sustainability_pillars': SUSTAINABILITY_PILLARS,
     }
     return render(request, 'core/about.html', context)
+
+
+SERVICES_PAGE_ITEMS = [
+    {
+        'id': 'custom-molding',
+        'number': '01',
+        'title': 'Custom Molding',
+        'description': 'Tailored plastic molding solutions for brands with unique requirements — from innovative shapes to premium finishes that set your products apart.',
+        'inquiry_topic': 'Custom Molding',
+        'static_img': 'images/plastic_mold_tooling_macro_1796464280508.jpg',
+        'alt': 'Precision CNC-machined custom plastic blow mold cavities',
+    },
+    {
+        'id': 'pet-hdpe-bottling',
+        'number': '02',
+        'title': 'PET & HDPE Bottling',
+        'description': 'Manufacturing premium-grade PET and HDPE bottles with superior durability, safety assurance, and consistent quality standards.',
+        'inquiry_topic': 'PET & HDPE Bottling',
+        'static_img': 'images/plastic_blow_molding_line_1796464280044.jpg',
+        'alt': 'Automated PET bottle stretch blow molding machine',
+    },
+    {
+        'id': 'complete-packaging-solutions',
+        'number': '03',
+        'title': 'Complete Packaging Solutions',
+        'description': 'From initial concept to final delivery — we design comprehensive packaging solutions that enhance shelf presence and optimize functionality.',
+        'inquiry_topic': 'Complete Packaging Solutions',
+        'static_img': 'images/pet_bottle_conveyor_dark_1796464279557.jpg',
+        'alt': 'Crystal-clear food-grade bottles on automated conveyor line',
+    },
+    {
+        'id': 'sustainable-products',
+        'number': '04',
+        'title': 'Sustainable Products',
+        'description': 'Eco-conscious products crafted using 100% recyclable materials that support environmental sustainability and reduce carbon footprint.',
+        'inquiry_topic': 'Sustainable Products',
+        'static_img': 'images/sustainable_rpet_preforms_1796619417405.jpg',
+        'alt': 'Recycled rPET pellets and translucent eco-grade bottle preforms in stainless hopper',
+    },
+    {
+        'id': 'bulk-order-fulfillment',
+        'number': '05',
+        'title': 'Bulk Order Fulfillment',
+        'description': 'High-capacity production facilities equipped to handle and deliver large-scale bulk orders with exceptional speed and unwavering quality.',
+        'inquiry_topic': 'Bulk Order Fulfillment',
+        'static_img': 'images/bulk_bottle_dispatch_bay_1796619417504.jpg',
+        'alt': 'Shrink-wrapped pallets of food-grade PET bottles ready for bulk dispatch',
+    },
+    {
+        'id': 'product-innovation',
+        'number': '06',
+        'title': 'Product Innovation',
+        'description': 'Our dedicated R&D team collaborates closely with clients to transform unique packaging concepts into market-ready innovative solutions.',
+        'inquiry_topic': 'Product Innovation',
+        'static_img': 'images/bottle_precision_qc_lab_1796619418774.jpg',
+        'alt': 'Digital vernier calipers measuring PET bottle neck tolerance in R&D lab',
+    },
+]
+
+SERVICES_METRICS = [
+    {'value': '500+', 'label': 'Happy Clients'},
+    {'value': '15+', 'label': 'Years Experience'},
+    {'value': '1M+', 'label': 'Products Delivered'},
+    {'value': '24/7', 'label': 'Support Available'},
+]
+
+SERVICES_HIGHLIGHTS = [
+    {
+        'number': '01.',
+        'title': 'Premium Quality',
+        'description': 'Stringent inline metrology, virgin food-grade resins, and consistent bottle wall uniformity.',
+    },
+    {
+        'number': '02.',
+        'title': 'Fast Delivery',
+        'description': 'High-capacity molding lines and palletized dispatch bays built for reliable on-time schedules.',
+    },
+    {
+        'number': '03.',
+        'title': 'Customer Satisfaction',
+        'description': 'Responsive custom tooling support and dedicated service from concept through bulk supply.',
+    },
+]
+
+
+@require_GET
+def services(request):
+    context = {
+        'brand': BRAND_INFO,
+        'services_list': SERVICES_PAGE_ITEMS,
+        'services_metrics': SERVICES_METRICS,
+        'services_highlights': SERVICES_HIGHLIGHTS,
+    }
+    return render(request, 'core/services.html', context)
 
 
 @require_GET
