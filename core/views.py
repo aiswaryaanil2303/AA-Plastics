@@ -25,7 +25,7 @@ HERO_METRICS = [
     {'value': '15+', 'label': 'Years Experience'},
     {'value': '500+', 'label': 'Happy Clients'},
     {'value': '1M+', 'label': 'Products Made'},
-    {'value': 'ISO Certified', 'label': 'A.A. Plastics Factory · Est. 2005'},
+    {'value': 'Est. 2005', 'label': 'A.A. Plastics Factory · Kerala'},
 ]
 
 WHY_CHOOSE_US = [
@@ -236,12 +236,42 @@ SUSTAINABILITY_PILLARS = [
 ]
 
 
+PRODUCT_CATEGORIES = [
+    {
+        'id': 'pet',
+        'number': '01.',
+        'title': 'PET Bottles',
+        'subtitle': 'Crystal-Clear Virgin & rPET',
+        'description': 'Food-grade PET bottles for mineral water, beverages, edible oils, sauces, home care, and personal care packaging.',
+        'static_img': 'assets/products/product-04-clear-ribbed-water.jpg',
+        'alt': 'Clear PET bottles manufactured by A.A. Plastics',
+    },
+    {
+        'id': 'hdpe',
+        'number': '02.',
+        'title': 'HDPE Bottles',
+        'subtitle': 'High-Density Opaque Containers',
+        'description': 'Durable, chemical-resistant HDPE bottles built for dairy, agro-care, pharmaceuticals, and household liquids.',
+        'static_img': 'assets/products/product-03-white-ribbed.jpg',
+        'alt': 'Opaque white HDPE bottles manufactured by A.A. Plastics',
+    },
+    {
+        'id': 'jar',
+        'number': '03.',
+        'title': 'PET Jars',
+        'subtitle': 'Wide-Mouth Food & Storage Jars',
+        'description': 'Clarity-rich wide-mouth PET jars engineered for honey, spices, confectionery, dry fruits, and specialty foods.',
+        'static_img': 'assets/products/product-07-ribbed-globe.jpg',
+        'alt': 'Wide-mouth PET jars manufactured by A.A. Plastics',
+    },
+]
+
 CATALOG_PRODUCTS = [
     {
         'id': 'ergonomic-swirl-contour',
         'name': 'Ergonomic Swirl Contour Bottle',
         'category': 'pet',
-        'category_label': 'PET',
+        'category_label': 'PET Bottle',
         'img_url': 'assets/products/product-01-swirl-contour.jpg',
         'is_static': True,
         'summary': 'Curved ergonomic dishwash and liquid detergent PET bottle with molded swirl grip ribs for effortless pouring.',
@@ -254,7 +284,7 @@ CATALOG_PRODUCTS = [
         'id': 'ergonomic-trigger-spray',
         'name': 'Ergonomic Trigger Spray Bottle',
         'category': 'pet',
-        'category_label': 'PET',
+        'category_label': 'PET Bottle',
         'img_url': 'assets/products/product-02-trigger-spray.jpg',
         'is_static': True,
         'summary': 'Contoured finger-grip spray bottle engineered for surface cleaners, sanitizers, glass care, and home care triggers.',
@@ -267,7 +297,7 @@ CATALOG_PRODUCTS = [
         'id': 'opaque-white-ribbed',
         'name': 'Opaque White Ribbed Bottle',
         'category': 'hdpe',
-        'category_label': 'HDPE',
+        'category_label': 'HDPE Bottle',
         'img_url': 'assets/products/product-03-white-ribbed.jpg',
         'is_static': True,
         'summary': 'High-opacity white ribbed bottle built for light-sensitive dairy, agro-care, and household chemical formulations.',
@@ -280,7 +310,7 @@ CATALOG_PRODUCTS = [
         'id': 'classic-ribbed-water',
         'name': 'Classic Ribbed Water Bottle',
         'category': 'pet',
-        'category_label': 'PET',
+        'category_label': 'PET Bottle',
         'img_url': 'assets/products/product-04-clear-ribbed-water.jpg',
         'is_static': True,
         'summary': 'Lightweight horizontal-ribbed mineral water bottle offering high top-load crush strength for high-speed bottling lines.',
@@ -293,7 +323,7 @@ CATALOG_PRODUCTS = [
         'id': 'tall-flat-cylinder',
         'name': 'Tall Flat-Shoulder Cylinder Bottle',
         'category': 'pet',
-        'category_label': 'PET',
+        'category_label': 'PET Bottle',
         'img_url': 'assets/products/product-05-tall-flat-cylinder.jpg',
         'is_static': True,
         'summary': 'Sleek straight-walled cylindrical bottle with crisp flat shoulders for lotions, toners, handwash, and personal care.',
@@ -306,7 +336,7 @@ CATALOG_PRODUCTS = [
         'id': 'slim-round-shoulder',
         'name': 'Slim Round-Shoulder Bottle',
         'category': 'pet',
-        'category_label': 'PET',
+        'category_label': 'PET Bottle',
         'img_url': 'assets/products/product-06-slim-round-shoulder.jpg',
         'is_static': True,
         'summary': 'Slender tall silhouette with smooth round shoulders designed for hair oils, mist sprays, and premium beverages.',
@@ -319,7 +349,7 @@ CATALOG_PRODUCTS = [
         'id': 'ribbed-globe-round',
         'name': 'Ribbed Globe Round Bottle',
         'category': 'pet',
-        'category_label': 'PET',
+        'category_label': 'PET Bottle',
         'img_url': 'assets/products/product-07-ribbed-globe.jpg',
         'is_static': True,
         'summary': 'Compact spherical ribbed bottle ideal for honey, specialty juices, confectionery, and boutique food packaging.',
@@ -332,7 +362,7 @@ CATALOG_PRODUCTS = [
         'id': 'emerald-ribbed-oil',
         'name': 'Emerald Ribbed Edible Oil Bottle',
         'category': 'pet',
-        'category_label': 'PET',
+        'category_label': 'PET Bottle',
         'img_url': 'assets/products/product-08-green-ribbed-oil.jpg',
         'is_static': True,
         'summary': 'UV-tinted green ribbed bottle crafted to protect coconut oil, sesame oil, herbal oils, and specialty liquids.',
@@ -345,7 +375,7 @@ CATALOG_PRODUCTS = [
         'id': 'tall-boston-round',
         'name': 'Tall Boston Round Bullet Bottle',
         'category': 'pet',
-        'category_label': 'PET',
+        'category_label': 'PET Bottle',
         'img_url': 'assets/products/product-09-tall-boston-round.jpg',
         'is_static': True,
         'summary': 'Smooth unribbed rounded-shoulder bottle offering a clean 360-degree label panel for cosmetics, syrups, and beverages.',
@@ -358,7 +388,7 @@ CATALOG_PRODUCTS = [
         'id': 'compact-flat-cylinder',
         'name': 'Compact Flat-Shoulder Cylinder Bottle',
         'category': 'pet',
-        'category_label': 'PET',
+        'category_label': 'PET Bottle',
         'img_url': 'assets/products/product-10-short-flat-cylinder.jpg',
         'is_static': True,
         'summary': 'Compact straight-sided flat-shoulder bottle tailored for serums, travel-size toiletries, concentrates, and oils.',
@@ -371,7 +401,7 @@ CATALOG_PRODUCTS = [
         'id': 'square-faceted-long-neck',
         'name': 'Square Faceted Long-Neck Bottle',
         'category': 'pet',
-        'category_label': 'PET',
+        'category_label': 'PET Bottle',
         'img_url': 'assets/products/product-11-square-long-neck.jpg',
         'is_static': True,
         'summary': 'Sharp chamfered square profile with an elongated pouring neck for gourmet sauces, vinegar, syrups, and spirits.',
@@ -425,7 +455,7 @@ def home(request):
         'hero_metrics': HERO_METRICS,
         'why_choose_us': WHY_CHOOSE_US,
         'services': SERVICES,
-        'products': all_products[:4],
+        'product_categories': PRODUCT_CATEGORIES,
         'total_products_count': len(all_products),
         'gallery_items': GALLERY_ITEMS,
         'testimonials': TESTIMONIALS,
@@ -540,10 +570,14 @@ def services(request):
 @require_GET
 def products(request):
     all_products = _get_catalog_products()
+    requested_cat = request.GET.get('category', 'all').strip().lower()
+    if requested_cat not in ('all', 'pet', 'hdpe', 'jar'):
+        requested_cat = 'all'
     context = {
         'brand': BRAND_INFO,
         'products': all_products,
         'total_products_count': len(all_products),
+        'initial_category': requested_cat,
     }
     return render(request, 'core/products.html', context)
 

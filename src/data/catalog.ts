@@ -20,7 +20,7 @@ export interface WhyChooseUsItem {
 export interface BottleProduct {
   id: string;
   name: string;
-  category: 'pet' | 'hdpe';
+  category: 'pet' | 'hdpe' | 'jar';
   categoryLabel: string;
   img: string;
   alt: string;
@@ -60,7 +60,7 @@ export const BRAND_INFO = {
 };
 
 
-export const HERO_VIDEO_SRC = '/assets/plastic_factory_premium.mp4';
+export const HERO_VIDEO_SRC = '/assets/hero_home_bg.mp4';
 export const HERO_POSTER_SRC =
   '/src/assets/images/plastic_blow_molding_line_1796464280044.jpg';
 
@@ -68,7 +68,7 @@ export const HERO_METRICS = [
   { value: '15+', label: 'Years Experience' },
   { value: '500+', label: 'Happy Clients' },
   { value: '1M+', label: 'Products Made' },
-  { value: 'ISO Certified', label: 'A.A. Plastics Factory · Est. 2005' },
+  { value: 'Est. 2005', label: 'A.A. Plastics Factory · Kerala' },
 ];
 
 
@@ -159,6 +159,49 @@ export const WHY_CHOOSE_US: WhyChooseUsItem[] = [
     title: 'Client-Centric',
     description:
       'We prioritize client needs and provide tailored solutions with exceptional service quality.',
+  },
+];
+
+export interface ProductCategoryItem {
+  id: 'pet' | 'hdpe' | 'jar';
+  number: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  img: string;
+  alt: string;
+}
+
+export const PRODUCT_CATEGORIES: ProductCategoryItem[] = [
+  {
+    id: 'pet',
+    number: '01.',
+    title: 'PET Bottles',
+    subtitle: 'Crystal-Clear Virgin & rPET',
+    description:
+      'Food-grade PET bottles for mineral water, beverages, edible oils, sauces, home care, and personal care packaging.',
+    img: '/assets/products/product-04-clear-ribbed-water.jpg',
+    alt: 'Clear PET bottles manufactured by A.A. Plastics',
+  },
+  {
+    id: 'hdpe',
+    number: '02.',
+    title: 'HDPE Bottles',
+    subtitle: 'High-Density Opaque Containers',
+    description:
+      'Durable, chemical-resistant HDPE bottles built for dairy, agro-care, pharmaceuticals, and household liquids.',
+    img: '/assets/products/product-03-white-ribbed.jpg',
+    alt: 'Opaque white HDPE bottles manufactured by A.A. Plastics',
+  },
+  {
+    id: 'jar',
+    number: '03.',
+    title: 'PET Jars',
+    subtitle: 'Wide-Mouth Food & Storage Jars',
+    description:
+      'Clarity-rich wide-mouth PET jars engineered for honey, spices, confectionery, dry fruits, and specialty foods.',
+    img: '/assets/products/product-07-ribbed-globe.jpg',
+    alt: 'Wide-mouth PET jars manufactured by A.A. Plastics',
   },
 ];
 

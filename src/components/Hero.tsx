@@ -58,7 +58,7 @@ export function Hero() {
               playsInline
               poster={HERO_POSTER_SRC}
               onError={() => setVideoError(true)}
-              className="w-full h-full object-cover opacity-55"
+              className="w-full h-full object-cover object-center opacity-80"
             >
               <source src={HERO_VIDEO_SRC} type="video/mp4" />
             </video>
@@ -67,17 +67,17 @@ export function Hero() {
               src={HERO_POSTER_SRC}
               alt="Automated PET plastic blow molding line at A.A. Plastics"
               referrerPolicy="no-referrer"
-              className="w-full h-full object-cover opacity-45"
+              className="w-full h-full object-cover opacity-75"
             />
           )}
 
-          {/* Moody dark atmospheric scrim */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#232222]/65 via-[#232222]/40 to-[#232222]/85" />
+          {/* Mild dark atmospheric scrim */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#232222]/50 via-[#232222]/30 to-[#232222]/60" />
         </div>
 
         {/* Centered Editorial Headline */}
         <div className="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col items-center text-center">
-          <h1 className="font-serif font-normal text-5xl sm:text-6xl lg:text-[84px] leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)] text-balance">
+          <h1 className="font-serif font-normal text-5xl sm:text-7xl lg:text-[96px] xl:text-[104px] leading-[1.04] tracking-[-0.02em] text-white drop-shadow-[0_4px_28px_rgba(0,0,0,0.75)] text-balance">
             Fired by Imagination,
             <br />
             Molded to Perfection
@@ -99,7 +99,7 @@ export function Hero() {
             type="button"
             onClick={handleTogglePlayback}
             aria-pressed={!isPlaying}
-            className="absolute bottom-5 right-5 z-20 hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/50 backdrop-blur-sm border border-white/15 text-xs font-mono text-white/90 hover:bg-black/80 transition-colors cursor-pointer whitespace-nowrap"
+            className="absolute bottom-5 left-5 z-20 hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-black/50 backdrop-blur-sm border border-white/15 text-xs font-mono text-white/90 hover:bg-black/80 transition-colors cursor-pointer whitespace-nowrap"
           >
             {isPlaying ? (
               <>

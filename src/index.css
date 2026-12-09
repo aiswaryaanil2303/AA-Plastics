@@ -81,6 +81,31 @@
   animation-play-state: paused !important;
 }
 
+@keyframes floatZoomIn {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+.floating-zoom-btn {
+  animation: floatZoomIn 2.2s ease-in-out infinite;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.floating-zoom-btn-delay {
+  animation-delay: 1.1s;
+}
+
+.floating-zoom-btn:hover {
+  animation-play-state: paused;
+  transform: scale(1.18);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -92,5 +117,8 @@
   }
   .pgp-nav-link::after {
     transition: none;
+  }
+  .floating-zoom-btn {
+    animation: none !important;
   }
 }

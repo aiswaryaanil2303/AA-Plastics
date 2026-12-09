@@ -326,34 +326,69 @@
   renderDesktopAccordion();
   renderMobileAccordion();
 
-  // 5. Products Filter & Spec Modal (when products exist in Django DB)
+  // 5. Products Filter & Spec Modal
   const productFilters = Array.from(document.querySelectorAll('.product-filter-btn'));
   const productCards = Array.from(document.querySelectorAll('.product-card'));
+  const productsEmptyState = document.getElementById('products-empty-state');
   const bottleModal = document.getElementById('bottle-modal');
   const bottleModalClose = document.getElementById('bottle-modal-close');
   const bottleModalCancel = document.getElementById('bottle-modal-cancel');
   const bottleModalRequest = document.getElementById('bottle-modal-request');
   let activeModalTopic = '';
 
+  function applyProductFilter(cat, updateUrl) {
+    const activeCat = cat || 'all';
+    productFilters.forEach((b) => {
+      const selected = b.getAttribute('data-category') === activeCat;
+      b.setAttribute('aria-pressed', String(selected));
+      b.classList.toggle('bg-pgp-dark', selected);
+      b.classList.toggle('text-white', selected);
+      b.classList.toggle('border', !selected);
+      b.classList.toggle('border-pgp-border', !selected);
+      b.classList.toggle('bg-white', !selected);
+      b.classList.toggle('text-pgp-ink', !selected);
+    });
+
+    let visibleCount = 0;
+    productCards.forEach((card) => {
+      const cardCat = card.getAttribute('data-category');
+      const hide = activeCat !== 'all' && cardCat !== activeCat;
+      card.classList.toggle('hidden', hide);
+      if (!hide) visibleCount += 1;
+    });
+
+    if (productsEmptyState) {
+      productsEmptyState.classList.toggle('hidden', visibleCount > 0);
+    }
+
+    if (updateUrl && window.history && window.history.replaceState) {
+      const url = new URL(window.location.href);
+      if (activeCat === 'all') {
+        url.searchParams.delete('category');
+      } else {
+        url.searchParams.set('category', activeCat);
+      }
+      window.history.replaceState({}, '', url.toString());
+    }
+  }
+
   productFilters.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const cat = btn.getAttribute('data-category');
-      productFilters.forEach((b) => {
-        const selected = b === btn;
-        b.setAttribute('aria-pressed', String(selected));
-        b.classList.toggle('bg-pgp-dark', selected);
-        b.classList.toggle('text-white', selected);
-        b.classList.toggle('border', !selected);
-        b.classList.toggle('border-pgp-border', !selected);
-        b.classList.toggle('bg-white', !selected);
-        b.classList.toggle('text-pgp-ink', !selected);
-      });
-      productCards.forEach((card) => {
-        const cardCat = card.getAttribute('data-category');
-        card.classList.toggle('hidden', cat !== 'all' && cardCat !== cat);
-      });
+      const cat = btn.getAttribute('data-category') || 'all';
+      applyProductFilter(cat, true);
     });
   });
+
+  if (productFilters.length) {
+    const urlCat = new URLSearchParams(window.location.search).get('category');
+    if (urlCat) {
+      applyProductFilter(urlCat.toLowerCase(), false);
+    } else {
+      const sectionEl = document.querySelector('[data-initial-category]');
+      const initialCat = sectionEl ? sectionEl.getAttribute('data-initial-category') : 'all';
+      applyProductFilter(initialCat || 'all', false);
+    }
+  }
 
   function openBottleModal(card) {
     if (!bottleModal) return;

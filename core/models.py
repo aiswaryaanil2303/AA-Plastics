@@ -3,8 +3,9 @@ from django.db import models
 
 class Product(models.Model):
     CATEGORY_CHOICES = [
-        ('pet', 'PET'),
-        ('hdpe', 'HDPE'),
+        ('pet', 'PET Bottle'),
+        ('hdpe', 'HDPE Bottle'),
+        ('jar', 'PET Jar'),
     ]
 
     name = models.CharField(max_length=160)

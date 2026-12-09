@@ -7,6 +7,7 @@ dist
 design
 staticfiles
 public/assets/aistudio
+public/assets/plastic_factory_premium.mp4
 *.log
 __pycache__
 *.py[cod]

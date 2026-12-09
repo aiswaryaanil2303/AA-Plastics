@@ -4,15 +4,16 @@ import { BOTTLE_PRODUCTS, type BottleProduct } from '../data/catalog';
 import { ResilientImage } from './ResilientImage';
 
 interface BottleLineupProps {
-  activeCategory: 'all' | 'pet' | 'hdpe';
-  onCategoryChange: (cat: 'all' | 'pet' | 'hdpe') => void;
+  activeCategory: 'all' | 'pet' | 'hdpe' | 'jar';
+  onCategoryChange: (cat: 'all' | 'pet' | 'hdpe' | 'jar') => void;
   onRequestSample: (topic: string) => void;
 }
 
-const FILTER_OPTIONS: { id: 'all' | 'pet' | 'hdpe'; label: string }[] = [
+const FILTER_OPTIONS: { id: 'all' | 'pet' | 'hdpe' | 'jar'; label: string }[] = [
   { id: 'all', label: 'All' },
-  { id: 'pet', label: 'PET' },
-  { id: 'hdpe', label: 'HDPE' },
+  { id: 'pet', label: 'PET Bottles' },
+  { id: 'hdpe', label: 'HDPE Bottles' },
+  { id: 'jar', label: 'PET Jars' },
 ];
 
 function BottleCard({

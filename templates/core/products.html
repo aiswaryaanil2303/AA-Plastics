@@ -37,7 +37,7 @@
     </section>
 
     <!-- 2. FULL PRODUCT CATALOG GRID -->
-    <section class="bg-white border-b border-pgp-border py-16 md:py-20">
+    <section class="bg-white border-b border-pgp-border py-16 md:py-20" data-initial-category="{{ initial_category }}">
       <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 pb-6 border-b border-pgp-border">
           <div>
@@ -45,36 +45,62 @@
               Official Catalog
             </span>
             <h2 class="font-serif font-normal text-3xl sm:text-4xl text-pgp-ink mt-1">
-              Explore All Bottles
+              Explore All Products
             </h2>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by resin type">
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by product category">
             <button
               type="button"
               data-category="all"
-              aria-pressed="true"
-              class="product-filter-btn px-5 py-2 rounded-full text-xs font-mono transition-colors cursor-pointer whitespace-nowrap bg-pgp-dark text-white"
+              aria-pressed="{% if initial_category == 'all' %}true{% else %}false{% endif %}"
+              class="product-filter-btn px-5 py-2 rounded-full text-xs font-mono transition-colors cursor-pointer whitespace-nowrap {% if initial_category == 'all' %}bg-pgp-dark text-white{% else %}border border-pgp-border bg-white text-pgp-ink hover:border-pgp-ink{% endif %}"
             >
               All ({{ total_products_count }})
             </button>
             <button
               type="button"
               data-category="pet"
-              aria-pressed="false"
-              class="product-filter-btn px-5 py-2 rounded-full text-xs font-mono transition-colors cursor-pointer whitespace-nowrap border border-pgp-border bg-white text-pgp-ink hover:border-pgp-ink"
+              aria-pressed="{% if initial_category == 'pet' %}true{% else %}false{% endif %}"
+              class="product-filter-btn px-5 py-2 rounded-full text-xs font-mono transition-colors cursor-pointer whitespace-nowrap {% if initial_category == 'pet' %}bg-pgp-dark text-white{% else %}border border-pgp-border bg-white text-pgp-ink hover:border-pgp-ink{% endif %}"
             >
-              PET
+              PET Bottles
             </button>
             <button
               type="button"
               data-category="hdpe"
-              aria-pressed="false"
-              class="product-filter-btn px-5 py-2 rounded-full text-xs font-mono transition-colors cursor-pointer whitespace-nowrap border border-pgp-border bg-white text-pgp-ink hover:border-pgp-ink"
+              aria-pressed="{% if initial_category == 'hdpe' %}true{% else %}false{% endif %}"
+              class="product-filter-btn px-5 py-2 rounded-full text-xs font-mono transition-colors cursor-pointer whitespace-nowrap {% if initial_category == 'hdpe' %}bg-pgp-dark text-white{% else %}border border-pgp-border bg-white text-pgp-ink hover:border-pgp-ink{% endif %}"
             >
-              HDPE
+              HDPE Bottles
+            </button>
+            <button
+              type="button"
+              data-category="jar"
+              aria-pressed="{% if initial_category == 'jar' %}true{% else %}false{% endif %}"
+              class="product-filter-btn px-5 py-2 rounded-full text-xs font-mono transition-colors cursor-pointer whitespace-nowrap {% if initial_category == 'jar' %}bg-pgp-dark text-white{% else %}border border-pgp-border bg-white text-pgp-ink hover:border-pgp-ink{% endif %}"
+            >
+              PET Jars
             </button>
           </div>
+        </div>
+
+        <div id="products-empty-state" class="hidden bg-pgp-soft border border-pgp-border rounded-2xl p-8 sm:p-10 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="flex flex-col gap-2 max-w-xl">
+            <h3 class="font-serif text-2xl text-pgp-ink">
+              No products listed in this category yet
+            </h3>
+            <p class="text-sm text-pgp-muted leading-relaxed">
+              New images and specifications for this category are being added. Contact our Attingal
+              team for custom samples and mold dimensions.
+            </p>
+          </div>
+          <a
+            href="{% url 'core:home' %}#contact"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors whitespace-nowrap w-fit"
+          >
+            <span>Request Specs</span>
+          </a>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
@@ -89,7 +115,7 @@
             data-neck-finish="{{ product.neck_finish }}"
             data-resin-grade="{{ product.resin_grade }}"
             data-lead-time="{{ product.lead_time }}"
-            class="product-card bg-pgp-soft border border-pgp-border rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:shadow-[0_22px_44px_-16px_rgba(22,21,20,0.14)] hover:border-pgp-orange/40"
+            class="product-card {% if initial_category != 'all' and product.category != initial_category %}hidden {% endif %}bg-pgp-soft border border-pgp-border rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:shadow-[0_22px_44px_-16px_rgba(22,21,20,0.14)] hover:border-pgp-orange/40"
           >
             <button type="button" class="product-card-trigger text-left flex flex-col h-full w-full cursor-pointer group">
               <div class="aspect-[3/2] w-full bg-white overflow-hidden">

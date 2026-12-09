@@ -46,6 +46,7 @@
   </head>
   <body {% block body_attrs %}{% endblock %} class="bg-pgp-bg text-pgp-ink font-sans antialiased selection:bg-pgp-orange/15 selection:text-pgp-orange">
     {% block body %}{% endblock %}
+    {% include 'partials/floating_actions.html' %}
     <script src="{% static 'js/main.js' %}"></script>
   </body>
 </html>
