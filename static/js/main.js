@@ -334,7 +334,98 @@
   const bottleModalClose = document.getElementById('bottle-modal-close');
   const bottleModalCancel = document.getElementById('bottle-modal-cancel');
   const bottleModalRequest = document.getElementById('bottle-modal-request');
+  const bottleZoomStage = document.getElementById('bottle-zoom-stage');
+  const bottleModalImg = document.getElementById('bottle-modal-img');
+  const bottleZoomBadge = document.getElementById('bottle-zoom-badge');
+  const bottleZoomInBtn = document.getElementById('bottle-zoom-in');
+  const bottleZoomOutBtn = document.getElementById('bottle-zoom-out');
+  const bottleZoomResetBtn = document.getElementById('bottle-zoom-reset');
   let activeModalTopic = '';
+  let zoomScale = 1;
+  let zoomOriginX = 50;
+  let zoomOriginY = 50;
+
+  function applyBottleZoom() {
+    if (!bottleModalImg) return;
+    bottleModalImg.style.transformOrigin = `${zoomOriginX.toFixed(1)}% ${zoomOriginY.toFixed(1)}%`;
+    bottleModalImg.style.transform = `scale(${zoomScale.toFixed(2)})`;
+    if (bottleZoomBadge) {
+      bottleZoomBadge.textContent = `${Math.round(zoomScale * 100)}%`;
+    }
+    if (bottleZoomStage) {
+      bottleZoomStage.classList.toggle('cursor-zoom-in', zoomScale <= 1);
+      bottleZoomStage.classList.toggle('cursor-zoom-out', zoomScale > 1);
+    }
+  }
+
+  function resetBottleZoom() {
+    zoomScale = 1;
+    zoomOriginX = 50;
+    zoomOriginY = 50;
+    applyBottleZoom();
+  }
+
+  function updateOriginFromPointer(clientX, clientY) {
+    if (!bottleZoomStage) return;
+    const rect = bottleZoomStage.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    zoomOriginX = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+    zoomOriginY = Math.max(0, Math.min(100, ((clientY - rect.top) / rect.height) * 100));
+  }
+
+  if (bottleZoomStage) {
+    bottleZoomStage.addEventListener('click', (e) => {
+      updateOriginFromPointer(e.clientX, e.clientY);
+      zoomScale = zoomScale > 1 ? 1 : 2.25;
+      if (zoomScale === 1) {
+        zoomOriginX = 50;
+        zoomOriginY = 50;
+      }
+      applyBottleZoom();
+    });
+
+    bottleZoomStage.addEventListener('mousemove', (e) => {
+      if (zoomScale <= 1) return;
+      updateOriginFromPointer(e.clientX, e.clientY);
+      applyBottleZoom();
+    });
+
+    bottleZoomStage.addEventListener(
+      'wheel',
+      (e) => {
+        e.preventDefault();
+        updateOriginFromPointer(e.clientX, e.clientY);
+        const delta = e.deltaY < 0 ? 0.35 : -0.35;
+        zoomScale = Math.max(1, Math.min(3.5, zoomScale + delta));
+        if (zoomScale === 1) {
+          zoomOriginX = 50;
+          zoomOriginY = 50;
+        }
+        applyBottleZoom();
+      },
+      { passive: false }
+    );
+  }
+
+  if (bottleZoomInBtn) {
+    bottleZoomInBtn.addEventListener('click', () => {
+      zoomScale = Math.min(3.5, zoomScale + 0.5);
+      applyBottleZoom();
+    });
+  }
+  if (bottleZoomOutBtn) {
+    bottleZoomOutBtn.addEventListener('click', () => {
+      zoomScale = Math.max(1, zoomScale - 0.5);
+      if (zoomScale === 1) {
+        zoomOriginX = 50;
+        zoomOriginY = 50;
+      }
+      applyBottleZoom();
+    });
+  }
+  if (bottleZoomResetBtn) {
+    bottleZoomResetBtn.addEventListener('click', resetBottleZoom);
+  }
 
   function applyProductFilter(cat, updateUrl) {
     const activeCat = cat || 'all';
@@ -413,17 +504,18 @@
     setEl('bottle-modal-resin', resinGrade || 'Food-Grade');
     setEl('bottle-modal-lead', leadTime || '5–7 Days');
 
-    const imgEl = document.getElementById('bottle-modal-img');
-    if (imgEl) {
-      imgEl.src = img;
-      imgEl.alt = name;
+    if (bottleModalImg) {
+      bottleModalImg.src = img;
+      bottleModalImg.alt = name;
     }
+    resetBottleZoom();
 
     activeModalTopic = `${name} (${categoryLabel})`;
     bottleModal.classList.remove('hidden');
   }
 
   function closeBottleModal() {
+    resetBottleZoom();
     if (bottleModal) bottleModal.classList.add('hidden');
   }
 

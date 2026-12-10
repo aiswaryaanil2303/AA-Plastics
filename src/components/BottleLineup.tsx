@@ -78,6 +78,20 @@ export function BottleLineup({
   onRequestSample,
 }: BottleLineupProps) {
   const [selectedBottle, setSelectedBottle] = useState<BottleProduct | null>(null);
+  const [zoomScale, setZoomScale] = useState(1);
+  const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
+
+  const openBottle = (bottle: BottleProduct) => {
+    setZoomScale(1);
+    setZoomOrigin({ x: 50, y: 50 });
+    setSelectedBottle(bottle);
+  };
+
+  const closeBottle = () => {
+    setZoomScale(1);
+    setZoomOrigin({ x: 50, y: 50 });
+    setSelectedBottle(null);
+  };
 
   const visibleProducts = BOTTLE_PRODUCTS.filter(
     (item) => activeCategory === 'all' || item.category === activeCategory
@@ -162,23 +176,23 @@ export function BottleLineup({
             <BottleCard
               key={product.id}
               product={product}
-              onSelect={setSelectedBottle}
+              onSelect={openBottle}
             />
           ))}
         </div>
       )}
 
-      {/* Bottle Technical Spec Modal */}
+      {/* Bottle Technical Spec & Zoom Modal */}
       {selectedBottle && (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="bottle-modal-title"
-          className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4"
-          onClick={() => setSelectedBottle(null)}
+          className="fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4"
+          onClick={closeBottle}
         >
           <div
-            className="bg-white border border-pgp-border rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl"
+            className="bg-white border border-pgp-border rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between px-6 py-4 border-b border-pgp-border bg-pgp-soft">
@@ -187,32 +201,108 @@ export function BottleLineup({
                   {selectedBottle.categoryLabel}
                 </span>
                 <span aria-hidden="true">·</span>
-                <span>Specification Sheet</span>
+                <span>Design &amp; Specification Inspector</span>
               </div>
               <button
                 type="button"
                 aria-label="Close specification sheet"
-                onClick={() => setSelectedBottle(null)}
+                onClick={closeBottle}
                 className="w-8 h-8 rounded-full border border-pgp-border bg-white flex items-center justify-center text-pgp-ink hover:border-pgp-ink transition-colors cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="p-6 flex flex-col gap-5">
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-                <div className="sm:col-span-5 h-44 rounded-xl bg-pgp-soft border border-pgp-border p-3 flex items-center justify-center">
-                  <ResilientImage
-                    src={selectedBottle.img}
-                    alt={selectedBottle.alt}
-                    fallbackLabel={selectedBottle.name}
-                    className="w-full h-full object-contain"
-                  />
+            <div className="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className="lg:col-span-6 flex flex-col gap-3">
+                <div
+                  onClick={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+                    const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+                    if (zoomScale > 1) {
+                      setZoomScale(1);
+                      setZoomOrigin({ x: 50, y: 50 });
+                    } else {
+                      setZoomOrigin({ x, y });
+                      setZoomScale(2.25);
+                    }
+                  }}
+                  onMouseMove={(e) => {
+                    if (zoomScale <= 1) return;
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+                    const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+                    setZoomOrigin({ x, y });
+                  }}
+                  className={`relative aspect-[3/2] w-full rounded-xl bg-pgp-soft border border-pgp-border overflow-hidden select-none ${
+                    zoomScale > 1 ? 'cursor-zoom-out' : 'cursor-zoom-in'
+                  }`}
+                >
+                  <div
+                    style={{
+                      transform: `scale(${zoomScale})`,
+                      transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
+                      transition: 'transform 0.2s ease-out',
+                    }}
+                    className="w-full h-full pointer-events-none"
+                  >
+                    <ResilientImage
+                      src={selectedBottle.img}
+                      alt={selectedBottle.alt}
+                      fallbackLabel={selectedBottle.name}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-xs text-white font-mono text-[11px] tabular-nums pointer-events-none">
+                    {Math.round(zoomScale * 100)}%
+                  </span>
                 </div>
-                <div className="sm:col-span-7 flex flex-col gap-2">
+
+                <div className="flex flex-wrap items-center justify-between gap-2 bg-pgp-soft border border-pgp-border rounded-xl px-3.5 py-2">
+                  <span className="font-mono text-[11px] text-pgp-muted">
+                    Click to zoom · Move cursor to inspect
+                  </span>
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      aria-label="Zoom out"
+                      onClick={() => {
+                        const next = Math.max(1, zoomScale - 0.5);
+                        setZoomScale(next);
+                        if (next === 1) setZoomOrigin({ x: 50, y: 50 });
+                      }}
+                      className="w-7 h-7 rounded-full border border-pgp-border bg-white text-pgp-ink font-mono text-sm flex items-center justify-center hover:border-pgp-ink transition-colors cursor-pointer"
+                    >
+                      −
+                    </button>
+                    <button
+                      type="button"
+                      aria-label="Zoom in"
+                      onClick={() => setZoomScale((s) => Math.min(3.5, s + 0.5))}
+                      className="w-7 h-7 rounded-full border border-pgp-border bg-white text-pgp-ink font-mono text-sm flex items-center justify-center hover:border-pgp-ink transition-colors cursor-pointer"
+                    >
+                      +
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setZoomScale(1);
+                        setZoomOrigin({ x: 50, y: 50 });
+                      }}
+                      className="px-2.5 h-7 rounded-full border border-pgp-border bg-white text-pgp-ink font-mono text-[11px] hover:border-pgp-ink transition-colors cursor-pointer"
+                    >
+                      Reset
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-6 flex flex-col gap-5">
+                <div className="flex flex-col gap-2">
                   <h3
                     id="bottle-modal-title"
-                    className="font-serif font-semibold text-2xl text-pgp-ink"
+                    className="font-serif font-normal text-2xl sm:text-3xl text-pgp-ink"
                   >
                     {selectedBottle.name}
                   </h3>
@@ -220,59 +310,59 @@ export function BottleLineup({
                     {selectedBottle.summary}
                   </p>
                 </div>
-              </div>
 
-              <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-pgp-border text-xs">
-                <div className="bg-pgp-soft rounded-xl p-3">
-                  <dt className="font-mono uppercase tracking-wider text-pgp-muted">
-                    Capacities
-                  </dt>
-                  <dd className="text-pgp-ink font-medium mt-1 tabular-nums">
-                    {selectedBottle.capacities}
-                  </dd>
-                </div>
-                <div className="bg-pgp-soft rounded-xl p-3">
-                  <dt className="font-mono uppercase tracking-wider text-pgp-muted">
-                    Neck Finish
-                  </dt>
-                  <dd className="text-pgp-ink font-medium mt-1 tabular-nums">
-                    {selectedBottle.neckFinish}
-                  </dd>
-                </div>
-                <div className="bg-pgp-soft rounded-xl p-3">
-                  <dt className="font-mono uppercase tracking-wider text-pgp-muted">
-                    Resin Compliance
-                  </dt>
-                  <dd className="text-pgp-ink font-medium mt-1">
-                    {selectedBottle.resinGrade}
-                  </dd>
-                </div>
-                <div className="bg-pgp-soft rounded-xl p-3">
-                  <dt className="font-mono uppercase tracking-wider text-pgp-muted">
-                    Dispatch Lead Time
-                  </dt>
-                  <dd className="text-pgp-ink font-medium mt-1 tabular-nums">
-                    {selectedBottle.leadTime}
-                  </dd>
-                </div>
-              </dl>
+                <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-4 border-t border-pgp-border text-xs">
+                  <div className="bg-pgp-soft rounded-xl p-3">
+                    <dt className="font-mono uppercase tracking-wider text-pgp-muted">
+                      Capacities
+                    </dt>
+                    <dd className="text-pgp-ink font-medium mt-1 tabular-nums">
+                      {selectedBottle.capacities}
+                    </dd>
+                  </div>
+                  <div className="bg-pgp-soft rounded-xl p-3">
+                    <dt className="font-mono uppercase tracking-wider text-pgp-muted">
+                      Neck Finish
+                    </dt>
+                    <dd className="text-pgp-ink font-medium mt-1 tabular-nums">
+                      {selectedBottle.neckFinish}
+                    </dd>
+                  </div>
+                  <div className="bg-pgp-soft rounded-xl p-3">
+                    <dt className="font-mono uppercase tracking-wider text-pgp-muted">
+                      Resin Compliance
+                    </dt>
+                    <dd className="text-pgp-ink font-medium mt-1">
+                      {selectedBottle.resinGrade}
+                    </dd>
+                  </div>
+                  <div className="bg-pgp-soft rounded-xl p-3">
+                    <dt className="font-mono uppercase tracking-wider text-pgp-muted">
+                      Dispatch Lead Time
+                    </dt>
+                    <dd className="text-pgp-ink font-medium mt-1 tabular-nums">
+                      {selectedBottle.leadTime}
+                    </dd>
+                  </div>
+                </dl>
 
-              <div className="flex items-center justify-end gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setSelectedBottle(null)}
-                  className="px-4 py-2.5 rounded-full border border-pgp-border text-xs font-mono text-pgp-ink hover:border-pgp-ink transition-colors cursor-pointer"
-                >
-                  Close
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleSampleRequest(selectedBottle)}
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors cursor-pointer whitespace-nowrap"
-                >
-                  <span>Request Sample</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </button>
+                <div className="flex items-center justify-end gap-3 pt-2">
+                  <button
+                    type="button"
+                    onClick={closeBottle}
+                    className="px-4 py-2.5 rounded-full border border-pgp-border text-xs font-mono text-pgp-ink hover:border-pgp-ink transition-colors cursor-pointer"
+                  >
+                    Close
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleSampleRequest(selectedBottle)}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <span>Request Sample</span>
+                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             </div>
           </div>

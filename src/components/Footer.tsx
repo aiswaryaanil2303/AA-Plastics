@@ -75,7 +75,7 @@ export function Footer() {
 
         {/* Bottom Copyright Row */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-stone-400">
-          <div>{BRAND_INFO.copyright}</div>
+          <div>&copy; {new Date().getFullYear()} AA Plastics. All rights reserved.</div>
           <div>{BRAND_INFO.designedBy}</div>
         </div>
       </div>

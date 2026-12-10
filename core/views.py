@@ -1,5 +1,6 @@
 import json
 import re
+from datetime import date
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db import OperationalError
@@ -17,7 +18,7 @@ BRAND_INFO = {
     'phone_href': '+918111863109',
     'email': 'info@aaplastics.com',
     'address': 'A.A PLASTICS, PIPELINE ROAD, AVANAVANCHERY P.O, ATTINGAL, TRIVANDRUM, KERALA PIN: 695101',
-    'copyright': '© 2025 AA Plastics. All rights reserved.',
+    'copyright': f'© {date.today().year} AA Plastics. All rights reserved.',
     'designed_by': 'Designed by InspireZest Technologies Pvt Ltd',
 }
 

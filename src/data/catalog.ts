@@ -55,7 +55,7 @@ export const BRAND_INFO = {
   email: 'info@aaplastics.com',
   address:
     'A.A PLASTICS, PIPELINE ROAD, AVANAVANCHERY P.O, ATTINGAL, TRIVANDRUM, KERALA PIN: 695101',
-  copyright: '© 2025 AA Plastics. All rights reserved.',
+  copyright: `© ${new Date().getFullYear()} AA Plastics. All rights reserved.`,
   designedBy: 'Designed by InspireZest Technologies Pvt Ltd',
 };
 
