@@ -1,6 +1,5 @@
 import { ArrowRight } from 'lucide-react';
-import { HERO_POSTER_SRC, WHY_CHOOSE_US } from '../data/catalog';
-import { ResilientImage } from './ResilientImage';
+import { ABOUT_VIDEO_SRC, HERO_POSTER_SRC, WHY_CHOOSE_US } from '../data/catalog';
 
 export function AboutSection() {
   return (
@@ -60,15 +59,39 @@ export function AboutSection() {
             </div>
           </div>
 
-          {/* Right: Factory Showcase Visual */}
+          {/* Right: Brand Packaging Showcase Video */}
           <div className="lg:col-span-6">
-            <div className="h-full min-h-[360px] rounded-2xl overflow-hidden border border-pgp-border bg-pgp-dark">
-              <ResilientImage
-                src={HERO_POSTER_SRC}
-                alt="A.A. Plastics automated PET blow molding facility in Attingal"
-                fallbackLabel="A.A. Plastics Manufacturing Facility"
-                className="w-full h-full object-cover"
+            <div className="relative h-full min-h-[360px] lg:min-h-[420px] rounded-2xl overflow-hidden border border-pgp-border bg-pgp-darker shadow-[0_24px_48px_-20px_rgba(35,34,34,0.22)]">
+              <div aria-hidden="true" className="absolute top-0 inset-x-0 h-1 bg-pgp-orange z-20" />
+              <video
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                poster={HERO_POSTER_SRC}
+                aria-label="A.A. Plastics PET bottles, HDPE containers, and jars showcase"
+                className="w-full h-full object-cover object-center scale-[1.06]"
+              >
+                <source src={ABOUT_VIDEO_SRC} type="video/mp4" />
+              </video>
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-t from-[#232222]/85 via-[#232222]/15 to-[#232222]/25 pointer-events-none z-10"
               />
+              <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-4 z-20 pointer-events-none">
+                <div>
+                  <div className="font-mono text-[11px] uppercase tracking-widest text-[#F2F1EF]/85">
+                    A.A. Plastics · Attingal
+                  </div>
+                  <div className="font-serif text-xl sm:text-2xl text-white mt-0.5">
+                    PET Bottles, HDPE Containers &amp; Jars
+                  </div>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-pgp-orange text-white font-mono text-[11px] uppercase tracking-wider shrink-0">
+                  Est. 2005
+                </span>
+              </div>
             </div>
           </div>
         </div>

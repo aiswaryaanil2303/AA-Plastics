@@ -1,0 +1,384 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} — A.A. Plastics | Product Specifications{% endblock %}
+{% block body_attrs %}data-active-page="products"{% endblock %}
+
+{% block body %}
+<div class="min-h-screen flex flex-col bg-pgp-bg text-pgp-ink">
+  {% include 'partials/header.html' %}
+
+  <main class="flex-1">
+    <!-- BREADCRUMB BAR -->
+    <div class="bg-white border-b border-pgp-border">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-4 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+        <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-pgp-muted">
+          <a href="{% url 'core:home' %}" class="hover:text-pgp-orange transition-colors">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="{% url 'core:products' %}" class="hover:text-pgp-orange transition-colors">Products</a>
+          <span aria-hidden="true">/</span>
+          <a href="{% url 'core:products' %}?category={{ product.category }}" class="hover:text-pgp-orange transition-colors">
+            {{ product.category_label }}
+          </a>
+          <span aria-hidden="true">/</span>
+          <span class="text-pgp-ink font-medium">{{ product.name }}</span>
+        </nav>
+
+        <a
+          href="{% url 'core:products' %}?category={{ product.category }}"
+          class="inline-flex items-center gap-1.5 text-pgp-ink hover:text-pgp-orange transition-colors"
+        >
+          <span aria-hidden="true">←</span>
+          <span>Back to {{ product.category_label }}s</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- MAIN PRODUCT DETAIL + INTERACTIVE HOVER ZOOM STAGE -->
+    <section class="bg-white border-b border-pgp-border py-10 md:py-16">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- LEFT COLUMN: PRODUCT IMAGE + HOVER MAGNIFIER LENS -->
+          <div class="lg:col-span-6 flex flex-col gap-3">
+            <div
+              id="pd-image-stage"
+              role="button"
+              tabindex="0"
+              aria-label="Inspect {{ product.name }} in full-screen zoom"
+              class="relative aspect-[3/2] w-full rounded-2xl bg-pgp-soft border border-pgp-border overflow-hidden select-none cursor-zoom-in group"
+            >
+              <img
+                id="pd-main-img"
+                src="{{ product.resolved_img }}"
+                alt="{{ product.name }}"
+                draggable="false"
+                class="w-full h-full object-cover pointer-events-none"
+              />
+
+              <!-- Amazon-style Hover Lens Indicator -->
+              <div
+                id="pd-zoom-lens"
+                aria-hidden="true"
+                class="hidden absolute pointer-events-none border-2 border-pgp-orange/70 bg-white/25 backdrop-blur-[1px] shadow-[0_0_0_9999px_rgba(35,34,34,0.12)]"
+                style="width: 170px; height: 130px; background-image: linear-gradient(to right, rgba(156,35,39,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(156,35,39,0.12) 1px, transparent 1px); background-size: 14px 14px;"
+              ></div>
+
+              <button
+                id="pd-open-lightbox-icon"
+                type="button"
+                aria-label="Open full-screen zoom view"
+                class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white/90 border border-pgp-border text-pgp-ink flex items-center justify-center shadow-sm hover:border-pgp-orange hover:text-pgp-orange transition-colors cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.65 5.65a7.5 7.5 0 0010.6 10.6zM10.5 7.5v6m3-3h-6" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs font-mono text-pgp-muted">
+              <span class="hidden lg:inline">Roll over image to zoom · Click to open expanded view</span>
+              <span class="lg:hidden">Tap image to open interactive zoom view</span>
+              <button
+                id="pd-open-lightbox-btn"
+                type="button"
+                class="text-pgp-orange hover:underline cursor-pointer"
+              >
+                Open Full-Screen Zoom →
+              </button>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: DETAILS + DESKTOP HOVER MAGNIFIED FLYOUT -->
+          <div class="lg:col-span-6 relative">
+            <!-- Amazon-style Side Magnified Flyout Panel (overlays details on desktop hover) -->
+            <div
+              id="pd-zoom-flyout"
+              aria-hidden="true"
+              class="hidden absolute inset-0 min-h-[420px] rounded-2xl border border-pgp-border bg-white shadow-2xl overflow-hidden z-30 pointer-events-none"
+            >
+              <div
+                id="pd-zoom-flyout-bg"
+                class="w-full h-full bg-no-repeat"
+                style="background-image: url('{{ product.resolved_img }}'); background-size: 260%; background-position: 50% 50%;"
+              ></div>
+              <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/65 text-white font-mono text-[11px]">
+                2.6× Magnified Design View
+              </span>
+            </div>
+
+            <!-- Product Specifications & Details -->
+            <div class="flex flex-col gap-6">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="px-3 py-1 rounded-full bg-pgp-orange/10 text-pgp-orange font-mono text-xs uppercase tracking-wider font-medium">
+                  {{ product.category_label }}
+                </span>
+                <span class="px-3 py-1 rounded-full bg-pgp-soft border border-pgp-border text-pgp-muted font-mono text-xs">
+                  Made to Order &amp; Bulk Ready
+                </span>
+              </div>
+
+              <div class="flex flex-col gap-3">
+                <h1 class="font-serif font-normal text-3xl sm:text-5xl text-pgp-ink leading-tight">
+                  {{ product.name }}
+                </h1>
+                <p class="text-base text-pgp-muted leading-relaxed">
+                  {{ product.summary }}
+                </p>
+              </div>
+
+              <div class="border-t border-b border-pgp-border py-5">
+                <h2 class="font-mono text-xs uppercase tracking-widest text-pgp-orange mb-4">
+                  Technical Specifications
+                </h2>
+                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+                  <div class="bg-pgp-soft rounded-xl p-4 border border-pgp-border/70">
+                    <dt class="font-mono text-[11px] uppercase tracking-wider text-pgp-muted">
+                      Available Capacities
+                    </dt>
+                    <dd class="text-pgp-ink font-medium mt-1 tabular-nums">
+                      {{ product.capacities|default:"Standard & Custom" }}
+                    </dd>
+                  </div>
+                  <div class="bg-pgp-soft rounded-xl p-4 border border-pgp-border/70">
+                    <dt class="font-mono text-[11px] uppercase tracking-wider text-pgp-muted">
+                      Neck Finish
+                    </dt>
+                    <dd class="text-pgp-ink font-medium mt-1 tabular-nums">
+                      {{ product.neck_finish|default:"Custom Neck Thread" }}
+                    </dd>
+                  </div>
+                  <div class="bg-pgp-soft rounded-xl p-4 border border-pgp-border/70">
+                    <dt class="font-mono text-[11px] uppercase tracking-wider text-pgp-muted">
+                      Resin &amp; Material Grade
+                    </dt>
+                    <dd class="text-pgp-ink font-medium mt-1">
+                      {{ product.resin_grade|default:"Food-Grade Virgin Resin" }}
+                    </dd>
+                  </div>
+                  <div class="bg-pgp-soft rounded-xl p-4 border border-pgp-border/70">
+                    <dt class="font-mono text-[11px] uppercase tracking-wider text-pgp-muted">
+                      Dispatch Lead Time
+                    </dt>
+                    <dd class="text-pgp-ink font-medium mt-1 tabular-nums">
+                      {{ product.lead_time|default:"5–7 Business Days" }}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div class="flex flex-col gap-2 text-sm text-pgp-muted">
+                <div class="font-mono text-xs uppercase tracking-wider text-pgp-ink">
+                  Customization &amp; Quality Options
+                </div>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono">
+                  <li class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-pgp-orange"></span>
+                    <span>Custom gram weight &amp; wall thickness</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-pgp-orange"></span>
+                    <span>Clear, amber, green, or opaque tints</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-pgp-orange"></span>
+                    <span>Compatible with flip-top, screw &amp; spray caps</span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-pgp-orange"></span>
+                    <span>Shrink-wrapped palletized bulk dispatch</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a
+                  href="{% url 'core:home' %}?topic={{ product.name|urlencode }} ({{ product.category_label|urlencode }})#contact"
+                  class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors whitespace-nowrap"
+                >
+                  <span>Request Sample &amp; Quote</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+                  </svg>
+                </a>
+                <a
+                  href="https://wa.me/918111863109?text=Hello%20A.A.%20Plastics%2C%20I%20would%20like%20details%20and%20pricing%20for%20{{ product.name|urlencode }}."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#25D366] text-white text-xs font-medium uppercase tracking-wider hover:bg-[#1EBE5D] transition-colors whitespace-nowrap"
+                >
+                  <span>WhatsApp Inquiry</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MORE PRODUCTS -->
+    {% if related_products %}
+    <section class="bg-pgp-soft py-16">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
+              Explore More Designs
+            </span>
+            <h2 class="font-serif font-normal text-3xl text-pgp-ink mt-1">
+              Other Signature Bottles
+            </h2>
+          </div>
+          <a
+            href="{% url 'core:products' %}"
+            class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-pgp-ink hover:text-pgp-orange transition-colors"
+          >
+            <span>View Full Catalog</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {% for item in related_products %}
+          <a
+            href="{% url 'core:product_detail' item.id %}"
+            class="group bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:shadow-[0_20px_40px_-16px_rgba(22,21,20,0.14)] hover:border-pgp-orange/40"
+          >
+            <div class="aspect-[3/2] w-full bg-pgp-soft overflow-hidden">
+              <img
+                src="{{ item.resolved_img }}"
+                alt="{{ item.name }}"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-pgp-orange">
+                  {{ item.category_label }}
+                </span>
+                <h3 class="font-serif text-lg text-pgp-ink group-hover:text-pgp-orange transition-colors mt-1">
+                  {{ item.name }}
+                </h3>
+              </div>
+              <div class="pt-2.5 border-t border-pgp-border flex items-center justify-between text-xs font-mono text-pgp-muted">
+                <span>{{ item.capacities }}</span>
+                <span class="text-pgp-orange">Inspect →</span>
+              </div>
+            </div>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- FULL-SCREEN CLICK-TO-ZOOM LIGHTBOX (Amazon-style Click Modal) -->
+    <div
+      id="pd-lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="pd-lb-title"
+      class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-6"
+    >
+      <div class="bg-white border border-pgp-border rounded-2xl max-w-6xl w-full max-h-[92vh] overflow-hidden shadow-2xl flex flex-col">
+        <div class="flex items-center justify-between px-5 py-3.5 border-b border-pgp-border bg-pgp-soft shrink-0">
+          <div class="flex items-center gap-2 font-mono text-xs text-pgp-muted">
+            <span class="text-pgp-orange font-medium">{{ product.category_label }}</span>
+            <span aria-hidden="true">·</span>
+            <span>Interactive Design Zoom</span>
+          </div>
+          <button
+            id="pd-lb-close"
+            type="button"
+            aria-label="Close zoom view"
+            class="w-8 h-8 rounded-full border border-pgp-border bg-white flex items-center justify-center text-pgp-ink hover:border-pgp-ink transition-colors cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 flex-1 min-h-0 overflow-y-auto">
+          <!-- Large Click-to-Zoom & Pan Stage -->
+          <div class="lg:col-span-9 bg-pgp-soft flex flex-col">
+            <div
+              id="pd-lb-stage"
+              style="touch-action: manipulation;"
+              class="relative w-full h-[48vh] sm:h-[62vh] lg:h-[74vh] overflow-hidden select-none cursor-zoom-in"
+            >
+              <img
+                id="pd-lb-img"
+                src="{{ product.resolved_img }}"
+                alt="{{ product.name }}"
+                draggable="false"
+                style="transform: scale(1); transform-origin: 50% 50%; transition: transform 0.2s ease-out;"
+                class="w-full h-full object-cover pointer-events-none"
+              />
+              <span
+                id="pd-lb-badge"
+                class="absolute top-3 left-3 px-3 py-1 rounded-full bg-black/65 text-white font-mono text-xs tabular-nums pointer-events-none"
+              >
+                100%
+              </span>
+              <span
+                class="lg:hidden absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/60 text-white font-mono text-[11px] pointer-events-none"
+              >
+                Tap to zoom · Pinch or drag to inspect
+              </span>
+              <span
+                class="hidden lg:inline-block absolute bottom-3 right-3 px-3 py-1 rounded-full bg-black/60 text-white font-mono text-[11px] pointer-events-none"
+              >
+                Click to zoom · Move cursor or scroll to inspect
+              </span>
+            </div>
+          </div>
+
+          <!-- Side Details Rail -->
+          <div class="lg:col-span-3 p-5 sm:p-6 bg-white border-t lg:border-t-0 lg:border-l border-pgp-border flex flex-col justify-between gap-6">
+            <div class="flex flex-col gap-4">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-pgp-orange">
+                  {{ product.category_label }}
+                </span>
+                <h2 id="pd-lb-title" class="font-serif text-2xl text-pgp-ink mt-1 leading-snug">
+                  {{ product.name }}
+                </h2>
+              </div>
+
+              <p class="text-xs text-pgp-muted leading-relaxed">
+                {{ product.summary }}
+              </p>
+
+              <dl class="flex flex-col gap-2.5 pt-3 border-t border-pgp-border text-xs">
+                <div>
+                  <dt class="font-mono uppercase tracking-wider text-pgp-muted text-[10px]">Capacities</dt>
+                  <dd class="text-pgp-ink font-medium mt-0.5 tabular-nums">{{ product.capacities }}</dd>
+                </div>
+                <div>
+                  <dt class="font-mono uppercase tracking-wider text-pgp-muted text-[10px]">Neck Finish</dt>
+                  <dd class="text-pgp-ink font-medium mt-0.5 tabular-nums">{{ product.neck_finish }}</dd>
+                </div>
+                <div>
+                  <dt class="font-mono uppercase tracking-wider text-pgp-muted text-[10px]">Resin Grade</dt>
+                  <dd class="text-pgp-ink font-medium mt-0.5">{{ product.resin_grade }}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <a
+              href="{% url 'core:home' %}?topic={{ product.name|urlencode }} ({{ product.category_label|urlencode }})#contact"
+              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors"
+            >
+              <span>Request Sample</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  {% include 'partials/footer.html' %}
+</div>
+{% endblock %}

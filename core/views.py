@@ -4,7 +4,7 @@ from datetime import date
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
 from django.db import OperationalError
-from django.http import JsonResponse
+from django.http import Http404, JsonResponse
 from django.shortcuts import render
 from django.templatetags.static import static
 from django.views.decorators.http import require_GET, require_POST
@@ -267,12 +267,26 @@ PRODUCT_CATEGORIES = [
     },
 ]
 
+PET_SUBCATEGORIES = [
+    {'id': '1000ml-bottle', 'label': '1000ml Bottle'},
+    {'id': '500ml-bottle', 'label': '500ml Bottle'},
+    {'id': 'edible-oil', 'label': 'Edible Oil Bottles'},
+    {'id': 'chemical', 'label': 'Chemical Bottles'},
+    {'id': 'thinner-turpentine', 'label': 'Thinner - Turpentine Bottles'},
+    {'id': 'soda', 'label': 'Soda Bottles'},
+    {'id': 'dishwash-handwash', 'label': 'Dishwash - Handwash Bottles'},
+    {'id': 'pharma', 'label': 'Pharma Bottles'},
+    {'id': 'juice', 'label': 'Juice Bottles'},
+    {'id': 'honey', 'label': 'Honey Bottles'},
+]
+
 CATALOG_PRODUCTS = [
     {
         'id': 'ergonomic-swirl-contour',
         'name': 'Ergonomic Swirl Contour Bottle',
         'category': 'pet',
         'category_label': 'PET Bottle',
+        'subcategories': ['dishwash-handwash', '500ml-bottle', '1000ml-bottle'],
         'img_url': 'assets/products/product-01-swirl-contour.jpg',
         'is_static': True,
         'summary': 'Curved ergonomic dishwash and liquid detergent PET bottle with molded swirl grip ribs for effortless pouring.',
@@ -286,6 +300,7 @@ CATALOG_PRODUCTS = [
         'name': 'Ergonomic Trigger Spray Bottle',
         'category': 'pet',
         'category_label': 'PET Bottle',
+        'subcategories': ['chemical', '500ml-bottle'],
         'img_url': 'assets/products/product-02-trigger-spray.jpg',
         'is_static': True,
         'summary': 'Contoured finger-grip spray bottle engineered for surface cleaners, sanitizers, glass care, and home care triggers.',
@@ -299,6 +314,7 @@ CATALOG_PRODUCTS = [
         'name': 'Opaque White Ribbed Bottle',
         'category': 'hdpe',
         'category_label': 'HDPE Bottle',
+        'subcategories': [],
         'img_url': 'assets/products/product-03-white-ribbed.jpg',
         'is_static': True,
         'summary': 'High-opacity white ribbed bottle built for light-sensitive dairy, agro-care, and household chemical formulations.',
@@ -312,6 +328,7 @@ CATALOG_PRODUCTS = [
         'name': 'Classic Ribbed Water Bottle',
         'category': 'pet',
         'category_label': 'PET Bottle',
+        'subcategories': ['500ml-bottle', '1000ml-bottle', 'soda'],
         'img_url': 'assets/products/product-04-clear-ribbed-water.jpg',
         'is_static': True,
         'summary': 'Lightweight horizontal-ribbed mineral water bottle offering high top-load crush strength for high-speed bottling lines.',
@@ -325,6 +342,7 @@ CATALOG_PRODUCTS = [
         'name': 'Tall Flat-Shoulder Cylinder Bottle',
         'category': 'pet',
         'category_label': 'PET Bottle',
+        'subcategories': ['dishwash-handwash', '500ml-bottle', 'pharma'],
         'img_url': 'assets/products/product-05-tall-flat-cylinder.jpg',
         'is_static': True,
         'summary': 'Sleek straight-walled cylindrical bottle with crisp flat shoulders for lotions, toners, handwash, and personal care.',
@@ -338,6 +356,7 @@ CATALOG_PRODUCTS = [
         'name': 'Slim Round-Shoulder Bottle',
         'category': 'pet',
         'category_label': 'PET Bottle',
+        'subcategories': ['juice', 'pharma'],
         'img_url': 'assets/products/product-06-slim-round-shoulder.jpg',
         'is_static': True,
         'summary': 'Slender tall silhouette with smooth round shoulders designed for hair oils, mist sprays, and premium beverages.',
@@ -351,6 +370,7 @@ CATALOG_PRODUCTS = [
         'name': 'Ribbed Globe Round Bottle',
         'category': 'pet',
         'category_label': 'PET Bottle',
+        'subcategories': ['honey', 'juice', '500ml-bottle'],
         'img_url': 'assets/products/product-07-ribbed-globe.jpg',
         'is_static': True,
         'summary': 'Compact spherical ribbed bottle ideal for honey, specialty juices, confectionery, and boutique food packaging.',
@@ -364,6 +384,7 @@ CATALOG_PRODUCTS = [
         'name': 'Emerald Ribbed Edible Oil Bottle',
         'category': 'pet',
         'category_label': 'PET Bottle',
+        'subcategories': ['edible-oil', '500ml-bottle', '1000ml-bottle'],
         'img_url': 'assets/products/product-08-green-ribbed-oil.jpg',
         'is_static': True,
         'summary': 'UV-tinted green ribbed bottle crafted to protect coconut oil, sesame oil, herbal oils, and specialty liquids.',
@@ -377,6 +398,7 @@ CATALOG_PRODUCTS = [
         'name': 'Tall Boston Round Bullet Bottle',
         'category': 'pet',
         'category_label': 'PET Bottle',
+        'subcategories': ['pharma', 'juice', '500ml-bottle'],
         'img_url': 'assets/products/product-09-tall-boston-round.jpg',
         'is_static': True,
         'summary': 'Smooth unribbed rounded-shoulder bottle offering a clean 360-degree label panel for cosmetics, syrups, and beverages.',
@@ -390,6 +412,7 @@ CATALOG_PRODUCTS = [
         'name': 'Compact Flat-Shoulder Cylinder Bottle',
         'category': 'pet',
         'category_label': 'PET Bottle',
+        'subcategories': ['pharma', 'chemical', 'thinner-turpentine'],
         'img_url': 'assets/products/product-10-short-flat-cylinder.jpg',
         'is_static': True,
         'summary': 'Compact straight-sided flat-shoulder bottle tailored for serums, travel-size toiletries, concentrates, and oils.',
@@ -403,6 +426,7 @@ CATALOG_PRODUCTS = [
         'name': 'Square Faceted Long-Neck Bottle',
         'category': 'pet',
         'category_label': 'PET Bottle',
+        'subcategories': ['edible-oil', 'thinner-turpentine', '500ml-bottle', '1000ml-bottle'],
         'img_url': 'assets/products/product-11-square-long-neck.jpg',
         'is_static': True,
         'summary': 'Sharp chamfered square profile with an elongated pouring neck for gourmet sauces, vinegar, syrups, and spirits.',
@@ -439,11 +463,16 @@ def _get_catalog_products():
                 'neck_finish': product.neck_finish,
                 'resin_grade': product.resin_grade,
                 'lead_time': product.lead_time,
+                'subcategories_str': '',
             })
         return items
 
     return [
-        {**item, 'resolved_img': static(item['img_url'])}
+        {
+            **item,
+            'resolved_img': static(item['img_url']),
+            'subcategories_str': ' '.join(item.get('subcategories', [])),
+        }
         for item in CATALOG_PRODUCTS
     ]
 
@@ -574,13 +603,37 @@ def products(request):
     requested_cat = request.GET.get('category', 'all').strip().lower()
     if requested_cat not in ('all', 'pet', 'hdpe', 'jar'):
         requested_cat = 'all'
+    valid_subs = {s['id'] for s in PET_SUBCATEGORIES}
+    requested_sub = request.GET.get('sub', 'all').strip().lower()
+    if requested_sub not in valid_subs:
+        requested_sub = 'all'
+    elif requested_cat == 'all':
+        requested_cat = 'pet'
     context = {
         'brand': BRAND_INFO,
         'products': all_products,
         'total_products_count': len(all_products),
         'initial_category': requested_cat,
+        'pet_subcategories': PET_SUBCATEGORIES,
+        'initial_subcategory': requested_sub,
     }
     return render(request, 'core/products.html', context)
+
+
+@require_GET
+def product_detail(request, product_id):
+    all_products = _get_catalog_products()
+    product = next((item for item in all_products if item['id'] == product_id), None)
+    if product is None:
+        raise Http404('Product not found.')
+
+    related_products = [item for item in all_products if item['id'] != product_id][:4]
+    context = {
+        'brand': BRAND_INFO,
+        'product': product,
+        'related_products': related_products,
+    }
+    return render(request, 'core/product_detail.html', context)
 
 
 @require_POST

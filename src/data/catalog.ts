@@ -61,6 +61,7 @@ export const BRAND_INFO = {
 
 
 export const HERO_VIDEO_SRC = '/assets/hero_home_bg.mp4';
+export const ABOUT_VIDEO_SRC = '/assets/about_showcase_video.mp4';
 export const HERO_POSTER_SRC =
   '/src/assets/images/plastic_blow_molding_line_1796464280044.jpg';
 

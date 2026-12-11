@@ -258,44 +258,6 @@ export function BottleLineup({
                     {Math.round(zoomScale * 100)}%
                   </span>
                 </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-2 bg-pgp-soft border border-pgp-border rounded-xl px-3.5 py-2">
-                  <span className="font-mono text-[11px] text-pgp-muted">
-                    Click to zoom · Move cursor to inspect
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      type="button"
-                      aria-label="Zoom out"
-                      onClick={() => {
-                        const next = Math.max(1, zoomScale - 0.5);
-                        setZoomScale(next);
-                        if (next === 1) setZoomOrigin({ x: 50, y: 50 });
-                      }}
-                      className="w-7 h-7 rounded-full border border-pgp-border bg-white text-pgp-ink font-mono text-sm flex items-center justify-center hover:border-pgp-ink transition-colors cursor-pointer"
-                    >
-                      −
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Zoom in"
-                      onClick={() => setZoomScale((s) => Math.min(3.5, s + 0.5))}
-                      className="w-7 h-7 rounded-full border border-pgp-border bg-white text-pgp-ink font-mono text-sm flex items-center justify-center hover:border-pgp-ink transition-colors cursor-pointer"
-                    >
-                      +
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setZoomScale(1);
-                        setZoomOrigin({ x: 50, y: 50 });
-                      }}
-                      className="px-2.5 h-7 rounded-full border border-pgp-border bg-white text-pgp-ink font-mono text-[11px] hover:border-pgp-ink transition-colors cursor-pointer"
-                    >
-                      Reset
-                    </button>
-                  </div>
-                </div>
               </div>
 
               <div className="lg:col-span-6 flex flex-col gap-5">
