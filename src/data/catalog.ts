@@ -201,7 +201,7 @@ export const PRODUCT_CATEGORIES: ProductCategoryItem[] = [
     subtitle: 'Wide-Mouth Food & Storage Jars',
     description:
       'Clarity-rich wide-mouth PET jars engineered for honey, spices, confectionery, dry fruits, and specialty foods.',
-    img: '/assets/products/product-07-ribbed-globe.jpg',
+    img: '/assets/products/product-13-wide-mouth-ribbed-jar.jpg',
     alt: 'Wide-mouth PET jars manufactured by A.A. Plastics',
   },
 ];
@@ -360,6 +360,48 @@ export const BOTTLE_PRODUCTS: BottleProduct[] = [
     leadTime: '7–10 Business Days',
     summary:
       'Sharp chamfered square profile with an elongated pouring neck for gourmet sauces, vinegar, syrups, and spirits.',
+  },
+  {
+    id: 'tall-red-cap-spice-jar',
+    name: 'Tall Cylindrical Spice & Pantry PET Jar',
+    category: 'jar',
+    categoryLabel: 'PET Jar',
+    img: '/assets/products/product-12-tall-red-cap-jar.jpg',
+    alt: 'Tall Cylindrical Spice & Pantry PET Jar',
+    capacities: '500 ml, 750 ml, 1 L',
+    neckFinish: '73 mm Wide-Mouth Screw',
+    resinGrade: 'Food-Grade Virgin PET',
+    leadTime: '5–7 Business Days',
+    summary:
+      'Crystal-clear tall cylindrical PET jar with a glossy red screw lid for spices, pulses, dry fruits, and pantry storage.',
+  },
+  {
+    id: 'wide-mouth-ribbed-storage-jar',
+    name: 'Wide-Mouth Ribbed Storage PET Jar',
+    category: 'jar',
+    categoryLabel: 'PET Jar',
+    img: '/assets/products/product-13-wide-mouth-ribbed-jar.jpg',
+    alt: 'Wide-Mouth Ribbed Storage PET Jar',
+    capacities: '1 L, 2 L, 3 L, 5 L',
+    neckFinish: '96 mm / 110 mm Wide-Mouth',
+    resinGrade: 'Food-Grade High-Clarity Virgin PET',
+    leadTime: '5–7 Business Days',
+    summary:
+      'Heavy-duty wide-mouth ribbed PET jar with airtight red screw closure, ideal for pickles, snacks, dry fruits, and bulk foods.',
+  },
+  {
+    id: 'compact-wide-mouth-jar',
+    name: 'Compact Wide-Mouth PET Jar',
+    category: 'jar',
+    categoryLabel: 'PET Jar',
+    img: '/assets/products/product-14-compact-red-cap-jar.jpg',
+    alt: 'Compact Wide-Mouth PET Jar',
+    capacities: '100 ml, 200 ml, 250 ml',
+    neckFinish: '73 mm / 83 mm Ribbed Cap',
+    resinGrade: 'Food & Cosmetic Grade Virgin PET',
+    leadTime: '5–7 Business Days',
+    summary:
+      'Low-profile wide-mouth PET jar with ribbed red screw cap crafted for honey, ghee, spreads, creams, and gourmet samples.',
   },
 ];
 
