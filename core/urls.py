@@ -12,5 +12,7 @@ urlpatterns = [
     path('products/', views.products, name='products'),
     path('products.html', views.products, name='products_html'),
     path('products/<str:product_id>/', views.product_detail, name='product_detail'),
+    path('gallery/', views.gallery, name='gallery'),
+    path('gallery.html', views.gallery, name='gallery_html'),
     path('api/quote/', views.submit_quote, name='submit_quote'),
 ]

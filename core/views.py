@@ -678,6 +678,16 @@ def product_detail(request, product_id):
     return render(request, 'core/product_detail.html', context)
 
 
+@require_GET
+def gallery(request):
+    context = {
+        'brand': BRAND_INFO,
+        'gallery_items': GALLERY_ITEMS,
+        'product_showcase': _get_catalog_products(),
+    }
+    return render(request, 'core/gallery.html', context)
+
+
 @require_POST
 def submit_quote(request):
     if request.content_type and 'application/json' in request.content_type:

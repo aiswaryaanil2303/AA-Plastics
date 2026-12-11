@@ -430,10 +430,21 @@
               Inside A.A. Plastics
             </h2>
           </div>
-          <p class="text-sm text-pgp-muted max-w-md leading-relaxed">
-            A closer look at our stretch blow-molding bays, CNC cavity tooling, and inline quality
-            testing in Attingal.
-          </p>
+          <div class="flex flex-col sm:flex-row sm:items-end gap-4">
+            <p class="text-sm text-pgp-muted max-w-md leading-relaxed">
+              A closer look at our stretch blow-molding bays, CNC cavity tooling, and inline quality
+              testing in Attingal.
+            </p>
+            <a
+              href="{% url 'core:gallery' %}"
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors whitespace-nowrap shrink-0 w-fit"
+            >
+              <span>View Full Gallery</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+              </svg>
+            </a>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -466,62 +477,7 @@
         </div>
       </div>
 
-      <!-- Lightbox Preview -->
-      <div
-        id="gallery-lightbox"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="gallery-lightbox-title"
-        class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
-      >
-        <div class="bg-pgp-darker border border-white/15 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl text-white">
-          <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
-            <div class="font-mono text-xs text-stone-300">
-              <span id="gallery-lightbox-counter" class="text-pgp-accent tabular-nums">01 / 06</span>
-              <span class="mx-2" aria-hidden="true">·</span>
-              <span id="gallery-lightbox-title"></span>
-            </div>
-            <button
-              id="gallery-lightbox-close"
-              type="button"
-              aria-label="Close gallery preview"
-              class="w-8 h-8 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-white/10 transition-colors cursor-pointer"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-          <div class="relative aspect-video bg-black">
-            <img id="gallery-lightbox-img" src="" alt="" class="w-full h-full object-cover" />
-          </div>
-          <div class="px-5 py-4 flex items-center justify-between gap-4 border-t border-white/10">
-            <p id="gallery-lightbox-caption" class="text-sm text-stone-300"></p>
-            <div class="flex items-center gap-2 shrink-0">
-              <button
-                id="gallery-lightbox-prev"
-                type="button"
-                aria-label="Previous image"
-                class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors cursor-pointer"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                </svg>
-              </button>
-              <button
-                id="gallery-lightbox-next"
-                type="button"
-                aria-label="Next image"
-                class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors cursor-pointer"
-              >
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+      {% include 'partials/gallery_lightbox.html' %}
     </section>
 
     <!-- 6. TESTIMONIALS SECTION -->
