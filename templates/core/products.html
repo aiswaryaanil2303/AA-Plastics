@@ -10,26 +10,34 @@
 
   <main class="flex-1">
     <!-- 1. PRODUCTS HERO BANNER -->
-    <section class="relative -mt-4 pt-4 bg-pgp-darker text-white overflow-hidden min-h-[340px] py-20 md:py-24 flex flex-col justify-center items-center">
-      <div aria-hidden="true" class="absolute inset-0 overflow-hidden">
+    <section class="relative -mt-4 pt-4 bg-pgp-darker text-white overflow-hidden min-h-[380px] md:min-h-[430px] py-16 md:py-24 flex flex-col justify-center items-center">
+      <div aria-hidden="true" class="page-enter-bg absolute inset-0 overflow-hidden">
         <img
-          src="{% static 'images/pet_bottle_conveyor_dark_1796464279557.jpg' %}"
-          alt="A.A. Plastics PET and HDPE bottle production line"
-          class="w-full h-full object-cover opacity-40"
+          src="{% static 'images/products_signature_hero_bottles.jpg' %}"
+          alt="A.A. Plastics colorful PET bottles, HDPE bottles, PET jars, and bottle preforms lineup"
+          class="w-full h-full object-cover object-bottom opacity-45"
         />
         <div class="absolute inset-0 bg-gradient-to-b from-[#232222]/75 via-[#232222]/55 to-[#232222]/90"></div>
       </div>
 
-      <div class="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col items-center text-center gap-5">
-        <span class="font-mono text-xs uppercase tracking-widest text-[#F2F1EF]/85">
+      <div class="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col items-center text-center gap-4 sm:gap-5">
+        <div class="self-end lg:self-auto lg:absolute lg:right-10 xl:right-20 lg:top-1/2 lg:-translate-y-1/2 z-20 mb-1 lg:mb-0">
+          <img
+            src="{% static 'assets/aa-plastics-logo.png' %}"
+            alt="A.A. Plastics — Crafted for Brands. Trusted for Quality"
+            class="floating-logo-badge h-16 sm:h-20 lg:h-28 xl:h-32 w-auto object-contain select-none"
+          />
+        </div>
+
+        <span class="page-enter-up page-enter-1 font-mono text-xs uppercase tracking-widest text-[#F2F1EF]/85">
           Product Range · {{ total_products_count }} Molded Designs
         </span>
 
-        <h1 class="font-serif font-normal text-5xl sm:text-6xl lg:text-[72px] leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
+        <h1 class="page-enter-up page-enter-2 font-serif font-normal text-5xl sm:text-6xl lg:text-[72px] leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
           Our Signature Bottles
         </h1>
 
-        <p class="text-sm sm:text-base text-[#F2F1EF]/90 max-w-2xl leading-relaxed">
+        <p class="page-enter-up page-enter-3 text-sm sm:text-base text-[#F2F1EF]/90 max-w-xl xl:max-w-2xl leading-relaxed">
           Precision-molded PET and HDPE bottles crafted for beverages, edible oils, home care,
           cosmetics, and custom brand packaging.
         </p>
@@ -43,7 +51,7 @@
       data-initial-subcategory="{{ initial_subcategory }}"
     >
       <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-6 border-b border-pgp-border">
+        <div class="reveal-up flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-6 border-b border-pgp-border">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
               Official Catalog
@@ -92,7 +100,7 @@
         <!-- PET Bottle Sub-Categories -->
         <div
           id="pet-subcategories-bar"
-          class="{% if initial_category == 'hdpe' or initial_category == 'jar' %}hidden {% endif %}mb-8 pb-6 border-b border-pgp-border flex flex-col gap-3"
+          class="reveal-up reveal-delay-1 {% if initial_category != 'pet' %}hidden {% endif %}mb-8 pb-6 border-b border-pgp-border flex flex-col gap-3"
         >
           <div class="font-mono text-[11px] uppercase tracking-widest text-pgp-muted">
             PET Bottle Categories
@@ -142,7 +150,7 @@
           <article
             data-category="{{ product.category }}"
             data-subcategories="{{ product.subcategories_str }}"
-            class="product-card {% if initial_category != 'all' and product.category != initial_category %}hidden {% endif %}bg-pgp-soft border border-pgp-border rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:shadow-[0_22px_44px_-16px_rgba(22,21,20,0.14)] hover:border-pgp-orange/40"
+            class="product-card reveal-up {% cycle 'reveal-delay-1' 'reveal-delay-2' 'reveal-delay-3' 'reveal-delay-4' %} pgp-card-hover {% if initial_category != 'all' and product.category != initial_category %}hidden {% endif %}bg-pgp-soft border border-pgp-border rounded-2xl overflow-hidden flex flex-col"
           >
             <a href="{% url 'core:product_detail' product.id %}" class="text-left flex flex-col h-full w-full group">
               <div class="aspect-[3/2] w-full bg-white overflow-hidden">
@@ -188,7 +196,7 @@
 
     <!-- 3. CUSTOM MOLDING CTA -->
     <section class="bg-pgp-soft py-16">
-      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="reveal-up w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="flex flex-col gap-2 max-w-2xl">
           <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
             Custom Tooling &amp; Bulk Orders

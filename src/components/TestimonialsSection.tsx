@@ -1,9 +1,18 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { TESTIMONIALS } from '../data/catalog';
 
 export function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused) return;
+    const id = window.setInterval(() => {
+      setActiveIndex((i) => (i + 1) % TESTIMONIALS.length);
+    }, 3500);
+    return () => window.clearInterval(id);
+  }, [paused]);
 
   const prev = () => {
     setActiveIndex((i) => (i - 1 + TESTIMONIALS.length) % TESTIMONIALS.length);
@@ -34,7 +43,7 @@ export function TestimonialsSection() {
               What Our Clients Say
             </h2>
             <p className="text-sm sm:text-base text-pgp-muted mt-3 max-w-xl">
-              Discover why leading brands trust A.A. Plastics for their packaging solutions.
+              Discover why leading brands trust A.A. Plastics for their better packing solutions.
             </p>
           </div>
 
@@ -62,11 +71,15 @@ export function TestimonialsSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div
+          className="grid grid-cols-1 md:grid-cols-3 gap-6"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+        >
           {visibleItems.map((item) => (
             <article
               key={item.id}
-              className="bg-pgp-soft border border-pgp-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6"
+              className="bg-pgp-soft border border-pgp-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6 transition-all duration-300 hover:-translate-y-1.5 hover:bg-white hover:shadow-[0_24px_48px_-16px_rgba(35,34,34,0.18)] hover:border-pgp-orange/50"
             >
               <blockquote className="font-serif text-lg sm:text-xl text-pgp-ink leading-relaxed">
                 &ldquo;{item.quote}&rdquo;

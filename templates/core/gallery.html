@@ -11,7 +11,7 @@
   <main class="flex-1">
     <!-- 1. GALLERY HERO BANNER -->
     <section class="relative -mt-4 pt-4 bg-pgp-darker text-white overflow-hidden min-h-[340px] py-20 md:py-24 flex flex-col justify-center items-center">
-      <div aria-hidden="true" class="absolute inset-0 overflow-hidden">
+      <div aria-hidden="true" class="page-enter-bg absolute inset-0 overflow-hidden">
         <img
           src="{% static 'images/bulk_bottle_dispatch_bay_1796619417504.jpg' %}"
           alt="A.A. Plastics facility warehouse and palletized bottle dispatch bay"
@@ -21,15 +21,15 @@
       </div>
 
       <div class="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col items-center text-center gap-5">
-        <span class="font-mono text-xs uppercase tracking-widest text-[#F2F1EF]/85">
+        <span class="page-enter-up page-enter-1 font-mono text-xs uppercase tracking-widest text-[#F2F1EF]/85">
           Facility &amp; Tooling Gallery
         </span>
 
-        <h1 class="font-serif font-normal text-5xl sm:text-6xl lg:text-[72px] leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
+        <h1 class="page-enter-up page-enter-2 font-serif font-normal text-5xl sm:text-6xl lg:text-[72px] leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
           Inside A.A. Plastics
         </h1>
 
-        <p class="text-sm sm:text-base text-[#F2F1EF]/90 max-w-2xl leading-relaxed">
+        <p class="page-enter-up page-enter-3 text-sm sm:text-base text-[#F2F1EF]/90 max-w-2xl leading-relaxed">
           A closer look at our stretch blow-molding bays, CNC mirror-finish cavity tooling, inline
           quality testing, and molded packaging lineup in Attingal, Kerala.
         </p>
@@ -39,7 +39,7 @@
     <!-- 2. MANUFACTURING FLOOR & TOOLING PHOTOGRAPHY -->
     <section class="bg-white border-b border-pgp-border py-16 md:py-20">
       <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
               01 · Production Floor &amp; Tooling
@@ -61,7 +61,7 @@
             data-caption="{{ item.caption }}"
             data-img="{% static item.static_img %}"
             data-alt="{{ item.alt }}"
-            class="gallery-card-trigger group text-left bg-pgp-soft border border-pgp-border rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:shadow-[0_20px_40px_-16px_rgba(22,21,20,0.14)] hover:border-pgp-orange/40 cursor-pointer"
+            class="gallery-card-trigger reveal-up reveal-delay-{{ forloop.counter }} pgp-card-hover group text-left bg-pgp-soft border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
           >
             <div class="aspect-[16/10] w-full overflow-hidden bg-pgp-dark">
               <img
@@ -94,7 +94,7 @@
     <!-- 3. MOLDED BOTTLE & JAR VISUAL ARCHIVE -->
     <section class="bg-pgp-soft border-b border-pgp-border py-16 md:py-20">
       <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="reveal-up flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
               02 · Molded Product Showcase
@@ -120,7 +120,7 @@
             data-caption="{{ item.category_label }} · {{ item.capacities }} · {{ item.neck_finish }}"
             data-img="{{ item.resolved_img }}"
             data-alt="{{ item.name }}"
-            class="gallery-card-trigger group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:shadow-[0_18px_36px_-14px_rgba(22,21,20,0.14)] hover:border-pgp-orange/40 cursor-pointer"
+            class="gallery-card-trigger reveal-up {% cycle 'reveal-delay-1' 'reveal-delay-2' 'reveal-delay-3' 'reveal-delay-4' %} pgp-card-hover group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
           >
             <div class="aspect-[3/2] w-full bg-white overflow-hidden">
               <img
@@ -148,7 +148,7 @@
 
     <!-- 4. FACTORY VISIT & INQUIRY CTA -->
     <section class="bg-white py-16">
-      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="reveal-up w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="flex flex-col gap-2 max-w-2xl">
           <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
             Attingal, Trivandrum · Kerala

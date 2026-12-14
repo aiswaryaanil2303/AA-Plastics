@@ -11,7 +11,7 @@
   <main class="flex-1">
     <!-- 1. ABOUT HERO BANNER -->
     <section class="relative -mt-4 pt-4 bg-pgp-darker text-white overflow-hidden min-h-[380px] py-20 md:py-28 flex flex-col justify-center items-center">
-      <div aria-hidden="true" class="absolute inset-0 overflow-hidden">
+      <div aria-hidden="true" class="page-enter-bg absolute inset-0 overflow-hidden">
         <img
           src="{% static 'images/plastic_blow_molding_line_1796464280044.jpg' %}"
           alt="A.A. Plastics Factory automated blow molding production floor"
@@ -21,15 +21,15 @@
       </div>
 
       <div class="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col items-center text-center gap-5">
-        <span class="font-mono text-xs uppercase tracking-widest text-[#F2F1EF]/85">
+        <span class="page-enter-up page-enter-1 font-mono text-xs uppercase tracking-widest text-[#F2F1EF]/85">
           A.A. Plastics Factory
         </span>
 
-        <h1 class="font-serif font-normal text-5xl sm:text-6xl lg:text-[72px] leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
+        <h1 class="page-enter-up page-enter-2 font-serif font-normal text-5xl sm:text-6xl lg:text-[72px] leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
           About Us
         </h1>
 
-        <p class="font-mono text-xs sm:text-sm uppercase tracking-widest text-[#F2F1EF]/90">
+        <p class="page-enter-up page-enter-3 font-mono text-xs sm:text-sm uppercase tracking-widest text-[#F2F1EF]/90">
           A.A. Plastics — Crafted for Brands. Trusted for Quality.
         </p>
       </div>
@@ -39,7 +39,7 @@
     <section class="bg-white border-b border-pgp-border">
       <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
-          <div class="lg:col-span-6 flex flex-col justify-center gap-6">
+          <div class="lg:col-span-6 flex flex-col justify-center gap-6 reveal-up">
             <div class="flex items-center gap-3">
               <span class="w-8 h-px bg-pgp-orange" aria-hidden="true"></span>
               <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
@@ -89,7 +89,7 @@
             </p>
           </div>
 
-          <div class="lg:col-span-6">
+          <div class="lg:col-span-6 reveal-up reveal-delay-1">
             <div class="h-full min-h-[380px] rounded-2xl overflow-hidden border border-pgp-border bg-pgp-dark">
               <img
                 src="{% static 'images/pet_bottle_conveyor_dark_1796464279557.jpg' %}"
@@ -105,7 +105,7 @@
     <!-- 3. OUR VISION & MISSION -->
     <section class="bg-pgp-soft border-b border-pgp-border py-20">
       <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
               Purpose &amp; Direction
@@ -120,7 +120,7 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article class="bg-white border border-pgp-border rounded-2xl p-8 flex flex-col gap-4 border-t-4 border-t-pgp-orange">
+          <article class="reveal-up reveal-delay-1 pgp-card-hover bg-white border border-pgp-border rounded-2xl p-8 flex flex-col gap-4 border-t-4 border-t-pgp-orange">
             <div class="font-mono text-xs uppercase tracking-wider text-pgp-muted">
               <span class="text-pgp-orange font-medium">01.</span> Vision Statement
             </div>
@@ -134,7 +134,7 @@
             </p>
           </article>
 
-          <article class="bg-white border border-pgp-border rounded-2xl p-8 flex flex-col gap-4 border-t-4 border-t-pgp-dark">
+          <article class="reveal-up reveal-delay-2 pgp-card-hover bg-white border border-pgp-border rounded-2xl p-8 flex flex-col gap-4 border-t-4 border-t-pgp-dark">
             <div class="font-mono text-xs uppercase tracking-wider text-pgp-muted">
               <span class="text-pgp-orange font-medium">02.</span> Mission Statement
             </div>
@@ -142,7 +142,7 @@
               Our Mission
             </h3>
             <p class="text-base text-pgp-muted leading-relaxed">
-              To empower brands with customized, sustainable, and high-quality plastic packaging
+              To empower brands with customized, virgin food-grade, and high-quality better packing
               solutions, driven by innovation, state-of-the-art technology, and customer-first
               values.
             </p>
@@ -154,7 +154,7 @@
     <!-- 4. OUR JOURNEY -->
     <section class="bg-white border-b border-pgp-border py-20">
       <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
               Milestones
@@ -170,7 +170,7 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {% for step in journey_steps %}
-          <article class="bg-pgp-soft border border-pgp-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <article class="reveal-up reveal-delay-{{ forloop.counter }} pgp-card-hover bg-pgp-soft border border-pgp-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-5">
             <div class="flex flex-col gap-3">
               <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange tabular-nums">
                 {{ step.number }}
@@ -189,27 +189,27 @@
       </div>
     </section>
 
-    <!-- 5. OUR SUSTAINABILITY PROMISE -->
+    <!-- 5. OUR QUALITY & PRECISION PROMISE -->
     <section class="bg-pgp-soft border-b border-pgp-border py-20">
       <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-              Responsible Packaging
+              Quality &amp; Precision
             </span>
             <h2 class="font-serif font-normal text-3xl sm:text-5xl text-pgp-ink mt-1">
-              Our Sustainability Promise
+              Our Quality Promise
             </h2>
           </div>
           <p class="text-sm sm:text-base text-pgp-muted max-w-lg leading-relaxed">
-            At A.A. Plastics, we believe great packaging doesn’t have to come at the cost of the
-            planet.
+            At A.A. Plastics, every bottle and jar is backed by 100% virgin food-grade resins and
+            disciplined production standards.
           </p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {% for pillar in sustainability_pillars %}
-          <article class="bg-white border border-pgp-border rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-12">
+          <article class="reveal-up reveal-delay-{{ forloop.counter }} pgp-card-hover bg-white border border-pgp-border rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-12">
             <div class="sm:col-span-5 h-56 sm:h-auto bg-pgp-dark overflow-hidden">
               <img
                 src="{% static pillar.static_img %}"
@@ -237,7 +237,7 @@
 
     <!-- 6. CALL TO ACTION -->
     <section class="bg-white py-16">
-      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="reveal-up w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="flex flex-col gap-2 max-w-2xl">
           <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
             Partner With Us

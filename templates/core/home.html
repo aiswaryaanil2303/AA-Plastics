@@ -8,7 +8,7 @@
   <main class="flex-1">
     <!-- 1. HERO SECTION -->
     <section class="relative -mt-4 pt-4 bg-pgp-darker text-white overflow-hidden min-h-[560px] h-[calc(100vh-48px)] max-h-[880px] flex flex-col justify-center items-center">
-      <div aria-hidden="true" class="absolute inset-0 overflow-hidden">
+      <div aria-hidden="true" class="page-enter-bg absolute inset-0 overflow-hidden">
         <video
           id="hero-video"
           autoplay
@@ -31,7 +31,7 @@
       </div>
 
       <div class="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col items-center text-center">
-        <h1 class="font-serif font-normal text-5xl sm:text-7xl lg:text-[96px] xl:text-[104px] leading-[1.04] tracking-[-0.02em] text-white drop-shadow-[0_4px_28px_rgba(0,0,0,0.75)]">
+        <h1 class="page-enter-up page-enter-2 font-serif font-normal text-5xl sm:text-7xl lg:text-[96px] xl:text-[104px] leading-[1.04] tracking-[-0.02em] text-white drop-shadow-[0_4px_28px_rgba(0,0,0,0.75)]">
           Fired by Imagination,
           <br />
           Molded to Perfection
@@ -41,7 +41,7 @@
       <a
         href="#about"
         aria-label="Scroll to explore"
-        class="absolute bottom-7 left-1/2 -translate-x-1/2 z-20 w-9 h-9 rounded-full bg-pgp-accent text-white flex items-center justify-center hover:bg-pgp-orange-dark hover:scale-105 transition-all shadow-[0_8px_24px_rgba(156,35,39,0.45)]"
+        class="page-enter-up page-enter-4 absolute bottom-7 left-1/2 -translate-x-1/2 z-20 w-9 h-9 rounded-full bg-pgp-accent text-white flex items-center justify-center hover:bg-pgp-orange-dark hover:scale-105 transition-all shadow-[0_8px_24px_rgba(156,35,39,0.45)]"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-6-6m6 6l6-6" />
@@ -68,7 +68,7 @@
     <div class="bg-white border-b border-pgp-border">
       <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-pgp-border">
         {% for metric in hero_metrics %}
-        <div class="py-6 px-4 flex flex-col items-center lg:items-start text-center lg:text-left gap-1">
+        <div class="reveal-up reveal-delay-{{ forloop.counter }} py-6 px-4 flex flex-col items-center lg:items-start text-center lg:text-left gap-1 transition-colors duration-200 hover:bg-pgp-soft/60">
           <span class="font-serif text-3xl sm:text-4xl text-pgp-ink tabular-nums">
             {{ metric.value }}
           </span>
@@ -84,7 +84,7 @@
     <section id="about" class="bg-white border-b border-pgp-border">
       <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-20">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
-          <div class="lg:col-span-6 flex flex-col justify-center gap-6">
+          <div class="lg:col-span-6 flex flex-col justify-center gap-6 reveal-up">
             <div class="flex items-center gap-3">
               <span class="w-8 h-px bg-pgp-orange" aria-hidden="true"></span>
               <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
@@ -104,7 +104,7 @@
               </p>
               <p>
                 Our growth has been nothing short of phenomenal, driven by our commitment to
-                precision engineering, sustainable practices, and customer satisfaction. We've
+                precision engineering, consistent quality standards, and customer satisfaction. We've
                 built lasting partnerships with leading brands across industries.
               </p>
             </div>
@@ -143,7 +143,7 @@
             </div>
           </div>
 
-          <div class="lg:col-span-6">
+          <div class="lg:col-span-6 reveal-up reveal-delay-1">
             <div class="relative h-full min-h-[360px] lg:min-h-[420px] rounded-2xl overflow-hidden border border-pgp-border bg-pgp-darker shadow-[0_24px_48px_-20px_rgba(35,34,34,0.22)]">
               <div aria-hidden="true" class="absolute top-0 inset-x-0 h-1 bg-pgp-orange z-20"></div>
               <video
@@ -180,7 +180,7 @@
       <!-- Why Choose Us -->
       <div class="bg-pgp-soft border-t border-pgp-border py-16">
         <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
-          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
                 Why Choose Us
@@ -197,7 +197,7 @@
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
             {% for item in why_choose_us %}
-            <article class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-3">
+            <article class="reveal-up reveal-delay-{{ forloop.counter }} pgp-card-hover bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-3">
               <div class="font-mono text-xs text-pgp-muted">
                 <span class="text-pgp-orange font-medium">{{ item.number }}</span>
                 <span>{{ item.kicker }}</span>
@@ -218,7 +218,7 @@
     <!-- 3. SERVICES SECTION (AccordionGallery) -->
     <section id="services" class="bg-white py-20 border-b border-pgp-border">
       <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
               Our Services
@@ -230,7 +230,7 @@
           <div class="flex flex-col sm:flex-row sm:items-end gap-4">
             <p class="text-sm sm:text-base text-pgp-muted max-w-md leading-relaxed">
               Delivering innovation in plastic manufacturing with precision, speed, and
-              sustainability for businesses of all sizes.
+              reliability for businesses of all sizes.
             </p>
             <a
               href="{% url 'core:services' %}"
@@ -358,7 +358,7 @@
 
     <!-- 4. PRODUCTS SECTION (Categories) -->
     <section id="products" class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 py-20 border-b border-pgp-border">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div class="reveal-up flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
           <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
             PRODUCT RANGE
@@ -383,7 +383,7 @@
         {% for cat in product_categories %}
         <a
           href="{% url 'core:products' %}?category={{ cat.id }}"
-          class="group bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:shadow-[0_22px_44px_-16px_rgba(22,21,20,0.14)] hover:border-pgp-orange/50"
+          class="reveal-up reveal-delay-{{ forloop.counter }} pgp-card-hover group bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col"
         >
           <div class="aspect-[3/2] w-full bg-pgp-soft overflow-hidden">
             <img
@@ -421,7 +421,7 @@
     <!-- 5. GALLERY SECTION -->
     <section id="gallery" class="bg-pgp-soft py-20 border-b border-pgp-border">
       <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
               Facility &amp; Tooling Gallery
@@ -455,7 +455,7 @@
             data-caption="{{ item.caption }}"
             data-img="{% static item.static_img %}"
             data-alt="{{ item.alt }}"
-            class="gallery-card-trigger group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col transition-all duration-200 hover:shadow-[0_20px_40px_-16px_rgba(22,21,20,0.14)] cursor-pointer"
+            class="gallery-card-trigger reveal-up reveal-delay-{{ forloop.counter }} pgp-card-hover group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
           >
             <div class="h-56 w-full overflow-hidden bg-pgp-dark">
               <img
@@ -483,7 +483,7 @@
     <!-- 6. TESTIMONIALS SECTION -->
     <section id="testimonials" class="bg-white py-20 border-b border-pgp-border">
       <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
               Client Stories
@@ -492,7 +492,7 @@
               What Our Clients Say
             </h2>
             <p class="text-sm sm:text-base text-pgp-muted mt-3 max-w-xl">
-              Discover why leading brands trust A.A. Plastics for their packaging solutions.
+              Discover why leading brands trust A.A. Plastics for their better packing solutions.
             </p>
           </div>
 
@@ -523,21 +523,23 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {% for item in testimonials %}
-          <article class="testimonial-card bg-pgp-soft border border-pgp-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6">
-            <blockquote class="font-serif text-lg sm:text-xl text-pgp-ink leading-relaxed">
-              &ldquo;{{ item.quote }}&rdquo;
-            </blockquote>
+        <div id="testimonial-viewport" class="overflow-hidden py-3 -my-3 reveal-up">
+          <div id="testimonial-track" class="flex gap-6 transition-transform duration-700 ease-out will-change-transform">
+            {% for item in testimonials %}
+            <article class="testimonial-card pgp-card-hover w-full md:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)] shrink-0 bg-pgp-soft hover:bg-white border border-pgp-border rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6">
+              <blockquote class="font-serif text-lg sm:text-xl text-pgp-ink leading-relaxed">
+                &ldquo;{{ item.quote }}&rdquo;
+              </blockquote>
 
-            <div class="pt-4 border-t border-pgp-border flex flex-col gap-0.5">
-              <div class="font-medium text-sm text-pgp-ink">{{ item.name }}</div>
-              <div class="font-mono text-xs text-pgp-muted">
-                {{ item.role }}, {{ item.company }}
+              <div class="pt-4 border-t border-pgp-border flex flex-col gap-0.5">
+                <div class="font-medium text-sm text-pgp-ink">{{ item.name }}</div>
+                <div class="font-mono text-xs text-pgp-muted">
+                  {{ item.role }}, {{ item.company }}
+                </div>
               </div>
-            </div>
-          </article>
-          {% endfor %}
+            </article>
+            {% endfor %}
+          </div>
         </div>
       </div>
     </section>
@@ -545,7 +547,7 @@
     <!-- 7. CONTACT SECTION -->
     <section id="contact" class="bg-pgp-soft py-20">
       <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        <div class="lg:col-span-6 flex flex-col gap-5">
+        <div class="lg:col-span-6 flex flex-col gap-5 reveal-up">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
               Ready to Get Started?
@@ -604,7 +606,7 @@
         <form
           id="quote-form"
           novalidate
-          class="lg:col-span-6 bg-white border border-pgp-border rounded-2xl p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-4"
+          class="lg:col-span-6 reveal-up reveal-delay-1 bg-white border border-pgp-border rounded-2xl p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-2 gap-4"
         >
           {% csrf_token %}
           <div class="sm:col-span-2 pb-1">

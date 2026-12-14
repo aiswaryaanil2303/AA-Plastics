@@ -28,7 +28,7 @@ export function AboutSection() {
               </p>
               <p>
                 Our growth has been nothing short of phenomenal, driven by our commitment to
-                precision engineering, sustainable practices, and customer satisfaction. We&apos;ve
+                precision engineering, consistent quality standards, and customer satisfaction. We&apos;ve
                 built lasting partnerships with leading brands across industries.
               </p>
             </div>

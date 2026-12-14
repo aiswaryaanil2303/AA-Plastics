@@ -95,24 +95,24 @@ export const SERVICES: ServiceItem[] = [
     alt: 'Automated PET bottle stretch blow molding machine',
   },
   {
-    id: 'packaging-solutions',
+    id: 'better-packing-solution',
     number: '03.',
-    title: 'Packaging Solutions',
+    title: 'Better Packing Solution',
     description:
-      'From concept to delivery — comprehensive packaging solutions that enhance shelf presence.',
-    inquiryTopic: 'Packaging Solutions',
+      'From concept to delivery — better packing solutions that enhance shelf presence and product protection.',
+    inquiryTopic: 'Better Packing Solution',
     img: '/src/assets/images/pet_bottle_conveyor_dark_1796464279557.jpg',
     alt: 'Crystal-clear food-grade bottles on automated conveyor line',
   },
   {
-    id: 'sustainable-products',
+    id: 'virgin-food-grade-resins',
     number: '04.',
-    title: 'Sustainable Products',
+    title: 'Virgin Food-Grade Resins',
     description:
-      'Eco-conscious products made using recyclable materials that support environmental sustainability.',
-    inquiryTopic: 'Sustainable Products',
+      'Molding crystal-clear bottles from 100% virgin food-grade resins for hygiene, clarity, and strength.',
+    inquiryTopic: 'Virgin Food-Grade Resins',
     img: '/src/assets/images/sustainable_rpet_preforms_1796619417405.jpg',
-    alt: 'Recycled rPET pellets and translucent eco-grade bottle preforms in stainless hopper',
+    alt: 'Virgin food-grade PET pellets and translucent bottle preforms in stainless hopper',
   },
   {
     id: 'bulk-fulfillment',
@@ -178,7 +178,7 @@ export const PRODUCT_CATEGORIES: ProductCategoryItem[] = [
     id: 'pet',
     number: '01.',
     title: 'PET Bottles',
-    subtitle: 'Crystal-Clear Virgin & rPET',
+    subtitle: 'Crystal-Clear Virgin PET',
     description:
       'Food-grade PET bottles for mineral water, beverages, edible oils, sauces, home care, and personal care packaging.',
     img: '/assets/products/product-04-clear-ribbed-water.jpg',
@@ -428,11 +428,11 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     alt: 'Mirror-finish stainless steel bottle blow mold cavity',
   },
   {
-    id: 'sustainable-resins',
-    title: 'Virgin & Recycled Preforms',
-    caption: 'Desiccant-dried food-grade PET & rPET resin hoppers in Attingal.',
+    id: 'virgin-pet-preforms',
+    title: 'Virgin PET Preform Hoppers',
+    caption: 'Desiccant-dried 100% virgin food-grade PET resin hoppers in Attingal.',
     img: '/src/assets/images/sustainable_rpet_preforms_1796619417405.jpg',
-    alt: 'Recycled rPET resin pellets and bottle preforms',
+    alt: 'Virgin food-grade PET resin pellets and bottle preforms',
   },
   {
     id: 'bulk-dispatch-bay',
@@ -463,9 +463,9 @@ export const TESTIMONIALS: TestimonialItem[] = [
     id: 'priya-sharma',
     name: 'Priya Sharma',
     role: 'Director',
-    company: 'EcoBottle Co.',
+    company: 'PureBev Co.',
     quote:
-      'Outstanding service and innovative solutions. A.A. Plastics helped us create sustainable packaging that perfectly represents our brand.',
+      'A.A. Plastics helped us create custom packaging that perfectly represents our brand with outstanding service and innovative solutions.',
   },
   {
     id: 'amit-patel',

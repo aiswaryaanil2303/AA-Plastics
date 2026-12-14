@@ -41,8 +41,8 @@ export function ServicesSection({ onSelectTopic }: ServicesSectionProps) {
             </h2>
           </div>
           <p className="text-sm sm:text-base text-pgp-muted max-w-md leading-relaxed">
-            Delivering innovation in plastic manufacturing with precision, speed, and
-            sustainability for businesses of all sizes.
+            Delivering innovation in plastic manufacturing with precision, speed, and reliability
+            for businesses of all sizes.
           </p>
         </div>
 

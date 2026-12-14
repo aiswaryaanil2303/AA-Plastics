@@ -425,8 +425,12 @@
     });
 
     if (petSubBar) {
-      const showSubBar = currentCategory === 'all' || currentCategory === 'pet';
+      const showSubBar = currentCategory === 'pet';
       petSubBar.classList.toggle('hidden', !showSubBar);
+      if (showSubBar && petSubBar.classList.contains('reveal-up')) {
+        petSubBar.classList.remove('is-visible');
+        window.requestAnimationFrame(() => petSubBar.classList.add('is-visible'));
+      }
     }
 
     petSubFilters.forEach((b) => {
@@ -449,7 +453,13 @@
         currentSubcategory === 'all' || (cardCat === 'pet' && cardSubs.includes(currentSubcategory));
       const hide = !(matchesCat && matchesSub);
       card.classList.toggle('hidden', hide);
-      if (!hide) visibleCount += 1;
+      if (!hide) {
+        visibleCount += 1;
+        if (updateUrl && card.classList.contains('reveal-up')) {
+          card.classList.remove('is-visible');
+          window.requestAnimationFrame(() => card.classList.add('is-visible'));
+        }
+      }
     });
 
     if (productsEmptyState) {
@@ -622,52 +632,153 @@
     }
   });
 
-  // 7. Testimonials 3-up Carousel
-  const testimonialCards = Array.from(document.querySelectorAll('.testimonial-card'));
+  // 7. Testimonials Smooth Auto-Sliding Track
+  const testimonialViewport = document.getElementById('testimonial-viewport');
+  const testimonialTrack = document.getElementById('testimonial-track');
+  const originalTestimonials = Array.from(document.querySelectorAll('.testimonial-card'));
   const testimonialPrev = document.getElementById('testimonial-prev');
   const testimonialNext = document.getElementById('testimonial-next');
   const testimonialCounter = document.getElementById('testimonial-counter');
+  const testimonialCount = originalTestimonials.length;
   let testimonialIndex = 0;
+  let testimonialTimer = null;
+  let testimonialPaused = false;
+  let isTransitioning = false;
 
-  function renderTestimonials() {
-    if (!testimonialCards.length) return;
-    const len = testimonialCards.length;
-    const visibleSet = [
-      testimonialIndex % len,
-      (testimonialIndex + 1) % len,
-      (testimonialIndex + 2) % len,
-    ];
+  if (testimonialTrack && testimonialCount > 0) {
+    // Append clones of first 3 cards for seamless infinite forward glide
+    const cloneCount = Math.min(3, testimonialCount);
+    for (let i = 0; i < cloneCount; i += 1) {
+      const clone = originalTestimonials[i].cloneNode(true);
+      clone.setAttribute('aria-hidden', 'true');
+      testimonialTrack.appendChild(clone);
+    }
 
-    testimonialCards.forEach((card, idx) => {
-      const orderPos = visibleSet.indexOf(idx);
-      if (orderPos !== -1) {
-        card.classList.remove('hidden');
-        card.style.order = String(orderPos);
-      } else {
-        card.classList.add('hidden');
-        card.style.order = '';
+    const getStepWidth = () => {
+      const first = originalTestimonials[0];
+      const second = testimonialTrack.children[1];
+      if (!first) return 0;
+      if (second) {
+        return second.offsetLeft - first.offsetLeft;
       }
+      return first.offsetWidth + 24;
+    };
+
+    const updateCounter = () => {
+      if (!testimonialCounter) return;
+      const displayIdx = ((testimonialIndex % testimonialCount) + testimonialCount) % testimonialCount;
+      testimonialCounter.textContent = `${String(displayIdx + 1).padStart(2, '0')} / ${String(testimonialCount).padStart(2, '0')}`;
+    };
+
+    const setTrackOffset = (animate) => {
+      const step = getStepWidth();
+      testimonialTrack.style.transition =
+        animate && !prefersReducedMotion
+          ? 'transform 0.7s cubic-bezier(0.22, 1, 0.36, 1)'
+          : 'none';
+      testimonialTrack.style.transform = `translate3d(-${testimonialIndex * step}px, 0, 0)`;
+      updateCounter();
+    };
+
+    const slideNext = () => {
+      if (isTransitioning) return;
+      testimonialIndex += 1;
+      isTransitioning = true;
+      setTrackOffset(true);
+
+      if (testimonialIndex >= testimonialCount) {
+        window.setTimeout(() => {
+          testimonialIndex = 0;
+          setTrackOffset(false);
+          isTransitioning = false;
+        }, prefersReducedMotion ? 20 : 720);
+      } else {
+        window.setTimeout(() => {
+          isTransitioning = false;
+        }, prefersReducedMotion ? 20 : 720);
+      }
+    };
+
+    const slidePrev = () => {
+      if (isTransitioning) return;
+      if (testimonialIndex <= 0) {
+        testimonialIndex = testimonialCount;
+        setTrackOffset(false);
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            testimonialIndex = testimonialCount - 1;
+            isTransitioning = true;
+            setTrackOffset(true);
+            window.setTimeout(() => {
+              isTransitioning = false;
+            }, prefersReducedMotion ? 20 : 720);
+          });
+        });
+      } else {
+        testimonialIndex -= 1;
+        isTransitioning = true;
+        setTrackOffset(true);
+        window.setTimeout(() => {
+          isTransitioning = false;
+        }, prefersReducedMotion ? 20 : 720);
+      }
+    };
+
+    const startAutoSlide = () => {
+      if (prefersReducedMotion || testimonialTimer) return;
+      testimonialTimer = window.setInterval(() => {
+        if (!testimonialPaused) slideNext();
+      }, 3200);
+    };
+
+    if (testimonialPrev) {
+      testimonialPrev.addEventListener('click', slidePrev);
+    }
+    if (testimonialNext) {
+      testimonialNext.addEventListener('click', slideNext);
+    }
+
+    [testimonialViewport, testimonialPrev, testimonialNext].forEach((el) => {
+      if (!el) return;
+      el.addEventListener('mouseenter', () => {
+        testimonialPaused = true;
+      });
+      el.addEventListener('mouseleave', () => {
+        testimonialPaused = false;
+      });
+      el.addEventListener('focusin', () => {
+        testimonialPaused = true;
+      });
+      el.addEventListener('focusout', () => {
+        testimonialPaused = false;
+      });
     });
 
-    if (testimonialCounter) {
-      testimonialCounter.textContent = `${String(testimonialIndex + 1).padStart(2, '0')} / ${String(len).padStart(2, '0')}`;
+    window.addEventListener('resize', () => setTrackOffset(false));
+    setTrackOffset(false);
+    startAutoSlide();
+  }
+
+  // 7b. Home Section Scroll-Reveal Animations
+  const revealNodes = Array.from(document.querySelectorAll('.reveal-up'));
+  if (revealNodes.length) {
+    if (prefersReducedMotion || typeof IntersectionObserver === 'undefined') {
+      revealNodes.forEach((node) => node.classList.add('is-visible'));
+    } else {
+      const revealObserver = new IntersectionObserver(
+        (entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      revealNodes.forEach((node) => revealObserver.observe(node));
     }
   }
-
-  if (testimonialPrev) {
-    testimonialPrev.addEventListener('click', () => {
-      testimonialIndex =
-        (testimonialIndex - 1 + testimonialCards.length) % testimonialCards.length;
-      renderTestimonials();
-    });
-  }
-  if (testimonialNext) {
-    testimonialNext.addEventListener('click', () => {
-      testimonialIndex = (testimonialIndex + 1) % testimonialCards.length;
-      renderTestimonials();
-    });
-  }
-  renderTestimonials();
 
   // 8. Contact Quote Form -> Django POST /api/quote/
   const quoteForm = document.getElementById('quote-form');
@@ -967,5 +1078,45 @@
       },
       { passive: false }
     );
+  }
+
+  // 10. Smooth Page Transition on Internal Link Navigation
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('page-leaving');
+  });
+
+  if (!prefersReducedMotion) {
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+      const link = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!link) return;
+      if (link.hasAttribute('download')) return;
+      const targetAttr = (link.getAttribute('target') || '').toLowerCase();
+      if (targetAttr && targetAttr !== '_self') return;
+
+      const rawHref = link.getAttribute('href') || '';
+      if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:') || rawHref.startsWith('javascript:')) {
+        return;
+      }
+
+      let dest;
+      try {
+        dest = new URL(link.href, window.location.href);
+      } catch (err) {
+        return;
+      }
+      if (dest.origin !== window.location.origin) return;
+      if (dest.pathname === window.location.pathname && dest.search === window.location.search && dest.hash) {
+        return;
+      }
+
+      e.preventDefault();
+      document.body.classList.add('page-leaving');
+      window.setTimeout(() => {
+        window.location.href = dest.href;
+      }, 145);
+    });
   }
 })();
