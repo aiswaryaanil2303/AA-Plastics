@@ -403,6 +403,20 @@ export const BOTTLE_PRODUCTS: BottleProduct[] = [
     summary:
       'Low-profile wide-mouth PET jar with ribbed red screw cap crafted for honey, ghee, spreads, creams, and gourmet samples.',
   },
+  {
+    id: 'conical-shoulder-ribbed',
+    name: 'Conical-Shoulder Ribbed PET Bottle',
+    category: 'pet',
+    categoryLabel: 'PET',
+    img: '/assets/products/product-15-conical-ribbed-bottle.jpg',
+    alt: 'Conical-Shoulder Ribbed Clear PET Bottle',
+    capacities: '500 ml, 1 L',
+    neckFinish: '28 mm PCO / ROPP',
+    resinGrade: 'Food-Grade Virgin PET',
+    leadTime: '3–5 Business Days',
+    summary:
+      'High-clarity tapered-shoulder PET bottle with reinforced horizontal waist ribs for water, juices, edible oils, and beverages.',
+  },
 ];
 
 export const GALLERY_ITEMS: GalleryItem[] = [

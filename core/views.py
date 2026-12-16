@@ -477,6 +477,20 @@ CATALOG_PRODUCTS = [
         'resin_grade': 'Food & Cosmetic Grade Virgin PET',
         'lead_time': '5–7 Business Days',
     },
+    {
+        'id': 'conical-shoulder-ribbed',
+        'name': 'Conical-Shoulder Ribbed PET Bottle',
+        'category': 'pet',
+        'category_label': 'PET Bottle',
+        'subcategories': ['500ml-bottle', '1000ml-bottle', 'edible-oil', 'juice', 'soda'],
+        'img_url': 'assets/products/product-15-conical-ribbed-bottle.jpg',
+        'is_static': True,
+        'summary': 'High-clarity tapered-shoulder PET bottle with reinforced horizontal waist ribs for water, juices, edible oils, and beverages.',
+        'capacities': '500 ml, 1 L',
+        'neck_finish': '28 mm PCO / ROPP',
+        'resin_grade': 'Food-Grade Virgin PET',
+        'lead_time': '3–5 Business Days',
+    },
 ]
 
 
@@ -512,7 +526,7 @@ def _get_catalog_products():
     return [
         {
             **item,
-            'resolved_img': static(item['img_url']),
+            'resolved_img': f"{static(item['img_url'])}?v=20261216",
             'subcategories_str': ' '.join(item.get('subcategories', [])),
         }
         for item in CATALOG_PRODUCTS
