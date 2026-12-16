@@ -192,15 +192,6 @@
 
               <div class="flex flex-wrap items-center gap-3 pt-2">
                 <a
-                  href="{% url 'core:home' %}?topic={{ product.name|urlencode }} ({{ product.category_label|urlencode }})#contact"
-                  class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors whitespace-nowrap"
-                >
-                  <span>Request Sample &amp; Quote</span>
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
-                  </svg>
-                </a>
-                <a
                   href="https://wa.me/918111863109?text=Hello%20A.A.%20Plastics%2C%20I%20would%20like%20details%20and%20pricing%20for%20{{ product.name|urlencode }}."
                   target="_blank"
                   rel="noopener noreferrer"
@@ -365,14 +356,6 @@
                 </div>
               </dl>
             </div>
-
-            <a
-              href="{% url 'core:home' %}?topic={{ product.name|urlencode }} ({{ product.category_label|urlencode }})#contact"
-              class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors"
-            >
-              <span>Request Sample</span>
-              <span aria-hidden="true">→</span>
-            </a>
           </div>
         </div>
       </div>

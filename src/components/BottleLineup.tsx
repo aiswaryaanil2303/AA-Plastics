@@ -316,14 +316,6 @@ export function BottleLineup({
                   >
                     Close
                   </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSampleRequest(selectedBottle)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors cursor-pointer whitespace-nowrap"
-                  >
-                    <span>Request Sample</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
                 </div>
               </div>
             </div>
