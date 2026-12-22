@@ -1,0 +1,47 @@
+{% extends 'dashboard/base_dash.html' %}
+
+{% block content %}
+<div class="bg-white border border-pgp-border rounded-2xl p-6 flex items-center justify-between gap-4">
+  <div>
+    <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">Content Item</span>
+    <h1 class="font-serif text-3xl text-pgp-ink mt-1">
+      {% if is_edit %}Edit{% else %}Add{% endif %} {{ item_title }}
+    </h1>
+  </div>
+  <a href="{% url return_url %}" class="px-4 py-2 rounded-full border border-pgp-border text-xs font-mono text-pgp-ink">← Back</a>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="bg-white border border-pgp-border rounded-2xl p-6 sm:p-8 flex flex-col gap-5">
+  {% csrf_token %}
+  {% if preview_url %}
+  <div class="flex items-center gap-4 p-4 rounded-xl bg-pgp-soft border border-pgp-border">
+    <img src="{{ preview_url }}" alt="Preview" class="w-36 h-24 rounded-xl object-cover border border-pgp-border bg-white" />
+    <span class="font-mono text-xs text-pgp-muted">Current image</span>
+  </div>
+  {% endif %}
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {% for field in form %}
+    <div class="{% if field.name == 'description' or field.name == 'short_description' or field.name == 'full_description' or field.name == 'quote' or field.name == 'caption' or field.name == 'image' %}md:col-span-2{% endif %}">
+      {% if field.field.widget.input_type == 'checkbox' %}
+      <label class="inline-flex items-center gap-2 text-sm font-medium text-pgp-ink pt-2 cursor-pointer">
+        {{ field }}
+        <span>{{ field.label }}</span>
+      </label>
+      {% else %}
+      <label class="block font-mono text-xs uppercase tracking-wider text-pgp-muted mb-1.5">{{ field.label }}</label>
+      {{ field }}
+      {% endif %}
+      {% if field.errors %}<div class="text-xs font-mono text-red-700 mt-1">{{ field.errors }}</div>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+
+  <div class="flex items-center gap-3 pt-2 border-t border-pgp-border">
+    <button type="submit" class="px-7 py-3 rounded-full bg-pgp-orange text-white text-xs font-semibold uppercase tracking-wider hover:bg-pgp-orange-dark cursor-pointer">
+      Save {{ item_title }}
+    </button>
+    <a href="{% url return_url %}" class="px-5 py-3 rounded-full border border-pgp-border text-xs font-mono text-pgp-ink">Cancel</a>
+  </div>
+</form>
+{% endblock %}

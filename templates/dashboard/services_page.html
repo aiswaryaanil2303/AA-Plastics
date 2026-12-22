@@ -1,0 +1,88 @@
+{% extends 'dashboard/base_dash.html' %}
+
+{% block content %}
+<div class="bg-white border border-pgp-border rounded-2xl p-6 flex items-center justify-between gap-4">
+  <div>
+    <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">Services Editor</span>
+    <h1 class="font-serif text-3xl text-pgp-ink mt-1">Services Page &amp; Home Accordion</h1>
+  </div>
+  <a href="{% url 'core:services' %}" target="_blank" class="px-4 py-2 rounded-full border border-pgp-border text-xs font-mono hover:border-pgp-orange">Preview Services →</a>
+</div>
+
+<div class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-4">
+  <div class="flex items-center justify-between">
+    <h2 class="font-serif text-2xl text-pgp-ink">Service Cards (Synced with Home Accordion &amp; Services Page)</h2>
+    <a href="{% url 'core:dashboard_item_add' 'service' %}" class="px-4 py-2 rounded-full bg-pgp-orange text-white text-xs font-semibold uppercase">+ Add Service</a>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {% for s in services_list %}
+    <div class="p-4 rounded-xl bg-pgp-soft border border-pgp-border flex items-start justify-between gap-3">
+      <div class="flex items-start gap-3">
+        <img src="{{ s.resolved_img }}" alt="{{ s.title }}" class="w-16 h-12 rounded-lg object-cover border border-pgp-border shrink-0" />
+        <div>
+          <div class="font-medium text-sm">{{ s.number }} {{ s.title }}</div>
+          <div class="text-xs text-pgp-muted mt-0.5 line-clamp-2">{{ s.short_description }}</div>
+        </div>
+      </div>
+      <div class="flex flex-col gap-1 shrink-0 text-right">
+        <a href="{% url 'core:dashboard_item_edit' 'service' s.pk %}" class="text-xs font-mono text-pgp-orange hover:underline">Edit</a>
+        <form method="post" action="{% url 'core:dashboard_item_delete' 'service' s.pk %}" onsubmit="return confirm('Delete?');">
+          {% csrf_token %}
+          <button type="submit" class="text-xs font-mono text-red-700 hover:underline cursor-pointer">Delete</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <div class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between">
+      <h2 class="font-serif text-2xl text-pgp-ink">Services KPI Metrics</h2>
+      <a href="{% url 'core:dashboard_item_add' 'metric' %}" class="font-mono text-xs text-pgp-orange hover:underline">+ Add</a>
+    </div>
+    <div class="divide-y divide-pgp-border">
+      {% for m in metrics %}
+      <div class="py-2.5 flex items-center justify-between gap-3 text-sm">
+        <div><span class="font-semibold">{{ m.value }}</span> — <span class="text-pgp-muted">{{ m.label }}</span></div>
+        <a href="{% url 'core:dashboard_item_edit' 'metric' m.pk %}" class="text-xs font-mono text-pgp-orange hover:underline">Edit</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between">
+      <h2 class="font-serif text-2xl text-pgp-ink">Service Guarantees</h2>
+      <a href="{% url 'core:dashboard_item_add' 'guarantee' %}" class="font-mono text-xs text-pgp-orange hover:underline">+ Add</a>
+    </div>
+    <div class="divide-y divide-pgp-border">
+      {% for g in guarantees %}
+      <div class="py-2.5 flex items-center justify-between gap-3 text-sm">
+        <div><span class="font-medium">{{ g.number }} {{ g.title }}</span></div>
+        <a href="{% url 'core:dashboard_item_edit' 'guarantee' g.pk %}" class="text-xs font-mono text-pgp-orange hover:underline">Edit</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-5">
+  {% csrf_token %}
+  <h2 class="font-serif text-2xl text-pgp-ink">Services Hero &amp; Headings</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {% for field in form %}
+    <div class="{% if 'subtitle' in field.name or 'title' in field.name or 'image' in field.name %}md:col-span-2{% endif %}">
+      <label class="block font-mono text-xs uppercase tracking-wider text-pgp-muted mb-1.5">{{ field.label }}</label>
+      {{ field }}
+    </div>
+    {% endfor %}
+  </div>
+  <div>
+    <button type="submit" class="px-6 py-3 rounded-full bg-pgp-orange text-white text-xs font-semibold uppercase tracking-wider hover:bg-pgp-orange-dark cursor-pointer">
+      Save Services Page Settings
+    </button>
+  </div>
+</form>
+{% endblock %}

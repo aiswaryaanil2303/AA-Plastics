@@ -13,8 +13,8 @@
     <section class="relative -mt-4 pt-4 bg-pgp-darker text-white overflow-hidden min-h-[360px] py-20 md:py-24 flex flex-col justify-center items-center">
       <div aria-hidden="true" class="page-enter-bg absolute inset-0 overflow-hidden">
         <img
-          src="{% static 'images/plastic_mold_tooling_macro_1796464280508.jpg' %}"
-          alt="Precision CNC bottle blow molding tooling at A.A. Plastics"
+          src="{{ site.resolved_services_hero_image }}"
+          alt="Precision CNC bottle blow molding tooling at {{ brand.name }}"
           class="w-full h-full object-cover opacity-40"
         />
         <div class="absolute inset-0 bg-gradient-to-b from-[#232222]/75 via-[#232222]/55 to-[#232222]/90"></div>
@@ -22,16 +22,15 @@
 
       <div class="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col items-center text-center gap-5">
         <span class="page-enter-up page-enter-1 font-mono text-xs uppercase tracking-widest text-[#F2F1EF]/85">
-          Premium Manufacturing Solutions
+          {{ site.services_hero_kicker }}
         </span>
 
         <h1 class="page-enter-up page-enter-2 font-serif font-normal text-5xl sm:text-6xl lg:text-[72px] leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
-          Our Services
+          {{ site.services_hero_title }}
         </h1>
 
         <p class="page-enter-up page-enter-3 text-sm sm:text-base text-[#F2F1EF]/90 max-w-2xl leading-relaxed">
-          Discover our comprehensive range of cutting-edge plastic manufacturing services designed
-          to elevate your brand and bring your vision to life with precision and quality.
+          {{ site.services_hero_subtitle }}
         </p>
       </div>
     </section>
@@ -58,15 +57,14 @@
         <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-              Our Services
+              {{ site.services_offer_kicker }}
             </span>
             <h2 class="font-serif font-normal text-3xl sm:text-5xl text-pgp-ink mt-1">
-              What We Offer
+              {{ site.services_offer_title }}
             </h2>
           </div>
           <p class="text-sm sm:text-base text-pgp-muted max-w-lg leading-relaxed">
-            Discover our comprehensive range of better packing solutions designed to meet your
-            specific industry needs.
+            {{ site.services_offer_subtitle }}
           </p>
         </div>
 
@@ -75,8 +73,8 @@
           <article class="reveal-up reveal-delay-{{ forloop.counter }} pgp-card-hover bg-pgp-soft border border-pgp-border rounded-2xl overflow-hidden flex flex-col group">
             <div class="aspect-[16/10] w-full bg-pgp-dark overflow-hidden">
               <img
-                src="{% static service.static_img %}"
-                alt="{{ service.alt }}"
+                src="{{ service.resolved_img }}"
+                alt="{{ service.alt|default:service.title }}"
                 loading="lazy"
                 class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
               />
@@ -86,7 +84,7 @@
               <div class="flex flex-col gap-3">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange font-medium tabular-nums">
-                    {{ service.number }}
+                    {{ service.services_page_number }}
                   </span>
                   <span class="w-8 h-px bg-pgp-border" aria-hidden="true"></span>
                 </div>
@@ -94,14 +92,14 @@
                   {{ service.title }}
                 </h3>
                 <p class="text-sm text-pgp-muted leading-relaxed">
-                  {{ service.description }}
+                  {{ service.services_page_description }}
                 </p>
               </div>
 
               <div class="pt-4 border-t border-pgp-border flex items-center justify-between">
                 <button
                   type="button"
-                  data-inquiry-topic="{{ service.inquiry_topic }}"
+                  data-inquiry-topic="{{ service.inquiry_topic|default:service.title }}"
                   class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-pgp-ink hover:text-pgp-orange transition-colors cursor-pointer"
                 >
                   <span>Inquire About Service</span>
@@ -143,14 +141,13 @@
       <div class="reveal-up w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col md:flex-row md:items-center justify-between gap-8">
         <div class="flex flex-col gap-3 max-w-2xl">
           <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-            Start Your Project
+            {{ site.services_cta_kicker }}
           </span>
           <h2 class="font-serif font-normal text-3xl sm:text-5xl text-pgp-ink leading-tight">
-            Let’s Build Something Great Together
+            {{ site.services_cta_title }}
           </h2>
           <p class="text-sm sm:text-base text-pgp-muted leading-relaxed">
-            Whether you're looking for custom packaging, bulk orders, or product innovation —
-            we're ready to help with expert support and premium quality.
+            {{ site.services_cta_subtitle }}
           </p>
         </div>
 

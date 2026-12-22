@@ -44,7 +44,11 @@
 
     <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-stone-400">
       <div>&copy; {% now "Y" %} AA Plastics. All rights reserved.</div>
-      <div>{{ brand.designed_by }}</div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a href="{% url 'core:dashboard_overview' %}" class="hover:text-white transition-colors">Admin Login</a>
+        <span>·</span>
+        <span>{{ brand.designed_by }}</span>
+      </div>
     </div>
   </div>
 </footer>

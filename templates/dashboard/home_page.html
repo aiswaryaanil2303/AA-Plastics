@@ -1,0 +1,123 @@
+{% extends 'dashboard/base_dash.html' %}
+
+{% block content %}
+<div class="bg-white border border-pgp-border rounded-2xl p-6 flex items-center justify-between gap-4">
+  <div>
+    <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">Home Editor</span>
+    <h1 class="font-serif text-3xl text-pgp-ink mt-1">Home Page Content, Media &amp; Cards</h1>
+  </div>
+  <a href="{% url 'core:home' %}" target="_blank" class="px-4 py-2 rounded-full border border-pgp-border text-xs font-mono hover:border-pgp-orange">Preview Home →</a>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-5">
+  {% csrf_token %}
+  <h2 class="font-serif text-2xl text-pgp-ink">Hero Video, About Text &amp; Section Headings</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {% for field in form %}
+    <div class="{% if 'p1' in field.name or 'p2' in field.name or 'subtitle' in field.name or 'title' in field.name or 'video' in field.name or 'poster' in field.name %}md:col-span-2{% endif %}">
+      <label class="block font-mono text-xs uppercase tracking-wider text-pgp-muted mb-1.5">{{ field.label }}</label>
+      {{ field }}
+    </div>
+    {% endfor %}
+  </div>
+  <div>
+    <button type="submit" class="px-6 py-3 rounded-full bg-pgp-orange text-white text-xs font-semibold uppercase tracking-wider hover:bg-pgp-orange-dark cursor-pointer">
+      Save Home Settings
+    </button>
+  </div>
+</form>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <div class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between">
+      <h2 class="font-serif text-2xl text-pgp-ink">Home Category Cards</h2>
+      <a href="{% url 'core:dashboard_item_add' 'category_card' %}" class="font-mono text-xs text-pgp-orange hover:underline">+ Add</a>
+    </div>
+    <div class="divide-y divide-pgp-border">
+      {% for cat in category_cards %}
+      <div class="py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="{{ cat.resolved_img }}" alt="{{ cat.title }}" class="w-14 h-10 rounded-lg object-cover border border-pgp-border" />
+          <div>
+            <div class="font-medium text-sm">{{ cat.number }} {{ cat.title }}</div>
+            <div class="text-xs text-pgp-muted">{{ cat.subtitle }}</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="{% url 'core:dashboard_item_edit' 'category_card' cat.pk %}" class="text-xs font-mono text-pgp-orange hover:underline">Edit</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between">
+      <h2 class="font-serif text-2xl text-pgp-ink">Why Choose Us Cards</h2>
+      <a href="{% url 'core:dashboard_item_add' 'why_choose' %}" class="font-mono text-xs text-pgp-orange hover:underline">+ Add</a>
+    </div>
+    <div class="divide-y divide-pgp-border">
+      {% for w in why_items %}
+      <div class="py-3 flex items-center justify-between gap-3">
+        <div>
+          <div class="font-medium text-sm">{{ w.number }} {{ w.title }}</div>
+          <div class="text-xs text-pgp-muted">{{ w.kicker }}</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="{% url 'core:dashboard_item_edit' 'why_choose' w.pk %}" class="text-xs font-mono text-pgp-orange hover:underline">Edit</a>
+          <form method="post" action="{% url 'core:dashboard_item_delete' 'why_choose' w.pk %}" class="inline" onsubmit="return confirm('Delete?');">
+            {% csrf_token %}
+            <button type="submit" class="text-xs font-mono text-red-700 hover:underline cursor-pointer">Delete</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between">
+      <h2 class="font-serif text-2xl text-pgp-ink">Home KPI Strip</h2>
+      <a href="{% url 'core:dashboard_item_add' 'metric' %}" class="font-mono text-xs text-pgp-orange hover:underline">+ Add</a>
+    </div>
+    <div class="divide-y divide-pgp-border">
+      {% for m in metrics %}
+      <div class="py-2.5 flex items-center justify-between gap-3 text-sm">
+        <div><span class="font-semibold">{{ m.value }}</span> — <span class="text-pgp-muted">{{ m.label }}</span></div>
+        <div class="flex items-center gap-2">
+          <a href="{% url 'core:dashboard_item_edit' 'metric' m.pk %}" class="text-xs font-mono text-pgp-orange hover:underline">Edit</a>
+          <form method="post" action="{% url 'core:dashboard_item_delete' 'metric' m.pk %}" class="inline" onsubmit="return confirm('Delete?');">
+            {% csrf_token %}
+            <button type="submit" class="text-xs font-mono text-red-700 hover:underline cursor-pointer">Delete</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between">
+      <h2 class="font-serif text-2xl text-pgp-ink">Client Testimonials</h2>
+      <a href="{% url 'core:dashboard_item_add' 'testimonial' %}" class="font-mono text-xs text-pgp-orange hover:underline">+ Add</a>
+    </div>
+    <div class="divide-y divide-pgp-border">
+      {% for t in testimonials %}
+      <div class="py-2.5 flex items-center justify-between gap-3 text-sm">
+        <div>
+          <div class="font-medium">{{ t.name }} <span class="font-mono text-xs text-pgp-muted">· {{ t.company }}</span></div>
+          <div class="text-xs text-pgp-muted truncate max-w-sm">{{ t.quote }}</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="{% url 'core:dashboard_item_edit' 'testimonial' t.pk %}" class="text-xs font-mono text-pgp-orange hover:underline">Edit</a>
+          <form method="post" action="{% url 'core:dashboard_item_delete' 'testimonial' t.pk %}" class="inline" onsubmit="return confirm('Delete?');">
+            {% csrf_token %}
+            <button type="submit" class="text-xs font-mono text-red-700 hover:underline cursor-pointer">Delete</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

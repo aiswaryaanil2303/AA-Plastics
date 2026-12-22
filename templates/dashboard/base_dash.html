@@ -1,0 +1,115 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="{% static 'assets/aa-plastics-favicon.png' %}" />
+    <title>{% block title %}Client Dashboard — {{ site.brand_name }}{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'pgp-bg': '#F2F1EF',
+              'pgp-soft': '#E9E7E4',
+              'pgp-dark': '#232222',
+              'pgp-darker': '#232222',
+              'pgp-ink': '#232222',
+              'pgp-muted': '#5C5957',
+              'pgp-border': '#DCD9D4',
+              'pgp-orange': '#9C2327',
+              'pgp-orange-dark': '#7A1A1D',
+            },
+            fontFamily: {
+              serif: ['"DM Serif Display"', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              mono: ['"IBM Plex Mono"', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body class="bg-pgp-bg text-pgp-ink font-sans antialiased min-h-screen flex flex-col">
+    <header class="bg-white border-b border-pgp-border sticky top-0 z-30">
+      <div class="w-full px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <a href="{% url 'core:dashboard_overview' %}" class="flex items-center gap-3">
+            <img src="{{ site.resolved_logo }}" alt="{{ site.brand_name }}" class="h-10 w-auto object-contain" />
+            <span class="hidden sm:inline-block font-mono text-xs uppercase tracking-widest text-pgp-orange font-medium border-l border-pgp-border pl-3">
+              CMS Dashboard
+            </span>
+          </a>
+        </div>
+
+        <div class="flex items-center gap-2 sm:gap-3 text-xs font-mono">
+          <a href="{% url 'core:home' %}" target="_blank" class="px-3.5 py-2 rounded-full border border-pgp-border bg-white text-pgp-ink hover:border-pgp-orange hover:text-pgp-orange transition-colors whitespace-nowrap">
+            View Live Site →
+          </a>
+          <a href="/admin/" target="_blank" class="hidden md:inline-flex px-3.5 py-2 rounded-full border border-pgp-border bg-pgp-soft text-pgp-ink hover:border-pgp-ink transition-colors whitespace-nowrap">
+            Django Admin
+          </a>
+          <form method="post" action="{% url 'core:dashboard_logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="px-3.5 py-2 rounded-full bg-pgp-dark text-white hover:bg-pgp-orange transition-colors cursor-pointer whitespace-nowrap">
+              Logout
+            </button>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <div class="flex-1 w-full px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <aside class="lg:col-span-3 xl:col-span-2 bg-white border border-pgp-border rounded-2xl p-3 flex lg:flex-col gap-1 overflow-x-auto lg:sticky lg:top-22">
+        <a href="{% url 'core:dashboard_overview' %}" class="px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap {% if dash_section == 'overview' %}bg-pgp-orange text-white{% else %}text-pgp-ink hover:bg-pgp-soft{% endif %}">
+          Overview
+        </a>
+        <a href="{% url 'core:dashboard_products' %}" class="px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap {% if dash_section == 'products' %}bg-pgp-orange text-white{% else %}text-pgp-ink hover:bg-pgp-soft{% endif %}">
+          Bottles &amp; Products
+        </a>
+        <a href="{% url 'core:dashboard_home' %}" class="px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap {% if dash_section == 'home' %}bg-pgp-orange text-white{% else %}text-pgp-ink hover:bg-pgp-soft{% endif %}">
+          Home Page
+        </a>
+        <a href="{% url 'core:dashboard_about' %}" class="px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap {% if dash_section == 'about' %}bg-pgp-orange text-white{% else %}text-pgp-ink hover:bg-pgp-soft{% endif %}">
+          About Page
+        </a>
+        <a href="{% url 'core:dashboard_services' %}" class="px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap {% if dash_section == 'services' %}bg-pgp-orange text-white{% else %}text-pgp-ink hover:bg-pgp-soft{% endif %}">
+          Services Page
+        </a>
+        <a href="{% url 'core:dashboard_gallery' %}" class="px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap {% if dash_section == 'gallery' %}bg-pgp-orange text-white{% else %}text-pgp-ink hover:bg-pgp-soft{% endif %}">
+          Gallery Page
+        </a>
+        <a href="{% url 'core:dashboard_brand' %}" class="px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap {% if dash_section == 'brand' %}bg-pgp-orange text-white{% else %}text-pgp-ink hover:bg-pgp-soft{% endif %}">
+          Logo &amp; Contact
+        </a>
+        <a href="{% url 'core:dashboard_inquiries' %}" class="px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap flex items-center justify-between gap-2 {% if dash_section == 'inquiries' %}bg-pgp-orange text-white{% else %}text-pgp-ink hover:bg-pgp-soft{% endif %}">
+          <span>Quote Leads</span>
+          {% if new_inquiries_count %}
+          <span class="px-2 py-0.5 rounded-full text-[11px] font-mono {% if dash_section == 'inquiries' %}bg-white text-pgp-orange{% else %}bg-pgp-orange text-white{% endif %}">
+            {{ new_inquiries_count }}
+          </span>
+          {% endif %}
+        </a>
+      </aside>
+
+      <main class="lg:col-span-9 xl:col-span-10 flex flex-col gap-6 min-w-0">
+        {% if messages %}
+        <div class="flex flex-col gap-2">
+          {% for message in messages %}
+          <div class="rounded-xl border border-pgp-orange/30 bg-white px-4 py-3 text-sm text-pgp-ink flex items-center justify-between shadow-sm">
+            <span>{{ message }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </body>
+</html>

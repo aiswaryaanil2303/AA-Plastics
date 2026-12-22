@@ -16,15 +16,15 @@
           loop
           playsinline
           preload="auto"
-          poster="{% static 'images/plastic_blow_molding_line_1796464280044.jpg' %}"
+          poster="{{ site.resolved_home_hero_poster }}"
           class="w-full h-full object-cover object-center opacity-80"
         >
-          <source src="{% static 'assets/hero_home_bg.mp4' %}" type="video/mp4" />
+          <source src="{{ site.resolved_home_hero_video }}" type="video/mp4" />
         </video>
         <img
           id="hero-fallback-img"
-          src="{% static 'images/plastic_blow_molding_line_1796464280044.jpg' %}"
-          alt="Automated PET plastic blow molding line at A.A. Plastics"
+          src="{{ site.resolved_home_hero_poster }}"
+          alt="Automated PET plastic blow molding line at {{ brand.name }}"
           class="hidden w-full h-full object-cover opacity-75"
         />
         <div class="absolute inset-0 bg-gradient-to-b from-[#232222]/50 via-[#232222]/30 to-[#232222]/60"></div>
@@ -32,9 +32,7 @@
 
       <div class="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col items-center text-center">
         <h1 class="page-enter-up page-enter-2 font-serif font-normal text-5xl sm:text-7xl lg:text-[96px] xl:text-[104px] leading-[1.04] tracking-[-0.02em] text-white drop-shadow-[0_4px_28px_rgba(0,0,0,0.75)]">
-          Fired by Imagination,
-          <br />
-          Molded to Perfection
+          {{ site.home_hero_title|linebreaksbr }}
         </h1>
       </div>
 
@@ -88,38 +86,30 @@
             <div class="flex items-center gap-3">
               <span class="w-8 h-px bg-pgp-orange" aria-hidden="true"></span>
               <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-                About A.A. Plastics
+                {{ site.home_about_kicker }}
               </span>
             </div>
 
             <h2 class="font-serif font-normal text-4xl sm:text-5xl text-pgp-ink leading-tight">
-              Two Decades of Excellence
+              {{ site.home_about_title }}
             </h2>
 
             <div class="flex flex-col gap-4 text-base text-pgp-muted leading-relaxed max-w-2xl">
-              <p>
-                Established in 2005, A.A. Plastics has been a trusted name in the plastic
-                manufacturing industry for nearly two decades, delivering exceptional quality and
-                innovative solutions to businesses worldwide.
-              </p>
-              <p>
-                Our growth has been nothing short of phenomenal, driven by our commitment to
-                precision engineering, consistent quality standards, and customer satisfaction. We've
-                built lasting partnerships with leading brands across industries.
-              </p>
+              <p>{{ site.home_about_p1 }}</p>
+              <p>{{ site.home_about_p2 }}</p>
             </div>
 
             <div class="grid grid-cols-2 gap-6 py-4 border-y border-pgp-border max-w-lg">
               <div>
-                <div class="font-serif text-3xl text-pgp-ink tabular-nums">15+</div>
+                <div class="font-serif text-3xl text-pgp-ink tabular-nums">{{ site.home_about_stat1_value }}</div>
                 <div class="font-mono text-xs text-pgp-muted uppercase tracking-wider mt-1">
-                  Years of Excellence
+                  {{ site.home_about_stat1_label }}
                 </div>
               </div>
               <div>
-                <div class="font-serif text-3xl text-pgp-ink tabular-nums">500+</div>
+                <div class="font-serif text-3xl text-pgp-ink tabular-nums">{{ site.home_about_stat2_value }}</div>
                 <div class="font-mono text-xs text-pgp-muted uppercase tracking-wider mt-1">
-                  Global Clients
+                  {{ site.home_about_stat2_label }}
                 </div>
               </div>
             </div>
@@ -152,24 +142,24 @@
                 loop
                 playsinline
                 preload="metadata"
-                poster="{% static 'images/plastic_blow_molding_line_1796464280044.jpg' %}"
+                poster="{{ site.resolved_home_about_video_poster }}"
                 aria-label="A.A. Plastics PET bottles, HDPE containers, and jars showcase"
                 class="w-full h-full object-cover object-center scale-[1.06]"
               >
-                <source src="{% static 'assets/about_showcase_video.mp4' %}" type="video/mp4" />
+                <source src="{{ site.resolved_home_about_video }}" type="video/mp4" />
               </video>
               <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-t from-[#232222]/85 via-[#232222]/15 to-[#232222]/25 pointer-events-none z-10"></div>
               <div class="absolute inset-x-0 bottom-0 p-5 sm:p-6 flex items-end justify-between gap-4 z-20 pointer-events-none">
                 <div>
                   <div class="font-mono text-[11px] uppercase tracking-widest text-[#F2F1EF]/85">
-                    A.A. Plastics · Attingal
+                    {{ site.home_about_video_kicker }}
                   </div>
                   <div class="font-serif text-xl sm:text-2xl text-white mt-0.5">
-                    PET Bottles, HDPE Containers &amp; Jars
+                    {{ site.home_about_video_title }}
                   </div>
                 </div>
                 <span class="px-3 py-1 rounded-full bg-pgp-orange text-white font-mono text-[11px] uppercase tracking-wider shrink-0">
-                  Est. 2005
+                  {{ site.est_badge }}
                 </span>
               </div>
             </div>
@@ -183,15 +173,14 @@
           <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div>
               <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-                Why Choose Us
+                {{ site.home_why_kicker }}
               </span>
               <h3 class="font-serif font-normal text-3xl sm:text-4xl text-pgp-ink mt-1">
-                Excellence in Every Detail
+                {{ site.home_why_title }}
               </h3>
             </div>
             <p class="text-sm text-pgp-muted max-w-md leading-relaxed">
-              We go beyond plastic manufacturing — we deliver innovation, reliability, and value
-              that drives your business forward.
+              {{ site.home_why_subtitle }}
             </p>
           </div>
 
@@ -221,16 +210,15 @@
         <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-              Our Services
+              {{ site.home_services_kicker }}
             </span>
             <h2 class="font-serif font-normal text-3xl sm:text-5xl text-pgp-ink mt-1">
-              What We Offer
+              {{ site.home_services_title }}
             </h2>
           </div>
           <div class="flex flex-col sm:flex-row sm:items-end gap-4">
             <p class="text-sm sm:text-base text-pgp-muted max-w-md leading-relaxed">
-              Delivering innovation in plastic manufacturing with precision, speed, and
-              reliability for businesses of all sizes.
+              {{ site.home_services_subtitle }}
             </p>
             <a
               href="{% url 'core:services' %}"
@@ -260,8 +248,8 @@
           >
             <div aria-hidden="true" class="accordion-panel-img absolute inset-0">
               <img
-                src="{% static service.static_img %}"
-                alt="{{ service.alt }}"
+                src="{{ service.resolved_img }}"
+                alt="{{ service.alt|default:service.title }}"
                 class="w-full h-full object-cover"
               />
             </div>
@@ -287,12 +275,12 @@
                   {{ service.title }}
                 </h3>
                 <p class="text-sm text-[#F2F1EF]/90 leading-relaxed">
-                  {{ service.description }}
+                  {{ service.short_description }}
                 </p>
                 <div class="pt-1">
                   <button
                     type="button"
-                    data-inquiry-topic="{{ service.inquiry_topic }}"
+                    data-inquiry-topic="{{ service.inquiry_topic|default:service.title }}"
                     class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors cursor-pointer whitespace-nowrap"
                   >
                     <span>Learn More</span>
@@ -321,8 +309,8 @@
             >
               <div aria-hidden="true" class="accordion-mobile-img absolute inset-0 transition-all duration-500">
                 <img
-                  src="{% static service.static_img %}"
-                  alt="{{ service.alt }}"
+                  src="{{ service.resolved_img }}"
+                  alt="{{ service.alt|default:service.title }}"
                   class="w-full h-full object-cover"
                 />
               </div>
@@ -333,7 +321,7 @@
                   <h3 class="font-serif text-xl sm:text-2xl text-white">{{ service.title }}</h3>
                 </div>
                 <div class="accordion-mobile-desc hidden flex flex-col gap-3 pt-1">
-                  <p class="text-sm text-[#F2F1EF]/90 leading-relaxed">{{ service.description }}</p>
+                  <p class="text-sm text-[#F2F1EF]/90 leading-relaxed">{{ service.short_description }}</p>
                 </div>
               </div>
             </button>
@@ -341,7 +329,7 @@
             <div class="accordion-mobile-action hidden relative z-10 bg-[#232222] px-5 pb-5">
               <button
                 type="button"
-                data-inquiry-topic="{{ service.inquiry_topic }}"
+                data-inquiry-topic="{{ service.inquiry_topic|default:service.title }}"
                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors cursor-pointer whitespace-nowrap"
               >
                 <span>Learn More</span>
@@ -361,10 +349,10 @@
       <div class="reveal-up flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
           <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-            PRODUCT RANGE
+            {{ site.home_categories_kicker }}
           </span>
           <h2 class="font-serif font-normal text-3xl sm:text-5xl text-pgp-ink mt-1">
-            Explore Our Categories
+            {{ site.home_categories_title }}
           </h2>
         </div>
 
@@ -382,13 +370,13 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {% for cat in product_categories %}
         <a
-          href="{% url 'core:products' %}?category={{ cat.id }}"
+          href="{% url 'core:products' %}?category={{ cat.category_key }}"
           class="reveal-up reveal-delay-{{ forloop.counter }} pgp-card-hover group bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col"
         >
           <div class="aspect-[3/2] w-full bg-pgp-soft overflow-hidden">
             <img
-              src="{% static cat.static_img %}"
-              alt="{{ cat.alt }}"
+              src="{{ cat.resolved_img }}"
+              alt="{{ cat.alt|default:cat.title }}"
               loading="lazy"
               class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
             />
@@ -424,16 +412,15 @@
         <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-              Facility &amp; Tooling Gallery
+              {{ site.home_gallery_kicker }}
             </span>
             <h2 class="font-serif font-normal text-3xl sm:text-4xl text-pgp-ink mt-1">
-              Inside A.A. Plastics
+              {{ site.home_gallery_title }}
             </h2>
           </div>
           <div class="flex flex-col sm:flex-row sm:items-end gap-4">
             <p class="text-sm text-pgp-muted max-w-md leading-relaxed">
-              A closer look at our stretch blow-molding bays, CNC cavity tooling, and inline quality
-              testing in Attingal.
+              {{ site.home_gallery_subtitle }}
             </p>
             <a
               href="{% url 'core:gallery' %}"
@@ -453,14 +440,14 @@
             type="button"
             data-title="{{ item.title }}"
             data-caption="{{ item.caption }}"
-            data-img="{% static item.static_img %}"
-            data-alt="{{ item.alt }}"
+            data-img="{{ item.resolved_img }}"
+            data-alt="{{ item.alt|default:item.title }}"
             class="gallery-card-trigger reveal-up reveal-delay-{{ forloop.counter }} pgp-card-hover group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
           >
             <div class="h-56 w-full overflow-hidden bg-pgp-dark">
               <img
-                src="{% static item.static_img %}"
-                alt="{{ item.alt }}"
+                src="{{ item.resolved_img }}"
+                alt="{{ item.alt|default:item.title }}"
                 class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
               />
             </div>
@@ -486,13 +473,13 @@
         <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-              Client Stories
+              {{ site.home_testimonials_kicker }}
             </span>
             <h2 class="font-serif font-normal text-3xl sm:text-5xl text-pgp-ink mt-1">
-              What Our Clients Say
+              {{ site.home_testimonials_title }}
             </h2>
             <p class="text-sm sm:text-base text-pgp-muted mt-3 max-w-xl">
-              Discover why leading brands trust A.A. Plastics for their better packing solutions.
+              {{ site.home_testimonials_subtitle }}
             </p>
           </div>
 
@@ -550,17 +537,15 @@
         <div class="lg:col-span-6 flex flex-col gap-5 reveal-up">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-              Ready to Get Started?
+              {{ site.home_contact_kicker }}
             </span>
             <h2 class="font-serif font-normal text-3xl sm:text-5xl text-pgp-ink mt-1">
-              Let's Create Something Amazing Together
+              {{ site.home_contact_title }}
             </h2>
           </div>
 
           <p class="text-sm sm:text-base text-pgp-muted max-w-2xl leading-relaxed">
-            Transform your packaging vision into reality with our precision engineering, expert
-            consultation, and dedicated service. Join hundreds of satisfied clients who trust
-            A.A. Plastics.
+            {{ site.home_contact_subtitle }}
           </p>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4 border-t border-pgp-border">

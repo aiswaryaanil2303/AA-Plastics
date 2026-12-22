@@ -1,0 +1,53 @@
+{% extends 'dashboard/base_dash.html' %}
+
+{% block content %}
+<div class="bg-white border border-pgp-border rounded-2xl p-6 flex items-center justify-between gap-4">
+  <div>
+    <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">Gallery Editor</span>
+    <h1 class="font-serif text-3xl text-pgp-ink mt-1">Facility &amp; Tooling Gallery Photos</h1>
+  </div>
+  <div class="flex items-center gap-2">
+    <a href="{% url 'core:gallery' %}" target="_blank" class="px-4 py-2 rounded-full border border-pgp-border text-xs font-mono">Preview Gallery →</a>
+    <a href="{% url 'core:dashboard_item_add' 'gallery' %}" class="px-5 py-2.5 rounded-full bg-pgp-orange text-white text-xs font-semibold uppercase">+ Add Photo</a>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+  {% for item in gallery_items %}
+  <div class="bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col">
+    <img src="{{ item.resolved_img }}" alt="{{ item.title }}" class="h-44 w-full object-cover" />
+    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+      <div>
+        <div class="font-serif text-lg text-pgp-ink">{{ item.title }}</div>
+        <div class="text-xs text-pgp-muted mt-1">{{ item.caption }}</div>
+      </div>
+      <div class="flex items-center justify-between pt-2 border-t border-pgp-border">
+        <a href="{% url 'core:dashboard_item_edit' 'gallery' item.pk %}" class="text-xs font-mono text-pgp-orange hover:underline">Edit Photo</a>
+        <form method="post" action="{% url 'core:dashboard_item_delete' 'gallery' item.pk %}" onsubmit="return confirm('Delete {{ item.title|escapejs }}?');">
+          {% csrf_token %}
+          <button type="submit" class="text-xs font-mono text-red-700 hover:underline cursor-pointer">Delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<form method="post" enctype="multipart/form-data" class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-5">
+  {% csrf_token %}
+  <h2 class="font-serif text-2xl text-pgp-ink">Gallery Page Banner &amp; Headings</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {% for field in form %}
+    <div class="{% if 'subtitle' in field.name or 'title' in field.name or 'image' in field.name %}md:col-span-2{% endif %}">
+      <label class="block font-mono text-xs uppercase tracking-wider text-pgp-muted mb-1.5">{{ field.label }}</label>
+      {{ field }}
+    </div>
+    {% endfor %}
+  </div>
+  <div>
+    <button type="submit" class="px-6 py-3 rounded-full bg-pgp-orange text-white text-xs font-semibold uppercase tracking-wider hover:bg-pgp-orange-dark cursor-pointer">
+      Save Gallery Page Settings
+    </button>
+  </div>
+</form>
+{% endblock %}

@@ -1,4 +1,4 @@
-from django.urls import path
+from django.urls import include, path
 from . import views
 
 app_name = 'core'
@@ -15,4 +15,5 @@ urlpatterns = [
     path('gallery/', views.gallery, name='gallery'),
     path('gallery.html', views.gallery, name='gallery_html'),
     path('api/quote/', views.submit_quote, name='submit_quote'),
+    path('dashboard/', include('core.dashboard_urls')),
 ]

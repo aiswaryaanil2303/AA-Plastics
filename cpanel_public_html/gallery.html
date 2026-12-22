@@ -1,0 +1,966 @@
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="static/assets/aa-plastics-favicon.png" />
+    <title>Gallery — A.A. Plastics | Facility, Tooling &amp; Molded Lineup</title>
+    <meta
+      name="description"
+      content="Food-grade PET & HDPE containers crafted for Kerala's leading beverage, edible oil, sauce, and pharmaceutical brands. Est. 2005 in Attingal, Kerala."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'pgp-bg': '#F2F1EF',
+              'pgp-soft': '#E9E7E4',
+              'pgp-dark': '#232222',
+              'pgp-darker': '#232222',
+              'pgp-ink': '#232222',
+              'pgp-muted': '#5C5957',
+              'pgp-border': '#DCD9D4',
+              'pgp-orange': '#9C2327',
+              'pgp-orange-dark': '#7A1A1D',
+              'pgp-accent': '#9C2327',
+            },
+            fontFamily: {
+              serif: ['"DM Serif Display"', 'Georgia', 'serif'],
+              sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+              mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="static/css/site.css" />
+  </head>
+  <body data-root-prefix="" data-active-page="gallery" class="bg-pgp-bg text-pgp-ink font-sans antialiased selection:bg-pgp-orange/15 selection:text-pgp-orange">
+    
+<div class="min-h-screen flex flex-col bg-pgp-bg text-pgp-ink">
+  <header
+  id="pgp-header"
+  class="sticky top-0 z-40 transition-all duration-300 rounded-b-2xl bg-white shadow-[0_6px_24px_-8px_rgba(0,0,0,0.25)]"
+>
+  <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+    <div class="h-20 md:h-24 flex items-center justify-between gap-8">
+      <a
+        href="index.html"
+        aria-label="A.A. Plastics Home"
+        class="flex items-center shrink-0 transition-transform duration-300 hover:scale-[1.02]"
+      >
+        
+
+<span class="inline-flex items-center select-none">
+  <img
+    src="static/assets/aa-plastics-logo.png"
+    alt="A.A. Plastics — Crafted for Brands. Trusted for Quality"
+    class="h-14 sm:h-16 md:h-[74px] w-auto object-contain"
+  />
+</span>
+
+
+      </a>
+
+      <nav aria-label="Primary" class="hidden lg:flex items-center gap-8 xl:gap-12 text-base font-medium text-pgp-ink">
+        <a href="index.html" data-section="top" class="pgp-nav-link whitespace-nowrap shrink-0 transition-colors hover:text-pgp-orange">Home</a>
+        <a href="about.html" data-section="about" class="pgp-nav-link whitespace-nowrap shrink-0 transition-colors hover:text-pgp-orange">About</a>
+        <a href="services.html" data-section="services" class="pgp-nav-link whitespace-nowrap shrink-0 transition-colors hover:text-pgp-orange">Services</a>
+        <a href="products.html" data-section="products" class="pgp-nav-link whitespace-nowrap shrink-0 transition-colors hover:text-pgp-orange">Products</a>
+        <a href="gallery.html" data-section="gallery" class="pgp-nav-link whitespace-nowrap shrink-0 transition-colors hover:text-pgp-orange">Gallery</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a
+          href="index.html#contact"
+          class="inline-flex items-center justify-center px-7 py-3 rounded-full bg-pgp-dark text-white text-[13px] font-semibold uppercase tracking-wider hover:bg-pgp-orange transition-colors whitespace-nowrap shrink-0"
+        >
+          Contact
+        </a>
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          aria-label="Toggle Menu"
+          aria-expanded="false"
+          aria-controls="pgp-mobile-drawer"
+          class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border border-pgp-border text-pgp-ink hover:border-pgp-ink transition-colors"
+        >
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pgp-mobile-drawer" class="hidden lg:hidden border-t border-pgp-border bg-white px-4 py-4 rounded-b-2xl">
+    <nav aria-label="Mobile Primary" class="flex flex-col gap-1 text-base font-medium">
+      <a href="index.html" data-section="top" class="mobile-nav-link px-3 py-2.5 rounded-lg transition-colors text-pgp-ink hover:bg-pgp-soft">Home</a>
+      <a href="about.html" data-section="about" class="mobile-nav-link px-3 py-2.5 rounded-lg transition-colors text-pgp-ink hover:bg-pgp-soft">About</a>
+      <a href="services.html" data-section="services" class="mobile-nav-link px-3 py-2.5 rounded-lg transition-colors text-pgp-ink hover:bg-pgp-soft">Services</a>
+      <a href="products.html" data-section="products" class="mobile-nav-link px-3 py-2.5 rounded-lg transition-colors text-pgp-ink hover:bg-pgp-soft">Products</a>
+      <a href="gallery.html" data-section="gallery" class="mobile-nav-link px-3 py-2.5 rounded-lg transition-colors text-pgp-ink hover:bg-pgp-soft">Gallery</a>
+      <a href="index.html#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg text-pgp-ink hover:bg-pgp-soft transition-colors">Contact</a>
+    </nav>
+  </div>
+</header>
+
+
+  <main class="flex-1">
+    <!-- 1. GALLERY HERO BANNER -->
+    <section class="relative -mt-4 pt-4 bg-pgp-darker text-white overflow-hidden min-h-[340px] py-20 md:py-24 flex flex-col justify-center items-center">
+      <div aria-hidden="true" class="page-enter-bg absolute inset-0 overflow-hidden">
+        <img
+          src="static/images/bulk_bottle_dispatch_bay_1796619417504.jpg"
+          alt="A.A. Plastics facility warehouse and palletized bottle dispatch bay"
+          class="w-full h-full object-cover opacity-40"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-[#232222]/75 via-[#232222]/55 to-[#232222]/90"></div>
+      </div>
+
+      <div class="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col items-center text-center gap-5">
+        <span class="page-enter-up page-enter-1 font-mono text-xs uppercase tracking-widest text-[#F2F1EF]/85">
+          Facility &amp; Tooling Gallery
+        </span>
+
+        <h1 class="page-enter-up page-enter-2 font-serif font-normal text-5xl sm:text-6xl lg:text-[72px] leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
+          Inside A.A. Plastics
+        </h1>
+
+        <p class="page-enter-up page-enter-3 text-sm sm:text-base text-[#F2F1EF]/90 max-w-2xl leading-relaxed">
+          A closer look at our stretch blow-molding bays, CNC mirror-finish cavity tooling, inline quality testing, and molded packaging lineup in Attingal, Kerala.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. MANUFACTURING FLOOR & TOOLING PHOTOGRAPHY -->
+    <section class="bg-white border-b border-pgp-border py-16 md:py-20">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
+              01 · Production Floor &amp; Tooling
+            </span>
+            <h2 class="font-serif font-normal text-3xl sm:text-4xl text-pgp-ink mt-1">
+              Machinery, Tooling &amp; Quality Lab
+            </h2>
+          </div>
+          <p class="text-sm text-pgp-muted max-w-md leading-relaxed">
+            Click any photograph to open the full-screen preview and step through our facility.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          
+          <button
+            type="button"
+            data-title="Stretch Blow Molding Line"
+            data-caption="Infrared preform heating &amp; automated multi-cavity bottle forming."
+            data-img="/static/images/plastic_blow_molding_line_1796464280044.jpg"
+            data-alt="Automated PET plastic bottle stretch blow molding machine"
+            class="gallery-card-trigger reveal-up reveal-delay-1 pgp-card-hover group text-left bg-pgp-soft border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[16/10] w-full overflow-hidden bg-pgp-dark">
+              <img
+                src="static/images/plastic_blow_molding_line_1796464280044.jpg"
+                alt="Automated PET plastic bottle stretch blow molding machine"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-2">
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-serif font-normal text-xl sm:text-2xl text-pgp-ink group-hover:text-pgp-orange transition-colors">
+                  Stretch Blow Molding Line
+                </h3>
+                <p class="text-xs sm:text-sm text-pgp-muted leading-relaxed">
+                  Infrared preform heating &amp; automated multi-cavity bottle forming.
+                </p>
+              </div>
+              <div class="pt-3 mt-2 border-t border-pgp-border flex items-center justify-between text-xs font-mono text-pgp-ink">
+                <span>View Full Photo</span>
+                <span class="text-pgp-orange group-hover:translate-x-0.5 transition-transform">Preview →</span>
+              </div>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="High-Speed Conveyor Line"
+            data-caption="Crystal-clear PET beverage bottles aligned for inline quality checks."
+            data-img="/static/images/pet_bottle_conveyor_dark_1796464279557.jpg"
+            data-alt="Clear PET bottles moving along stainless steel factory conveyor"
+            class="gallery-card-trigger reveal-up reveal-delay-2 pgp-card-hover group text-left bg-pgp-soft border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[16/10] w-full overflow-hidden bg-pgp-dark">
+              <img
+                src="static/images/pet_bottle_conveyor_dark_1796464279557.jpg"
+                alt="Clear PET bottles moving along stainless steel factory conveyor"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-2">
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-serif font-normal text-xl sm:text-2xl text-pgp-ink group-hover:text-pgp-orange transition-colors">
+                  High-Speed Conveyor Line
+                </h3>
+                <p class="text-xs sm:text-sm text-pgp-muted leading-relaxed">
+                  Crystal-clear PET beverage bottles aligned for inline quality checks.
+                </p>
+              </div>
+              <div class="pt-3 mt-2 border-t border-pgp-border flex items-center justify-between text-xs font-mono text-pgp-ink">
+                <span>View Full Photo</span>
+                <span class="text-pgp-orange group-hover:translate-x-0.5 transition-transform">Preview →</span>
+              </div>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="CNC Mirror-Finish Mold Tooling"
+            data-caption="Custom precision stainless steel cavities built for tight neck tolerances."
+            data-img="/static/images/plastic_mold_tooling_macro_1796464280508.jpg"
+            data-alt="Mirror-finish stainless steel bottle blow mold cavity"
+            class="gallery-card-trigger reveal-up reveal-delay-3 pgp-card-hover group text-left bg-pgp-soft border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[16/10] w-full overflow-hidden bg-pgp-dark">
+              <img
+                src="static/images/plastic_mold_tooling_macro_1796464280508.jpg"
+                alt="Mirror-finish stainless steel bottle blow mold cavity"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-2">
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-serif font-normal text-xl sm:text-2xl text-pgp-ink group-hover:text-pgp-orange transition-colors">
+                  CNC Mirror-Finish Mold Tooling
+                </h3>
+                <p class="text-xs sm:text-sm text-pgp-muted leading-relaxed">
+                  Custom precision stainless steel cavities built for tight neck tolerances.
+                </p>
+              </div>
+              <div class="pt-3 mt-2 border-t border-pgp-border flex items-center justify-between text-xs font-mono text-pgp-ink">
+                <span>View Full Photo</span>
+                <span class="text-pgp-orange group-hover:translate-x-0.5 transition-transform">Preview →</span>
+              </div>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="Virgin PET Preform Hoppers"
+            data-caption="Desiccant-dried 100% virgin food-grade PET resin hoppers in Attingal."
+            data-img="/static/images/sustainable_rpet_preforms_1796619417405.jpg"
+            data-alt="Virgin food-grade PET resin pellets and bottle preforms"
+            class="gallery-card-trigger reveal-up reveal-delay-4 pgp-card-hover group text-left bg-pgp-soft border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[16/10] w-full overflow-hidden bg-pgp-dark">
+              <img
+                src="static/images/sustainable_rpet_preforms_1796619417405.jpg"
+                alt="Virgin food-grade PET resin pellets and bottle preforms"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-2">
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-serif font-normal text-xl sm:text-2xl text-pgp-ink group-hover:text-pgp-orange transition-colors">
+                  Virgin PET Preform Hoppers
+                </h3>
+                <p class="text-xs sm:text-sm text-pgp-muted leading-relaxed">
+                  Desiccant-dried 100% virgin food-grade PET resin hoppers in Attingal.
+                </p>
+              </div>
+              <div class="pt-3 mt-2 border-t border-pgp-border flex items-center justify-between text-xs font-mono text-pgp-ink">
+                <span>View Full Photo</span>
+                <span class="text-pgp-orange group-hover:translate-x-0.5 transition-transform">Preview →</span>
+              </div>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="High-Capacity Dispatch Bay"
+            data-caption="Shrink-wrapped palletized inventory staged for scheduled Kerala delivery."
+            data-img="/static/images/bulk_bottle_dispatch_bay_1796619417504.jpg"
+            data-alt="Palletized bottles staged in automated plastics factory warehouse"
+            class="gallery-card-trigger reveal-up reveal-delay-5 pgp-card-hover group text-left bg-pgp-soft border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[16/10] w-full overflow-hidden bg-pgp-dark">
+              <img
+                src="static/images/bulk_bottle_dispatch_bay_1796619417504.jpg"
+                alt="Palletized bottles staged in automated plastics factory warehouse"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-2">
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-serif font-normal text-xl sm:text-2xl text-pgp-ink group-hover:text-pgp-orange transition-colors">
+                  High-Capacity Dispatch Bay
+                </h3>
+                <p class="text-xs sm:text-sm text-pgp-muted leading-relaxed">
+                  Shrink-wrapped palletized inventory staged for scheduled Kerala delivery.
+                </p>
+              </div>
+              <div class="pt-3 mt-2 border-t border-pgp-border flex items-center justify-between text-xs font-mono text-pgp-ink">
+                <span>View Full Photo</span>
+                <span class="text-pgp-orange group-hover:translate-x-0.5 transition-transform">Preview →</span>
+              </div>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="Inline QC &amp; Metrology Lab"
+            data-caption="Digital thread calibration, top-load testing, and batch verification."
+            data-img="/static/images/bottle_precision_qc_lab_1796619418774.jpg"
+            data-alt="Precision caliper inspection on molded PET bottle neck"
+            class="gallery-card-trigger reveal-up reveal-delay-6 pgp-card-hover group text-left bg-pgp-soft border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[16/10] w-full overflow-hidden bg-pgp-dark">
+              <img
+                src="static/images/bottle_precision_qc_lab_1796619418774.jpg"
+                alt="Precision caliper inspection on molded PET bottle neck"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-2">
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-serif font-normal text-xl sm:text-2xl text-pgp-ink group-hover:text-pgp-orange transition-colors">
+                  Inline QC &amp; Metrology Lab
+                </h3>
+                <p class="text-xs sm:text-sm text-pgp-muted leading-relaxed">
+                  Digital thread calibration, top-load testing, and batch verification.
+                </p>
+              </div>
+              <div class="pt-3 mt-2 border-t border-pgp-border flex items-center justify-between text-xs font-mono text-pgp-ink">
+                <span>View Full Photo</span>
+                <span class="text-pgp-orange group-hover:translate-x-0.5 transition-transform">Preview →</span>
+              </div>
+            </div>
+          </button>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MOLDED BOTTLE & JAR VISUAL ARCHIVE -->
+    <section class="bg-pgp-soft border-b border-pgp-border py-16 md:py-20">
+      <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+        <div class="reveal-up flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
+              02 · Molded Product Showcase
+            </span>
+            <h2 class="font-serif font-normal text-3xl sm:text-4xl text-pgp-ink mt-1">
+              Bottles &amp; Jars From Our Molds
+            </h2>
+          </div>
+          <a
+            href="products.html"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pgp-dark text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange transition-colors whitespace-nowrap w-fit"
+          >
+            <span>Explore Specifications</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          
+          <button
+            type="button"
+            data-title="Ergonomic Swirl Contour Bottle"
+            data-caption="PET Bottle · 500 ml, 750 ml, 1 L · 28 mm PCO / Flip-Top"
+            data-img="/static/assets/products/product-01-swirl-contour.jpg?v=20261216"
+            data-alt="Ergonomic Swirl Contour Bottle"
+            class="gallery-card-trigger reveal-up reveal-delay-1 pgp-card-hover group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[3/2] w-full bg-white overflow-hidden">
+              <img
+                src="static/assets/products/product-01-swirl-contour.jpg?v=20261216"
+                alt="Ergonomic Swirl Contour Bottle"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-4 flex flex-col gap-1">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-pgp-orange">
+                PET Bottle
+              </span>
+              <h3 class="font-serif text-lg text-pgp-ink group-hover:text-pgp-orange transition-colors leading-snug">
+                Ergonomic Swirl Contour Bottle
+              </h3>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="Ergonomic Trigger Spray Bottle"
+            data-caption="PET Bottle · 500 ml, 750 ml · 28/410 Trigger Neck"
+            data-img="/static/assets/products/product-02-trigger-spray.jpg?v=20261216"
+            data-alt="Ergonomic Trigger Spray Bottle"
+            class="gallery-card-trigger reveal-up reveal-delay-2 pgp-card-hover group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[3/2] w-full bg-white overflow-hidden">
+              <img
+                src="static/assets/products/product-02-trigger-spray.jpg?v=20261216"
+                alt="Ergonomic Trigger Spray Bottle"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-4 flex flex-col gap-1">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-pgp-orange">
+                PET Bottle
+              </span>
+              <h3 class="font-serif text-lg text-pgp-ink group-hover:text-pgp-orange transition-colors leading-snug">
+                Ergonomic Trigger Spray Bottle
+              </h3>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="Opaque White Ribbed Bottle"
+            data-caption="HDPE Bottle · 500 ml, 1 L · 28 mm / 38 mm Screw Neck"
+            data-img="/static/assets/products/product-03-white-ribbed.jpg?v=20261216"
+            data-alt="Opaque White Ribbed Bottle"
+            class="gallery-card-trigger reveal-up reveal-delay-3 pgp-card-hover group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[3/2] w-full bg-white overflow-hidden">
+              <img
+                src="static/assets/products/product-03-white-ribbed.jpg?v=20261216"
+                alt="Opaque White Ribbed Bottle"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-4 flex flex-col gap-1">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-pgp-orange">
+                HDPE Bottle
+              </span>
+              <h3 class="font-serif text-lg text-pgp-ink group-hover:text-pgp-orange transition-colors leading-snug">
+                Opaque White Ribbed Bottle
+              </h3>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="Classic Ribbed Water Bottle"
+            data-caption="PET Bottle · 500 ml, 1 L, 2 L · 28 mm PCO 1881"
+            data-img="/static/assets/products/product-04-clear-ribbed-water.jpg?v=20261216"
+            data-alt="Classic Ribbed Water Bottle"
+            class="gallery-card-trigger reveal-up reveal-delay-4 pgp-card-hover group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[3/2] w-full bg-white overflow-hidden">
+              <img
+                src="static/assets/products/product-04-clear-ribbed-water.jpg?v=20261216"
+                alt="Classic Ribbed Water Bottle"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-4 flex flex-col gap-1">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-pgp-orange">
+                PET Bottle
+              </span>
+              <h3 class="font-serif text-lg text-pgp-ink group-hover:text-pgp-orange transition-colors leading-snug">
+                Classic Ribbed Water Bottle
+              </h3>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="Tall Flat-Shoulder Cylinder Bottle"
+            data-caption="PET Bottle · 200 ml, 300 ml, 500 ml · 24/410 &amp; 28/410"
+            data-img="/static/assets/products/product-05-tall-flat-cylinder.jpg?v=20261216"
+            data-alt="Tall Flat-Shoulder Cylinder Bottle"
+            class="gallery-card-trigger reveal-up reveal-delay-1 pgp-card-hover group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[3/2] w-full bg-white overflow-hidden">
+              <img
+                src="static/assets/products/product-05-tall-flat-cylinder.jpg?v=20261216"
+                alt="Tall Flat-Shoulder Cylinder Bottle"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-4 flex flex-col gap-1">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-pgp-orange">
+                PET Bottle
+              </span>
+              <h3 class="font-serif text-lg text-pgp-ink group-hover:text-pgp-orange transition-colors leading-snug">
+                Tall Flat-Shoulder Cylinder Bottle
+              </h3>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="Slim Round-Shoulder Bottle"
+            data-caption="PET Bottle · 150 ml, 250 ml, 400 ml · 24/410 Screw / Mist"
+            data-img="/static/assets/products/product-06-slim-round-shoulder.jpg?v=20261216"
+            data-alt="Slim Round-Shoulder Bottle"
+            class="gallery-card-trigger reveal-up reveal-delay-2 pgp-card-hover group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[3/2] w-full bg-white overflow-hidden">
+              <img
+                src="static/assets/products/product-06-slim-round-shoulder.jpg?v=20261216"
+                alt="Slim Round-Shoulder Bottle"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-4 flex flex-col gap-1">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-pgp-orange">
+                PET Bottle
+              </span>
+              <h3 class="font-serif text-lg text-pgp-ink group-hover:text-pgp-orange transition-colors leading-snug">
+                Slim Round-Shoulder Bottle
+              </h3>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="Ribbed Globe Round Bottle"
+            data-caption="PET Bottle · 200 ml, 300 ml, 500 ml · 28 mm / 38 mm CTC"
+            data-img="/static/assets/products/product-07-ribbed-globe.jpg?v=20261216"
+            data-alt="Ribbed Globe Round Bottle"
+            class="gallery-card-trigger reveal-up reveal-delay-3 pgp-card-hover group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[3/2] w-full bg-white overflow-hidden">
+              <img
+                src="static/assets/products/product-07-ribbed-globe.jpg?v=20261216"
+                alt="Ribbed Globe Round Bottle"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-4 flex flex-col gap-1">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-pgp-orange">
+                PET Bottle
+              </span>
+              <h3 class="font-serif text-lg text-pgp-ink group-hover:text-pgp-orange transition-colors leading-snug">
+                Ribbed Globe Round Bottle
+              </h3>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="Emerald Ribbed Edible Oil Bottle"
+            data-caption="PET Bottle · 500 ml, 1 L · 28 mm Oil-Spout Neck"
+            data-img="/static/assets/products/product-08-green-ribbed-oil.jpg?v=20261216"
+            data-alt="Emerald Ribbed Edible Oil Bottle"
+            class="gallery-card-trigger reveal-up reveal-delay-4 pgp-card-hover group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[3/2] w-full bg-white overflow-hidden">
+              <img
+                src="static/assets/products/product-08-green-ribbed-oil.jpg?v=20261216"
+                alt="Emerald Ribbed Edible Oil Bottle"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-4 flex flex-col gap-1">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-pgp-orange">
+                PET Bottle
+              </span>
+              <h3 class="font-serif text-lg text-pgp-ink group-hover:text-pgp-orange transition-colors leading-snug">
+                Emerald Ribbed Edible Oil Bottle
+              </h3>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="Tall Boston Round Bullet Bottle"
+            data-caption="PET Bottle · 300 ml, 500 ml, 750 ml · 24/410 &amp; 28/410"
+            data-img="/static/assets/products/product-09-tall-boston-round.jpg?v=20261216"
+            data-alt="Tall Boston Round Bullet Bottle"
+            class="gallery-card-trigger reveal-up reveal-delay-1 pgp-card-hover group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[3/2] w-full bg-white overflow-hidden">
+              <img
+                src="static/assets/products/product-09-tall-boston-round.jpg?v=20261216"
+                alt="Tall Boston Round Bullet Bottle"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-4 flex flex-col gap-1">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-pgp-orange">
+                PET Bottle
+              </span>
+              <h3 class="font-serif text-lg text-pgp-ink group-hover:text-pgp-orange transition-colors leading-snug">
+                Tall Boston Round Bullet Bottle
+              </h3>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="Compact Flat-Shoulder Cylinder Bottle"
+            data-caption="PET Bottle · 100 ml, 150 ml, 200 ml · 20/410 &amp; 24/410"
+            data-img="/static/assets/products/product-10-short-flat-cylinder.jpg?v=20261216"
+            data-alt="Compact Flat-Shoulder Cylinder Bottle"
+            class="gallery-card-trigger reveal-up reveal-delay-2 pgp-card-hover group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[3/2] w-full bg-white overflow-hidden">
+              <img
+                src="static/assets/products/product-10-short-flat-cylinder.jpg?v=20261216"
+                alt="Compact Flat-Shoulder Cylinder Bottle"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-4 flex flex-col gap-1">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-pgp-orange">
+                PET Bottle
+              </span>
+              <h3 class="font-serif text-lg text-pgp-ink group-hover:text-pgp-orange transition-colors leading-snug">
+                Compact Flat-Shoulder Cylinder Bottle
+              </h3>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="Square Faceted Long-Neck Bottle"
+            data-caption="PET Bottle · 500 ml, 750 ml, 1 L · 28 mm ROPP / Tamper-Evident"
+            data-img="/static/assets/products/product-11-square-long-neck.jpg?v=20261216"
+            data-alt="Square Faceted Long-Neck Bottle"
+            class="gallery-card-trigger reveal-up reveal-delay-3 pgp-card-hover group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[3/2] w-full bg-white overflow-hidden">
+              <img
+                src="static/assets/products/product-11-square-long-neck.jpg?v=20261216"
+                alt="Square Faceted Long-Neck Bottle"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-4 flex flex-col gap-1">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-pgp-orange">
+                PET Bottle
+              </span>
+              <h3 class="font-serif text-lg text-pgp-ink group-hover:text-pgp-orange transition-colors leading-snug">
+                Square Faceted Long-Neck Bottle
+              </h3>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="Tall Cylindrical Spice &amp; Pantry PET Jar"
+            data-caption="PET Jar · 500 ml, 750 ml, 1 L · 73 mm Wide-Mouth Screw"
+            data-img="/static/assets/products/product-12-tall-red-cap-jar.jpg?v=20261216"
+            data-alt="Tall Cylindrical Spice &amp; Pantry PET Jar"
+            class="gallery-card-trigger reveal-up reveal-delay-4 pgp-card-hover group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[3/2] w-full bg-white overflow-hidden">
+              <img
+                src="static/assets/products/product-12-tall-red-cap-jar.jpg?v=20261216"
+                alt="Tall Cylindrical Spice &amp; Pantry PET Jar"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-4 flex flex-col gap-1">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-pgp-orange">
+                PET Jar
+              </span>
+              <h3 class="font-serif text-lg text-pgp-ink group-hover:text-pgp-orange transition-colors leading-snug">
+                Tall Cylindrical Spice &amp; Pantry PET Jar
+              </h3>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="Wide-Mouth Ribbed Storage PET Jar"
+            data-caption="PET Jar · 1 L, 2 L, 3 L, 5 L · 96 mm / 110 mm Wide-Mouth"
+            data-img="/static/assets/products/product-13-wide-mouth-ribbed-jar.jpg?v=20261216"
+            data-alt="Wide-Mouth Ribbed Storage PET Jar"
+            class="gallery-card-trigger reveal-up reveal-delay-1 pgp-card-hover group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[3/2] w-full bg-white overflow-hidden">
+              <img
+                src="static/assets/products/product-13-wide-mouth-ribbed-jar.jpg?v=20261216"
+                alt="Wide-Mouth Ribbed Storage PET Jar"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-4 flex flex-col gap-1">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-pgp-orange">
+                PET Jar
+              </span>
+              <h3 class="font-serif text-lg text-pgp-ink group-hover:text-pgp-orange transition-colors leading-snug">
+                Wide-Mouth Ribbed Storage PET Jar
+              </h3>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="Compact Wide-Mouth PET Jar"
+            data-caption="PET Jar · 100 ml, 200 ml, 250 ml · 73 mm / 83 mm Ribbed Cap"
+            data-img="/static/assets/products/product-14-compact-red-cap-jar.jpg?v=20261216"
+            data-alt="Compact Wide-Mouth PET Jar"
+            class="gallery-card-trigger reveal-up reveal-delay-2 pgp-card-hover group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[3/2] w-full bg-white overflow-hidden">
+              <img
+                src="static/assets/products/product-14-compact-red-cap-jar.jpg?v=20261216"
+                alt="Compact Wide-Mouth PET Jar"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-4 flex flex-col gap-1">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-pgp-orange">
+                PET Jar
+              </span>
+              <h3 class="font-serif text-lg text-pgp-ink group-hover:text-pgp-orange transition-colors leading-snug">
+                Compact Wide-Mouth PET Jar
+              </h3>
+            </div>
+          </button>
+          
+          <button
+            type="button"
+            data-title="Conical-Shoulder Ribbed PET Bottle"
+            data-caption="PET Bottle · 500 ml, 1 L · 28 mm PCO / ROPP"
+            data-img="/static/assets/products/product-15-conical-ribbed-bottle.jpg?v=20261216"
+            data-alt="Conical-Shoulder Ribbed PET Bottle"
+            class="gallery-card-trigger reveal-up reveal-delay-3 pgp-card-hover group text-left bg-white border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
+          >
+            <div class="aspect-[3/2] w-full bg-white overflow-hidden">
+              <img
+                src="static/assets/products/product-15-conical-ribbed-bottle.jpg?v=20261216"
+                alt="Conical-Shoulder Ribbed PET Bottle"
+                loading="lazy"
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+            </div>
+            <div class="p-4 flex flex-col gap-1">
+              <span class="font-mono text-[10px] uppercase tracking-wider text-pgp-orange">
+                PET Bottle
+              </span>
+              <h3 class="font-serif text-lg text-pgp-ink group-hover:text-pgp-orange transition-colors leading-snug">
+                Conical-Shoulder Ribbed PET Bottle
+              </h3>
+            </div>
+          </button>
+          
+        </div>
+      </div>
+
+      <!-- Gallery Lightbox Preview -->
+<div
+  id="gallery-lightbox"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="gallery-lightbox-title"
+  class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+>
+  <div class="bg-pgp-darker border border-white/15 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl text-white">
+    <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10">
+      <div class="font-mono text-xs text-stone-300">
+        <span id="gallery-lightbox-counter" class="text-pgp-accent tabular-nums">01 / 06</span>
+        <span class="mx-2" aria-hidden="true">·</span>
+        <span id="gallery-lightbox-title"></span>
+      </div>
+      <button
+        id="gallery-lightbox-close"
+        type="button"
+        aria-label="Close gallery preview"
+        class="w-8 h-8 rounded-full border border-white/20 text-white flex items-center justify-center hover:bg-white/10 transition-colors cursor-pointer"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div class="relative aspect-video bg-black">
+      <img id="gallery-lightbox-img" src="" alt="" class="w-full h-full object-cover" />
+    </div>
+    <div class="px-5 py-4 flex items-center justify-between gap-4 border-t border-white/10">
+      <p id="gallery-lightbox-caption" class="text-sm text-stone-300"></p>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="gallery-lightbox-prev"
+          type="button"
+          aria-label="Previous image"
+          class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button
+          id="gallery-lightbox-next"
+          type="button"
+          aria-label="Next image"
+          class="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+    </section>
+
+    <!-- 4. FACTORY VISIT & INQUIRY CTA -->
+    <section class="bg-white py-16">
+      <div class="reveal-up w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="flex flex-col gap-2 max-w-2xl">
+          <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
+            Attingal, Trivandrum · Kerala
+          </span>
+          <h2 class="font-serif font-normal text-3xl sm:text-4xl text-pgp-ink">
+            Want to inspect samples or discuss custom mold tooling?
+          </h2>
+          <p class="text-sm sm:text-base text-pgp-muted leading-relaxed">
+            Reach out to our team for sample dispatches, resin specifications, and scheduled production runs.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href="index.html#contact"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-pgp-orange text-white text-xs font-medium uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors whitespace-nowrap"
+          >
+            <span>Get Free Quote</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m0 0l-6-6m6 6l-6 6" />
+            </svg>
+          </a>
+          <a
+            href="services.html"
+            class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-pgp-border bg-white text-pgp-ink text-xs font-medium uppercase tracking-wider hover:border-pgp-ink transition-colors whitespace-nowrap"
+          >
+            <span>Our Services</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-pgp-darker text-stone-300 pt-16 pb-10">
+  <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+      <div class="md:col-span-5 flex flex-col gap-4">
+        <a href="index.html" aria-label="A.A. Plastics Home" class="inline-flex items-center w-fit">
+          
+
+<span class="inline-flex items-center bg-white rounded-xl px-3.5 py-2 shadow-sm select-none">
+  <img
+    src="static/assets/aa-plastics-logo.png"
+    alt="A.A. Plastics — Crafted for Brands. Trusted for Quality"
+    class="h-14 sm:h-16 w-auto object-contain"
+  />
+</span>
+
+
+        </a>
+        <p class="text-sm text-stone-400 max-w-sm leading-relaxed">
+          Delivering quality products and services with excellence and innovation.
+        </p>
+      </div>
+
+      <div class="md:col-span-3 flex flex-col gap-3">
+        <h3 class="font-mono text-xs uppercase tracking-widest text-white">
+          Quick Links
+        </h3>
+        <ul class="grid grid-cols-2 md:grid-cols-1 gap-2 text-sm text-stone-400">
+          <li><a href="index.html" class="hover:text-white transition-colors">Home</a></li>
+          <li><a href="about.html" class="hover:text-white transition-colors">About</a></li>
+          <li><a href="services.html" class="hover:text-white transition-colors">Services</a></li>
+          <li><a href="products.html" class="hover:text-white transition-colors">Products</a></li>
+          <li><a href="gallery.html" class="hover:text-white transition-colors">Gallery</a></li>
+          <li><a href="index.html#contact" class="hover:text-white transition-colors">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="md:col-span-4 flex flex-col gap-3">
+        <h3 class="font-mono text-xs uppercase tracking-widest text-white">
+          Contact
+        </h3>
+        <div class="flex flex-col gap-2 text-sm text-stone-400">
+          <a href="tel:+918111863109" class="hover:text-white transition-colors tabular-nums">
+            Phone: +91 8111863109
+          </a>
+          <a href="mailto:info@aaplastics.com" class="hover:text-white transition-colors">
+            Email: info@aaplastics.com
+          </a>
+          <address class="not-italic leading-relaxed text-xs font-mono text-stone-400 pt-1">
+            A.A PLASTICS, PIPELINE ROAD, AVANAVANCHERY P.O, ATTINGAL, TRIVANDRUM, KERALA PIN: 695101
+          </address>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-stone-400">
+      <div>&copy; 2026 AA Plastics. All rights reserved.</div>
+      <div class="flex flex-wrap items-center gap-4">
+        <span>Designed by InspireZest Technologies Pvt Ltd</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+    <!-- Floating WhatsApp & Call Quick Actions -->
+<div class="fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-40 flex flex-col items-center gap-3">
+  <a
+    href="https://wa.me/918111863109?text=Hello%20A.A.%20Plastics%2C%20I%20would%20like%20to%20inquire%20about%20your%20bottles."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Chat on WhatsApp"
+    title="WhatsApp +91 8111863109"
+    class="floating-zoom-btn w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center shadow-[0_10px_28px_rgba(37,211,102,0.42)] ring-4 ring-white/80"
+  >
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.98L0 24l6.23-1.63a11.93 11.93 0 0 0 5.83 1.49h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.42zm-8.46 18.36h-.01a9.92 9.92 0 0 1-5.05-1.38l-.36-.22-3.7.97.99-3.61-.24-.37a9.9 9.9 0 0 1-1.52-5.27c0-5.48 4.46-9.94 9.95-9.94 2.66 0 5.15 1.04 7.03 2.92a9.88 9.88 0 0 1 2.91 7.03c0 5.49-4.46 9.94-9.95 9.94zm5.45-7.45c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+    </svg>
+  </a>
+
+  <a
+    href="tel:+918111863109"
+    aria-label="Call A.A. Plastics"
+    title="Call +91 8111863109"
+    class="floating-zoom-btn floating-zoom-btn-delay w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-pgp-orange hover:bg-pgp-orange-dark text-white flex items-center justify-center shadow-[0_10px_28px_rgba(156,35,39,0.42)] ring-4 ring-white/80"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+    </svg>
+  </a>
+</div>
+    <script src="static/js/main.js"></script>
+  </body>
+</html>

@@ -13,8 +13,8 @@
     <section class="relative -mt-4 pt-4 bg-pgp-darker text-white overflow-hidden min-h-[380px] py-20 md:py-28 flex flex-col justify-center items-center">
       <div aria-hidden="true" class="page-enter-bg absolute inset-0 overflow-hidden">
         <img
-          src="{% static 'images/plastic_blow_molding_line_1796464280044.jpg' %}"
-          alt="A.A. Plastics Factory automated blow molding production floor"
+          src="{{ site.resolved_about_hero_image }}"
+          alt="{{ brand.name }} automated blow molding production floor"
           class="w-full h-full object-cover opacity-40"
         />
         <div class="absolute inset-0 bg-gradient-to-b from-[#232222]/75 via-[#232222]/55 to-[#232222]/90"></div>
@@ -22,15 +22,15 @@
 
       <div class="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col items-center text-center gap-5">
         <span class="page-enter-up page-enter-1 font-mono text-xs uppercase tracking-widest text-[#F2F1EF]/85">
-          A.A. Plastics Factory
+          {{ site.about_hero_kicker }}
         </span>
 
         <h1 class="page-enter-up page-enter-2 font-serif font-normal text-5xl sm:text-6xl lg:text-[72px] leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
-          About Us
+          {{ site.about_hero_title }}
         </h1>
 
         <p class="page-enter-up page-enter-3 font-mono text-xs sm:text-sm uppercase tracking-widest text-[#F2F1EF]/90">
-          A.A. Plastics — Crafted for Brands. Trusted for Quality.
+          {{ site.about_hero_subtitle }}
         </p>
       </div>
     </section>
@@ -43,57 +43,44 @@
             <div class="flex items-center gap-3">
               <span class="w-8 h-px bg-pgp-orange" aria-hidden="true"></span>
               <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-                A.A. Plastics Factory
+                {{ site.about_story_kicker }}
               </span>
             </div>
 
             <h2 class="font-serif font-normal text-4xl sm:text-5xl text-pgp-ink leading-tight">
-              Crafted for Brands.
-              <br />
-              Trusted for Quality.
+              {{ site.about_story_title|linebreaksbr }}
             </h2>
 
             <div class="flex flex-col gap-4 text-base text-pgp-muted leading-relaxed max-w-2xl">
-              <p>
-                Established in 2005, A.A. Plastics has been a trusted name in the plastic
-                manufacturing industry for nearly two decades. From day one, our journey has been
-                marked by exceptional service, unwavering quality, and the incredible support of our
-                valued customers — our extended brotherhood.
-              </p>
-              <p>
-                Our growth has been nothing short of phenomenal. Like a silkworm transforming into a
-                magnificent butterfly, we have evolved from a humble beginning into a prominent
-                force in the industry. The golden key to our success lies in our commitment to
-                flexibility in customization, consistency in quality, and on-time delivery — every
-                time.
-              </p>
+              <p>{{ site.about_story_p1 }}</p>
+              <p>{{ site.about_story_p2 }}</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 py-5 border-y border-pgp-border max-w-2xl">
               <div>
                 <div class="font-mono text-[11px] uppercase tracking-wider text-pgp-orange">01.</div>
-                <div class="font-serif text-lg text-pgp-ink mt-0.5">Flexibility in Customization</div>
+                <div class="font-serif text-lg text-pgp-ink mt-0.5">{{ site.about_story_pillar1 }}</div>
               </div>
               <div>
                 <div class="font-mono text-[11px] uppercase tracking-wider text-pgp-orange">02.</div>
-                <div class="font-serif text-lg text-pgp-ink mt-0.5">Consistency in Quality</div>
+                <div class="font-serif text-lg text-pgp-ink mt-0.5">{{ site.about_story_pillar2 }}</div>
               </div>
               <div>
                 <div class="font-mono text-[11px] uppercase tracking-wider text-pgp-orange">03.</div>
-                <div class="font-serif text-lg text-pgp-ink mt-0.5">On-Time Delivery — Every Time</div>
+                <div class="font-serif text-lg text-pgp-ink mt-0.5">{{ site.about_story_pillar3 }}</div>
               </div>
             </div>
 
             <p class="font-serif italic text-xl text-pgp-ink">
-              A.A. Plastics — Crafted for Brands. Trusted for Quality.
+              {{ site.about_story_quote }}
             </p>
           </div>
 
           <div class="lg:col-span-6 reveal-up reveal-delay-1">
             <div class="h-full min-h-[380px] rounded-2xl overflow-hidden border border-pgp-border bg-pgp-dark">
               <img
-                src="{% static 'images/pet_bottle_conveyor_dark_1796464279557.jpg' %}"
-                alt="Crystal-clear food-grade bottles on the A.A. Plastics Factory automated conveyor"
+                src="{{ site.resolved_about_story_image }}"
+                alt="Crystal-clear food-grade bottles on the {{ brand.name }} automated conveyor"
                 class="w-full h-full object-cover"
               />
             </div>
@@ -108,14 +95,14 @@
         <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-              Purpose &amp; Direction
+              {{ site.about_vision_kicker }}
             </span>
             <h2 class="font-serif font-normal text-3xl sm:text-5xl text-pgp-ink mt-1">
-              Our Vision &amp; Mission
+              {{ site.about_vision_title }}
             </h2>
           </div>
           <p class="text-sm sm:text-base text-pgp-muted max-w-md leading-relaxed">
-            Guided by innovation, state-of-the-art technology, and customer-first values since 2005.
+            {{ site.about_vision_subtitle }}
           </p>
         </div>
 
@@ -125,12 +112,10 @@
               <span class="text-pgp-orange font-medium">01.</span> Vision Statement
             </div>
             <h3 class="font-serif font-normal text-3xl text-pgp-ink">
-              Our Vision
+              {{ site.about_vision_heading }}
             </h3>
             <p class="text-base text-pgp-muted leading-relaxed">
-              To be the most innovative and trusted plastic manufacturing brand in India, delivering
-              premium-quality solutions that meet evolving market needs and exceed customer
-              expectations.
+              {{ site.about_vision_text }}
             </p>
           </article>
 
@@ -139,12 +124,10 @@
               <span class="text-pgp-orange font-medium">02.</span> Mission Statement
             </div>
             <h3 class="font-serif font-normal text-3xl text-pgp-ink">
-              Our Mission
+              {{ site.about_mission_heading }}
             </h3>
             <p class="text-base text-pgp-muted leading-relaxed">
-              To empower brands with customized, virgin food-grade, and high-quality better packing
-              solutions, driven by innovation, state-of-the-art technology, and customer-first
-              values.
+              {{ site.about_mission_text }}
             </p>
           </article>
         </div>
@@ -157,14 +140,14 @@
         <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-              Milestones
+              {{ site.about_journey_kicker }}
             </span>
             <h2 class="font-serif font-normal text-3xl sm:text-5xl text-pgp-ink mt-1">
-              Our Journey
+              {{ site.about_journey_title }}
             </h2>
           </div>
           <p class="text-sm sm:text-base text-pgp-muted max-w-md leading-relaxed">
-            From humble beginnings to industry leadership — we’ve come a long way.
+            {{ site.about_journey_subtitle }}
           </p>
         </div>
 
@@ -195,15 +178,14 @@
         <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-              Quality &amp; Precision
+              {{ site.about_quality_kicker }}
             </span>
             <h2 class="font-serif font-normal text-3xl sm:text-5xl text-pgp-ink mt-1">
-              Our Quality Promise
+              {{ site.about_quality_title }}
             </h2>
           </div>
           <p class="text-sm sm:text-base text-pgp-muted max-w-lg leading-relaxed">
-            At A.A. Plastics, every bottle and jar is backed by 100% virgin food-grade resins and
-            disciplined production standards.
+            {{ site.about_quality_subtitle }}
           </p>
         </div>
 
@@ -212,8 +194,8 @@
           <article class="reveal-up reveal-delay-{{ forloop.counter }} pgp-card-hover bg-white border border-pgp-border rounded-2xl overflow-hidden grid grid-cols-1 sm:grid-cols-12">
             <div class="sm:col-span-5 h-56 sm:h-auto bg-pgp-dark overflow-hidden">
               <img
-                src="{% static pillar.static_img %}"
-                alt="{{ pillar.alt }}"
+                src="{{ pillar.resolved_img }}"
+                alt="{{ pillar.alt|default:pillar.title }}"
                 class="w-full h-full object-cover"
               />
             </div>
@@ -240,14 +222,13 @@
       <div class="reveal-up w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="flex flex-col gap-2 max-w-2xl">
           <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-            Partner With Us
+            {{ site.about_cta_kicker }}
           </span>
           <h2 class="font-serif font-normal text-3xl sm:text-4xl text-pgp-ink">
-            Ready to craft packaging that elevates your brand?
+            {{ site.about_cta_title }}
           </h2>
           <p class="text-sm sm:text-base text-pgp-muted leading-relaxed">
-            Connect with our Attingal manufacturing desk for custom molds, PET &amp; HDPE samples,
-            and bulk dispatch schedules.
+            {{ site.about_cta_subtitle }}
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-3 shrink-0">

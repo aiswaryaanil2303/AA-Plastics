@@ -1,0 +1,81 @@
+{% extends 'dashboard/base_dash.html' %}
+
+{% block content %}
+<div class="bg-white border border-pgp-border rounded-2xl p-6 flex items-center justify-between gap-4">
+  <div>
+    <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">About Editor</span>
+    <h1 class="font-serif text-3xl text-pgp-ink mt-1">About Page Content &amp; Photos</h1>
+  </div>
+  <a href="{% url 'core:about' %}" target="_blank" class="px-4 py-2 rounded-full border border-pgp-border text-xs font-mono hover:border-pgp-orange">Preview About →</a>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-5">
+  {% csrf_token %}
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {% for field in form %}
+    <div class="{% if 'p1' in field.name or 'p2' in field.name or 'text' in field.name or 'subtitle' in field.name or 'title' in field.name or 'image' in field.name or 'quote' in field.name %}md:col-span-2{% endif %}">
+      <label class="block font-mono text-xs uppercase tracking-wider text-pgp-muted mb-1.5">{{ field.label }}</label>
+      {{ field }}
+    </div>
+    {% endfor %}
+  </div>
+  <div>
+    <button type="submit" class="px-6 py-3 rounded-full bg-pgp-orange text-white text-xs font-semibold uppercase tracking-wider hover:bg-pgp-orange-dark cursor-pointer">
+      Save About Settings
+    </button>
+  </div>
+</form>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <div class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between">
+      <h2 class="font-serif text-2xl text-pgp-ink">Our Journey Milestones</h2>
+      <a href="{% url 'core:dashboard_item_add' 'journey' %}" class="font-mono text-xs text-pgp-orange hover:underline">+ Add</a>
+    </div>
+    <div class="divide-y divide-pgp-border">
+      {% for step in journey_steps %}
+      <div class="py-3 flex items-center justify-between gap-3 text-sm">
+        <div>
+          <div class="font-medium">{{ step.number }} {{ step.title }}</div>
+          <div class="text-xs text-pgp-muted">{{ step.description }}</div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="{% url 'core:dashboard_item_edit' 'journey' step.pk %}" class="text-xs font-mono text-pgp-orange hover:underline">Edit</a>
+          <form method="post" action="{% url 'core:dashboard_item_delete' 'journey' step.pk %}" class="inline" onsubmit="return confirm('Delete?');">
+            {% csrf_token %}
+            <button type="submit" class="text-xs font-mono text-red-700 hover:underline cursor-pointer">Delete</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between">
+      <h2 class="font-serif text-2xl text-pgp-ink">Quality Promise Pillars</h2>
+      <a href="{% url 'core:dashboard_item_add' 'quality_pillar' %}" class="font-mono text-xs text-pgp-orange hover:underline">+ Add</a>
+    </div>
+    <div class="divide-y divide-pgp-border">
+      {% for p in quality_pillars %}
+      <div class="py-3 flex items-center justify-between gap-3 text-sm">
+        <div class="flex items-center gap-3">
+          <img src="{{ p.resolved_img }}" alt="{{ p.title }}" class="w-14 h-10 rounded-lg object-cover border border-pgp-border" />
+          <div>
+            <div class="font-medium">{{ p.number }} {{ p.title }}</div>
+            <div class="text-xs text-pgp-muted">{{ p.kicker }}</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="{% url 'core:dashboard_item_edit' 'quality_pillar' p.pk %}" class="text-xs font-mono text-pgp-orange hover:underline">Edit</a>
+          <form method="post" action="{% url 'core:dashboard_item_delete' 'quality_pillar' p.pk %}" class="inline" onsubmit="return confirm('Delete?');">
+            {% csrf_token %}
+            <button type="submit" class="text-xs font-mono text-red-700 hover:underline cursor-pointer">Delete</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

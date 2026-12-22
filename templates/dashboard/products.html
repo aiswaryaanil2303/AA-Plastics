@@ -1,0 +1,108 @@
+{% extends 'dashboard/base_dash.html' %}
+
+{% block content %}
+<div class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <div>
+    <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">Catalog Manager</span>
+    <h1 class="font-serif text-3xl text-pgp-ink mt-1">Bottles &amp; PET Jars ({{ products|length }})</h1>
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <a href="{% url 'core:dashboard_item_add' 'subcategory' %}" class="px-4 py-2.5 rounded-full border border-pgp-border text-xs font-mono text-pgp-ink hover:border-pgp-ink">
+      + Add PET Sub-Category
+    </a>
+    <a href="{% url 'core:dashboard_product_add' %}" class="px-5 py-2.5 rounded-full bg-pgp-orange text-white text-xs font-semibold uppercase tracking-wider hover:bg-pgp-orange-dark">
+      + Add New Bottle / Jar
+    </a>
+  </div>
+</div>
+
+<div class="flex flex-wrap items-center gap-2">
+  <a href="{% url 'core:dashboard_products' %}" class="px-4 py-1.5 rounded-full text-xs font-mono {% if not cat_filter %}bg-pgp-dark text-white{% else %}bg-white border border-pgp-border text-pgp-ink{% endif %}">All</a>
+  <a href="?category=pet" class="px-4 py-1.5 rounded-full text-xs font-mono {% if cat_filter == 'pet' %}bg-pgp-dark text-white{% else %}bg-white border border-pgp-border text-pgp-ink{% endif %}">PET Bottles</a>
+  <a href="?category=hdpe" class="px-4 py-1.5 rounded-full text-xs font-mono {% if cat_filter == 'hdpe' %}bg-pgp-dark text-white{% else %}bg-white border border-pgp-border text-pgp-ink{% endif %}">HDPE Bottles</a>
+  <a href="?category=jar" class="px-4 py-1.5 rounded-full text-xs font-mono {% if cat_filter == 'jar' %}bg-pgp-dark text-white{% else %}bg-white border border-pgp-border text-pgp-ink{% endif %}">PET Jars</a>
+</div>
+
+<div class="bg-white border border-pgp-border rounded-2xl overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-pgp-soft border-b border-pgp-border font-mono text-xs uppercase text-pgp-muted">
+        <tr>
+          <th class="p-4">Photo</th>
+          <th class="p-4">Name</th>
+          <th class="p-4">Category</th>
+          <th class="p-4">Capacities</th>
+          <th class="p-4">Order</th>
+          <th class="p-4">Status</th>
+          <th class="p-4 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-pgp-border">
+        {% for p in products %}
+        <tr class="hover:bg-pgp-soft/40">
+          <td class="p-3">
+            <img src="{{ p.resolved_img }}" alt="{{ p.name }}" class="w-16 h-11 rounded-lg object-cover border border-pgp-border bg-white" />
+          </td>
+          <td class="p-4">
+            <div class="font-medium text-pgp-ink">{{ p.name }}</div>
+            <div class="font-mono text-[11px] text-pgp-muted">{{ p.neck_finish }}</div>
+          </td>
+          <td class="p-4 font-mono text-xs">{{ p.get_category_display }}</td>
+          <td class="p-4 font-mono text-xs text-pgp-muted">{{ p.capacities }}</td>
+          <td class="p-4 font-mono text-xs">{{ p.display_order }}</td>
+          <td class="p-4">
+            {% if p.is_active %}
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-mono text-[11px]">Active</span>
+            {% else %}
+            <span class="px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-600 font-mono text-[11px]">Hidden</span>
+            {% endif %}
+          </td>
+          <td class="p-4 text-right whitespace-nowrap">
+            <a href="{% url 'core:dashboard_product_edit' p.pk %}" class="px-3 py-1.5 rounded-full border border-pgp-border text-xs font-mono hover:border-pgp-orange hover:text-pgp-orange mr-1">Edit</a>
+            <form method="post" action="{% url 'core:dashboard_product_delete' p.pk %}" class="inline" onsubmit="return confirm('Delete {{ p.name|escapejs }}?');">
+              {% csrf_token %}
+              <button type="submit" class="px-3 py-1.5 rounded-full border border-red-200 text-xs font-mono text-red-700 hover:bg-red-50 cursor-pointer">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="p-6 text-center text-pgp-muted">No bottles found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-4">
+  <div class="flex items-center justify-between">
+    <h2 class="font-serif text-2xl text-pgp-ink">PET Bottle Sub-Categories</h2>
+    <a href="{% url 'core:dashboard_item_add' 'subcategory' %}" class="font-mono text-xs text-pgp-orange hover:underline">+ Add Sub-Category</a>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    {% for s in subcategories %}
+    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-pgp-soft border border-pgp-border text-xs font-mono">
+      <span>{{ s.label }}</span>
+      <a href="{% url 'core:dashboard_item_edit' 'subcategory' s.pk %}" class="text-pgp-orange hover:underline">Edit</a>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-4">
+  {% csrf_token %}
+  <h2 class="font-serif text-2xl text-pgp-ink">Products Page Banner &amp; Headings</h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {% for field in products_form %}
+    <div class="{% if field.field.widget.input_type == 'textarea' or field.name == 'products_hero_image' %}md:col-span-2{% endif %}">
+      <label class="block font-mono text-xs uppercase tracking-wider text-pgp-muted mb-1.5">{{ field.label }}</label>
+      {{ field }}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="pt-2">
+    <button type="submit" class="px-6 py-3 rounded-full bg-pgp-orange text-white text-xs font-semibold uppercase tracking-wider hover:bg-pgp-orange-dark cursor-pointer">
+      Save Products Page Settings
+    </button>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'dashboard/base_dash.html' %}
+
+{% block content %}
+<div class="bg-white border border-pgp-border rounded-2xl p-6 flex items-center justify-between gap-4">
+  <div>
+    <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">Customer Leads</span>
+    <h1 class="font-serif text-3xl text-pgp-ink mt-1">Quote Inquiries ({{ inquiries|length }})</h1>
+  </div>
+</div>
+
+<div class="bg-white border border-pgp-border rounded-2xl overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead class="bg-pgp-soft border-b border-pgp-border font-mono text-xs uppercase text-pgp-muted">
+        <tr>
+          <th class="p-4">Name</th>
+          <th class="p-4">Phone / WhatsApp</th>
+          <th class="p-4">Email</th>
+          <th class="p-4">Company &amp; Volume</th>
+          <th class="p-4">Date</th>
+          <th class="p-4">Status</th>
+          <th class="p-4 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-pgp-border">
+        {% for inq in inquiries %}
+        <tr>
+          <td class="p-4 font-medium">{{ inq.name }}</td>
+          <td class="p-4 font-mono text-xs">{{ inq.phone }}</td>
+          <td class="p-4 font-mono text-xs text-pgp-muted">{{ inq.email|default:"—" }}</td>
+          <td class="p-4 text-xs text-pgp-muted">{{ inq.company_volume|default:"—" }}</td>
+          <td class="p-4 font-mono text-xs text-pgp-muted">{{ inq.created_at|date:"d M Y, H:i" }}</td>
+          <td class="p-4">
+            <form method="post" class="flex items-center gap-2">
+              {% csrf_token %}
+              <input type="hidden" name="inquiry_id" value="{{ inq.pk }}" />
+              <select name="status" class="rounded-lg border border-pgp-border px-2.5 py-1 text-xs font-mono">
+                {% for val, lbl in status_choices %}
+                <option value="{{ val }}" {% if inq.status == val %}selected{% endif %}>{{ lbl }}</option>
+                {% endfor %}
+              </select>
+              <button type="submit" class="px-2.5 py-1 rounded-lg bg-pgp-dark text-white text-xs font-mono hover:bg-pgp-orange cursor-pointer">Save</button>
+            </form>
+          </td>
+          <td class="p-4 text-right">
+            <form method="post" onsubmit="return confirm('Delete this inquiry?');">
+              {% csrf_token %}
+              <input type="hidden" name="inquiry_id" value="{{ inq.pk }}" />
+              <input type="hidden" name="action" value="delete" />
+              <button type="submit" class="text-xs font-mono text-red-700 hover:underline cursor-pointer">Delete</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="p-6 text-center text-pgp-muted">No quote inquiries yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

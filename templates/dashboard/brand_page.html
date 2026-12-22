@@ -1,0 +1,32 @@
+{% extends 'dashboard/base_dash.html' %}
+
+{% block content %}
+<div class="bg-white border border-pgp-border rounded-2xl p-6 flex items-center justify-between gap-4">
+  <div>
+    <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">Global Settings</span>
+    <h1 class="font-serif text-3xl text-pgp-ink mt-1">Logo, Phone, WhatsApp &amp; Address</h1>
+  </div>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="bg-white border border-pgp-border rounded-2xl p-6 sm:p-8 flex flex-col gap-5">
+  {% csrf_token %}
+  <div class="flex items-center gap-4 p-4 rounded-xl bg-pgp-soft border border-pgp-border">
+    <img src="{{ site.resolved_logo }}" alt="{{ site.brand_name }}" class="h-14 w-auto object-contain bg-white rounded-lg p-1.5 border border-pgp-border" />
+    <span class="font-mono text-xs text-pgp-muted">Current brand logo used across Header, Footer &amp; Products Banner</span>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {% for field in form %}
+    <div class="{% if field.name == 'tagline' or field.name == 'address' or field.name == 'brand_logo' %}md:col-span-2{% endif %}">
+      <label class="block font-mono text-xs uppercase tracking-wider text-pgp-muted mb-1.5">{{ field.label }}</label>
+      {{ field }}
+    </div>
+    {% endfor %}
+  </div>
+  <div>
+    <button type="submit" class="px-6 py-3 rounded-full bg-pgp-orange text-white text-xs font-semibold uppercase tracking-wider hover:bg-pgp-orange-dark cursor-pointer">
+      Save Brand &amp; Contact Info
+    </button>
+  </div>
+</form>
+{% endblock %}

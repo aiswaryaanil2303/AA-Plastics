@@ -1,0 +1,81 @@
+{% extends 'dashboard/base_dash.html' %}
+
+{% block content %}
+<div class="bg-white border border-pgp-border rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <div>
+    <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">Welcome Back</span>
+    <h1 class="font-serif text-3xl text-pgp-ink mt-1">{{ site.brand_name }} Website Manager</h1>
+    <p class="text-sm text-pgp-muted mt-1">Add bottles &amp; jars, upload images, and edit text or media across every page.</p>
+  </div>
+  <a href="{% url 'core:dashboard_product_add' %}" class="px-5 py-3 rounded-full bg-pgp-orange text-white text-xs font-semibold uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors whitespace-nowrap w-fit">
+    + Add New Bottle / Jar
+  </a>
+</div>
+
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+  <a href="{% url 'core:dashboard_products' %}" class="bg-white border border-pgp-border rounded-2xl p-5 hover:border-pgp-orange transition-colors">
+    <div class="font-mono text-xs uppercase tracking-wider text-pgp-muted">Active Bottles</div>
+    <div class="font-serif text-3xl text-pgp-ink mt-1 tabular-nums">{{ products_count }} <span class="text-sm font-mono text-pgp-muted">/ {{ total_products }}</span></div>
+  </a>
+  <a href="{% url 'core:dashboard_services' %}" class="bg-white border border-pgp-border rounded-2xl p-5 hover:border-pgp-orange transition-colors">
+    <div class="font-mono text-xs uppercase tracking-wider text-pgp-muted">Services</div>
+    <div class="font-serif text-3xl text-pgp-ink mt-1 tabular-nums">{{ services_count }}</div>
+  </a>
+  <a href="{% url 'core:dashboard_gallery' %}" class="bg-white border border-pgp-border rounded-2xl p-5 hover:border-pgp-orange transition-colors">
+    <div class="font-mono text-xs uppercase tracking-wider text-pgp-muted">Gallery Photos</div>
+    <div class="font-serif text-3xl text-pgp-ink mt-1 tabular-nums">{{ gallery_count }}</div>
+  </a>
+  <a href="{% url 'core:dashboard_inquiries' %}" class="bg-white border border-pgp-border rounded-2xl p-5 hover:border-pgp-orange transition-colors">
+    <div class="font-mono text-xs uppercase tracking-wider text-pgp-muted">New Quote Leads</div>
+    <div class="font-serif text-3xl text-pgp-orange mt-1 tabular-nums">{{ new_inquiries_count }}</div>
+  </a>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <div class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between">
+      <h2 class="font-serif text-2xl text-pgp-ink">Quick Page Editors</h2>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+      <a href="{% url 'core:dashboard_home' %}" class="p-4 rounded-xl bg-pgp-soft border border-pgp-border hover:border-pgp-orange transition-colors">
+        <div class="font-semibold text-pgp-ink">Home Page</div>
+        <div class="text-xs text-pgp-muted mt-0.5">Hero video, About, Metrics, Categories, Testimonials</div>
+      </a>
+      <a href="{% url 'core:dashboard_about' %}" class="p-4 rounded-xl bg-pgp-soft border border-pgp-border hover:border-pgp-orange transition-colors">
+        <div class="font-semibold text-pgp-ink">About Page</div>
+        <div class="text-xs text-pgp-muted mt-0.5">Hero, Story, Vision &amp; Mission, Journey, Quality</div>
+      </a>
+      <a href="{% url 'core:dashboard_services' %}" class="p-4 rounded-xl bg-pgp-soft border border-pgp-border hover:border-pgp-orange transition-colors">
+        <div class="font-semibold text-pgp-ink">Services Page</div>
+        <div class="text-xs text-pgp-muted mt-0.5">Service cards, photos, metrics &amp; guarantees</div>
+      </a>
+      <a href="{% url 'core:dashboard_gallery' %}" class="p-4 rounded-xl bg-pgp-soft border border-pgp-border hover:border-pgp-orange transition-colors">
+        <div class="font-semibold text-pgp-ink">Gallery &amp; Brand</div>
+        <div class="text-xs text-pgp-muted mt-0.5">Facility photos, logo, phone, WhatsApp &amp; address</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="bg-white border border-pgp-border rounded-2xl p-6 flex flex-col gap-4">
+    <div class="flex items-center justify-between">
+      <h2 class="font-serif text-2xl text-pgp-ink">Recent Quote Leads</h2>
+      <a href="{% url 'core:dashboard_inquiries' %}" class="font-mono text-xs text-pgp-orange hover:underline">View All →</a>
+    </div>
+    {% if recent_inquiries %}
+    <div class="divide-y divide-pgp-border">
+      {% for inq in recent_inquiries %}
+      <div class="py-2.5 flex items-center justify-between gap-3 text-sm">
+        <div>
+          <div class="font-medium text-pgp-ink">{{ inq.name }} · <span class="font-mono text-xs text-pgp-muted">{{ inq.phone }}</span></div>
+          <div class="text-xs text-pgp-muted truncate max-w-xs">{{ inq.company_volume|default:"General inquiry" }}</div>
+        </div>
+        <span class="px-2.5 py-0.5 rounded-full bg-pgp-soft font-mono text-[11px] uppercase">{{ inq.get_status_display }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-sm text-pgp-muted">No quote requests submitted yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -2,39 +2,16 @@
   "version": 2,
   "builds": [
     {
-      "src": "aaplastics_site/wsgi.py",
-      "use": "@vercel/python",
-      "config": { "maxLambdaSize": "50mb" }
-    },
-    {
-      "src": "static/**",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "public/**",
-      "use": "@vercel/static"
-    },
-    {
-      "src": "src/assets/images/**",
+      "src": "cpanel_public_html/**",
       "use": "@vercel/static"
     }
   ],
   "routes": [
-    {
-      "src": "/static/assets/(.*)",
-      "dest": "/public/assets/$1"
-    },
-    {
-      "src": "/static/images/(.*)",
-      "dest": "/src/assets/images/$1"
-    },
-    {
-      "src": "/static/(.*)",
-      "dest": "/static/$1"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "aaplastics_site/wsgi.py"
-    }
+    { "src": "^/$", "dest": "/cpanel_public_html/index.html" },
+    { "src": "^/about/?$", "dest": "/cpanel_public_html/about.html" },
+    { "src": "^/services/?$", "dest": "/cpanel_public_html/services.html" },
+    { "src": "^/products/?$", "dest": "/cpanel_public_html/products.html" },
+    { "src": "^/gallery/?$", "dest": "/cpanel_public_html/gallery.html" },
+    { "src": "^/(.*)", "dest": "/cpanel_public_html/$1" }
   ]
 }

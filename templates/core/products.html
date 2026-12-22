@@ -13,8 +13,8 @@
     <section class="relative -mt-4 pt-4 bg-pgp-darker text-white overflow-hidden min-h-[380px] md:min-h-[430px] py-16 md:py-24 flex flex-col justify-center items-center">
       <div aria-hidden="true" class="page-enter-bg absolute inset-0 overflow-hidden">
         <img
-          src="{% static 'images/products_signature_hero_bottles.jpg' %}"
-          alt="A.A. Plastics colorful PET bottles, HDPE bottles, PET jars, and bottle preforms lineup"
+          src="{{ site.resolved_products_hero_image }}"
+          alt="{{ brand.name }} colorful PET bottles, HDPE bottles, PET jars, and bottle preforms lineup"
           class="w-full h-full object-cover object-bottom opacity-45"
         />
         <div class="absolute inset-0 bg-gradient-to-b from-[#232222]/75 via-[#232222]/55 to-[#232222]/90"></div>
@@ -23,8 +23,8 @@
       <div class="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col items-center text-center gap-4 sm:gap-5">
         <div class="self-end lg:self-auto lg:absolute lg:right-10 xl:right-20 lg:top-1/2 lg:-translate-y-1/2 z-20 mb-1 lg:mb-0">
           <img
-            src="{% static 'assets/aa-plastics-logo.png' %}"
-            alt="A.A. Plastics — Crafted for Brands. Trusted for Quality"
+            src="{{ brand.resolved_logo }}"
+            alt="{{ brand.name }} — Crafted for Brands. Trusted for Quality"
             class="floating-logo-badge h-16 sm:h-20 lg:h-28 xl:h-32 w-auto object-contain select-none"
           />
         </div>
@@ -34,12 +34,11 @@
         </span>
 
         <h1 class="page-enter-up page-enter-2 font-serif font-normal text-5xl sm:text-6xl lg:text-[72px] leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
-          Our Signature Bottles
+          {{ site.products_hero_title }}
         </h1>
 
         <p class="page-enter-up page-enter-3 text-sm sm:text-base text-[#F2F1EF]/90 max-w-xl xl:max-w-2xl leading-relaxed">
-          Precision-molded PET and HDPE bottles crafted for beverages, edible oils, home care,
-          cosmetics, and custom brand packaging.
+          {{ site.products_hero_subtitle }}
         </p>
       </div>
     </section>
@@ -51,13 +50,37 @@
       data-initial-subcategory="{{ initial_subcategory }}"
     >
       <div class="w-full px-4 sm:px-6 lg:px-10 xl:px-14">
+        {% if is_staff %}
+        <div class="mb-6 rounded-2xl border border-pgp-orange/35 bg-pgp-soft px-5 py-4 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="px-2.5 py-1 rounded-full bg-pgp-orange text-white font-mono text-[11px] uppercase tracking-wider">Client Admin Mode</span>
+            <span class="text-xs font-mono text-pgp-muted">Add, edit, hide, or delete bottles directly on this page.</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="document.getElementById('quick-add-bottle-modal').classList.remove('hidden')"
+              class="px-4 py-2 rounded-full bg-pgp-orange text-white text-xs font-semibold uppercase tracking-wider hover:bg-pgp-orange-dark transition-colors cursor-pointer whitespace-nowrap"
+            >
+              + Add Bottle / Jar
+            </button>
+            <a
+              href="{% url 'core:dashboard_products' %}"
+              class="px-4 py-2 rounded-full border border-pgp-border bg-white text-pgp-ink text-xs font-mono hover:border-pgp-ink transition-colors whitespace-nowrap"
+            >
+              Manage Categories &amp; Dashboard →
+            </a>
+          </div>
+        </div>
+        {% endif %}
+
         <div class="reveal-up flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 pb-6 border-b border-pgp-border">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-              Official Catalog
+              {{ site.products_catalog_kicker }}
             </span>
             <h2 class="font-serif font-normal text-3xl sm:text-4xl text-pgp-ink mt-1">
-              Explore All Products
+              {{ site.products_catalog_title }}
             </h2>
           </div>
 
@@ -117,9 +140,9 @@
             {% for sub in pet_subcategories %}
             <button
               type="button"
-              data-subcategory="{{ sub.id }}"
-              aria-pressed="{% if initial_subcategory == sub.id %}true{% else %}false{% endif %}"
-              class="pet-subfilter-btn px-4 py-1.5 rounded-full text-xs font-mono transition-colors cursor-pointer whitespace-nowrap {% if initial_subcategory == sub.id %}bg-pgp-orange text-white{% else %}border border-pgp-border bg-pgp-soft text-pgp-ink hover:border-pgp-orange{% endif %}"
+              data-subcategory="{{ sub.slug }}"
+              aria-pressed="{% if initial_subcategory == sub.slug %}true{% else %}false{% endif %}"
+              class="pet-subfilter-btn px-4 py-1.5 rounded-full text-xs font-mono transition-colors cursor-pointer whitespace-nowrap {% if initial_subcategory == sub.slug %}bg-pgp-orange text-white{% else %}border border-pgp-border bg-pgp-soft text-pgp-ink hover:border-pgp-orange{% endif %}"
             >
               {{ sub.label }}
             </button>
@@ -152,14 +175,17 @@
             data-subcategories="{{ product.subcategories_str }}"
             class="product-card reveal-up {% cycle 'reveal-delay-1' 'reveal-delay-2' 'reveal-delay-3' 'reveal-delay-4' %} pgp-card-hover {% if initial_category != 'all' and product.category != initial_category %}hidden {% endif %}bg-pgp-soft border border-pgp-border rounded-2xl overflow-hidden flex flex-col"
           >
-            <a href="{% url 'core:product_detail' product.id %}" class="text-left flex flex-col h-full w-full group">
-              <div class="aspect-[3/2] w-full bg-white overflow-hidden">
+            <a href="{% url 'core:product_detail' product.url_id %}" class="text-left flex flex-col flex-1 w-full group">
+              <div class="relative aspect-[3/2] w-full bg-white overflow-hidden">
                 <img
                   src="{{ product.resolved_img }}"
                   alt="{{ product.name }}"
                   loading="lazy"
                   class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
                 />
+                {% if is_staff and not product.is_active %}
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-pgp-dark/90 text-white font-mono text-[10px] uppercase">Hidden</span>
+                {% endif %}
               </div>
 
               <div class="p-5 flex-1 flex flex-col justify-between gap-4">
@@ -186,12 +212,107 @@
                 </div>
               </div>
             </a>
+            {% if is_staff %}
+            <div class="px-5 py-2.5 bg-white border-t border-pgp-border flex items-center justify-between gap-2 text-[11px] font-mono">
+              <a
+                href="{% url 'core:dashboard_product_edit' product.pk %}?next={{ request.get_full_path|urlencode }}"
+                class="px-3 py-1 rounded-full border border-pgp-border text-pgp-ink hover:border-pgp-orange hover:text-pgp-orange transition-colors"
+              >
+                Edit
+              </a>
+              <div class="flex items-center gap-1.5">
+                <form method="post" action="{% url 'core:dashboard_product_toggle' product.pk %}">
+                  {% csrf_token %}
+                  <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+                  <button type="submit" class="px-3 py-1 rounded-full border border-pgp-border text-pgp-muted hover:border-pgp-ink hover:text-pgp-ink transition-colors cursor-pointer">
+                    {% if product.is_active %}Hide{% else %}Show{% endif %}
+                  </button>
+                </form>
+                <form method="post" action="{% url 'core:dashboard_product_delete' product.pk %}" onsubmit="return confirm('Delete {{ product.name|escapejs }}?');">
+                  {% csrf_token %}
+                  <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+                  <button type="submit" class="px-3 py-1 rounded-full border border-red-200 text-red-700 hover:bg-red-50 transition-colors cursor-pointer">
+                    Delete
+                  </button>
+                </form>
+              </div>
+            </div>
+            {% endif %}
           </article>
           {% endfor %}
         </div>
       </div>
 
       {% include 'partials/bottle_modal.html' %}
+
+      {% if is_staff and quick_product_form %}
+      <div id="quick-add-bottle-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white border border-pgp-border rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl">
+          <div class="flex items-center justify-between gap-4 pb-4 mb-5 border-b border-pgp-border">
+            <div>
+              <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">Catalog CRUD</span>
+              <h3 class="font-serif text-2xl text-pgp-ink mt-0.5">Add New Bottle / PET Jar</h3>
+            </div>
+            <button type="button" onclick="document.getElementById('quick-add-bottle-modal').classList.add('hidden')" class="w-9 h-9 rounded-full border border-pgp-border text-pgp-ink hover:border-pgp-orange cursor-pointer">✕</button>
+          </div>
+          <form method="post" action="{% url 'core:dashboard_product_add' %}" enctype="multipart/form-data" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}" />
+            <div>
+              <label class="block font-mono text-xs uppercase text-pgp-muted mb-1">Product Name *</label>
+              {{ quick_product_form.name }}
+            </div>
+            <div>
+              <label class="block font-mono text-xs uppercase text-pgp-muted mb-1">Category *</label>
+              {{ quick_product_form.category }}
+            </div>
+            <div>
+              <label class="block font-mono text-xs uppercase text-pgp-muted mb-1">Capacities</label>
+              {{ quick_product_form.capacities }}
+            </div>
+            <div>
+              <label class="block font-mono text-xs uppercase text-pgp-muted mb-1">Neck Finish</label>
+              {{ quick_product_form.neck_finish }}
+            </div>
+            <div>
+              <label class="block font-mono text-xs uppercase text-pgp-muted mb-1">Resin Grade</label>
+              {{ quick_product_form.resin_grade }}
+            </div>
+            <div>
+              <label class="block font-mono text-xs uppercase text-pgp-muted mb-1">Lead Time</label>
+              {{ quick_product_form.lead_time }}
+            </div>
+            <div>
+              <label class="block font-mono text-xs uppercase text-pgp-muted mb-1">Display Order</label>
+              {{ quick_product_form.display_order }}
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-mono text-xs uppercase text-pgp-muted mb-1">Summary</label>
+              {{ quick_product_form.summary }}
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-mono text-xs uppercase text-pgp-muted mb-1.5">PET Sub-Categories</label>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 p-3 rounded-xl bg-pgp-soft border border-pgp-border">
+                {% for cb in quick_product_form.subcategories %}
+                <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer">{{ cb.tag }}<span>{{ cb.choice_label }}</span></label>
+                {% endfor %}
+              </div>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block font-mono text-xs uppercase text-pgp-muted mb-1">Upload Image</label>
+              {{ quick_product_form.image }}
+            </div>
+            <div class="sm:col-span-2 flex items-center justify-between gap-3 pt-3 border-t border-pgp-border">
+              <label class="inline-flex items-center gap-2 text-xs font-mono">{{ quick_product_form.is_active }}<span>Active on site</span></label>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="document.getElementById('quick-add-bottle-modal').classList.add('hidden')" class="px-4 py-2.5 rounded-full border border-pgp-border text-xs font-mono cursor-pointer">Cancel</button>
+                <button type="submit" class="px-6 py-2.5 rounded-full bg-pgp-orange text-white text-xs font-semibold uppercase tracking-wider hover:bg-pgp-orange-dark cursor-pointer">Save Bottle</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+      {% endif %}
     </section>
 
     <!-- 3. CUSTOM MOLDING CTA -->
@@ -199,14 +320,13 @@
       <div class="reveal-up w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="flex flex-col gap-2 max-w-2xl">
           <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-            Custom Tooling &amp; Bulk Orders
+            {{ site.products_cta_kicker }}
           </span>
           <h2 class="font-serif font-normal text-3xl sm:text-4xl text-pgp-ink">
-            Need custom bottle weights, colour tints, or brand embossing?
+            {{ site.products_cta_title }}
           </h2>
           <p class="text-sm sm:text-base text-pgp-muted leading-relaxed">
-            Our Attingal manufacturing facility supports custom blow molds, resin grade matching,
-            and scheduled bulk deliveries across India.
+            {{ site.products_cta_subtitle }}
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-3 shrink-0">

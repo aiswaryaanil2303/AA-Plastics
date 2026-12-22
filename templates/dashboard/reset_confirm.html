@@ -1,0 +1,65 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="{% static 'assets/aa-plastics-favicon.png' %}" />
+    <title>Set New Password — {{ site.brand_name }}</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-[#F2F1EF] text-[#232222] font-sans flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-white border border-[#DCD9D4] rounded-2xl p-8 shadow-xl flex flex-col gap-6">
+      <div class="flex flex-col items-center text-center gap-3">
+        <img src="{{ site.resolved_logo }}" alt="{{ site.brand_name }}" class="h-16 w-auto object-contain" />
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-widest text-[#9C2327]">Admin Recovery</span>
+          <h1 class="font-serif text-3xl text-[#232222] mt-1">
+            {% if done %}Password Updated{% elif validlink %}Set New Password{% else %}Invalid Reset Link{% endif %}
+          </h1>
+        </div>
+      </div>
+
+      {% if done %}
+      <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4 text-sm text-emerald-900 text-center">
+        Your admin password has been updated. You can now sign in with your new password.
+      </div>
+      <a href="{% url 'core:dashboard_login' %}" class="w-full py-3 rounded-full bg-[#9C2327] text-white text-xs font-semibold uppercase tracking-wider text-center hover:bg-[#7A1A1D] transition-colors">
+        Go to Admin Login
+      </a>
+      {% elif not validlink %}
+      <div class="rounded-xl bg-red-50 border border-red-200 p-4 text-xs font-mono text-red-700 text-center">
+        This password reset link is invalid or has already been used.
+      </div>
+      <a href="{% url 'core:dashboard_forgot_password' %}" class="w-full py-3 rounded-full bg-[#9C2327] text-white text-xs font-semibold uppercase tracking-wider text-center hover:bg-[#7A1A1D] transition-colors">
+        Request New Reset Link
+      </a>
+      {% else %}
+      <form method="post" class="flex flex-col gap-4">
+        {% csrf_token %}
+        {% if form.errors %}
+        <div class="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-xs font-mono text-red-700">
+          {{ form.errors }}
+        </div>
+        {% endif %}
+        <div>
+          <label for="id_new_password1" class="block font-mono text-xs uppercase tracking-wider text-[#5C5957] mb-1.5">New Password</label>
+          <input id="id_new_password1" name="new_password1" type="password" required class="w-full rounded-xl border border-[#DCD9D4] px-3.5 py-2.5 text-sm focus:border-[#9C2327] focus:outline-none" />
+        </div>
+        <div>
+          <label for="id_new_password2" class="block font-mono text-xs uppercase tracking-wider text-[#5C5957] mb-1.5">Confirm New Password</label>
+          <input id="id_new_password2" name="new_password2" type="password" required class="w-full rounded-xl border border-[#DCD9D4] px-3.5 py-2.5 text-sm focus:border-[#9C2327] focus:outline-none" />
+        </div>
+        <button type="submit" class="mt-1 w-full py-3 rounded-full bg-[#9C2327] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#7A1A1D] transition-colors cursor-pointer">
+          Update Password
+        </button>
+      </form>
+      {% endif %}
+
+      <div class="pt-3 border-t border-[#DCD9D4] text-center">
+        <a href="{% url 'core:dashboard_login' %}" class="font-mono text-xs text-[#5C5957] hover:text-[#9C2327]">← Back to Admin Login</a>
+      </div>
+    </div>
+  </body>
+</html>

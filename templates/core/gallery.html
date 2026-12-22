@@ -13,8 +13,8 @@
     <section class="relative -mt-4 pt-4 bg-pgp-darker text-white overflow-hidden min-h-[340px] py-20 md:py-24 flex flex-col justify-center items-center">
       <div aria-hidden="true" class="page-enter-bg absolute inset-0 overflow-hidden">
         <img
-          src="{% static 'images/bulk_bottle_dispatch_bay_1796619417504.jpg' %}"
-          alt="A.A. Plastics facility warehouse and palletized bottle dispatch bay"
+          src="{{ site.resolved_gallery_hero_image }}"
+          alt="{{ brand.name }} facility warehouse and palletized bottle dispatch bay"
           class="w-full h-full object-cover opacity-40"
         />
         <div class="absolute inset-0 bg-gradient-to-b from-[#232222]/75 via-[#232222]/55 to-[#232222]/90"></div>
@@ -22,16 +22,15 @@
 
       <div class="relative z-10 w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col items-center text-center gap-5">
         <span class="page-enter-up page-enter-1 font-mono text-xs uppercase tracking-widest text-[#F2F1EF]/85">
-          Facility &amp; Tooling Gallery
+          {{ site.gallery_hero_kicker }}
         </span>
 
         <h1 class="page-enter-up page-enter-2 font-serif font-normal text-5xl sm:text-6xl lg:text-[72px] leading-[1.06] tracking-[-0.02em] text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
-          Inside A.A. Plastics
+          {{ site.gallery_hero_title }}
         </h1>
 
         <p class="page-enter-up page-enter-3 text-sm sm:text-base text-[#F2F1EF]/90 max-w-2xl leading-relaxed">
-          A closer look at our stretch blow-molding bays, CNC mirror-finish cavity tooling, inline
-          quality testing, and molded packaging lineup in Attingal, Kerala.
+          {{ site.gallery_hero_subtitle }}
         </p>
       </div>
     </section>
@@ -42,14 +41,14 @@
         <div class="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-              01 · Production Floor &amp; Tooling
+              {{ site.gallery_floor_kicker }}
             </span>
             <h2 class="font-serif font-normal text-3xl sm:text-4xl text-pgp-ink mt-1">
-              Machinery, Tooling &amp; Quality Lab
+              {{ site.gallery_floor_title }}
             </h2>
           </div>
           <p class="text-sm text-pgp-muted max-w-md leading-relaxed">
-            Click any photograph to open the full-screen preview and step through our facility.
+            {{ site.gallery_floor_subtitle }}
           </p>
         </div>
 
@@ -59,14 +58,14 @@
             type="button"
             data-title="{{ item.title }}"
             data-caption="{{ item.caption }}"
-            data-img="{% static item.static_img %}"
-            data-alt="{{ item.alt }}"
+            data-img="{{ item.resolved_img }}"
+            data-alt="{{ item.alt|default:item.title }}"
             class="gallery-card-trigger reveal-up reveal-delay-{{ forloop.counter }} pgp-card-hover group text-left bg-pgp-soft border border-pgp-border rounded-2xl overflow-hidden flex flex-col cursor-pointer"
           >
             <div class="aspect-[16/10] w-full overflow-hidden bg-pgp-dark">
               <img
-                src="{% static item.static_img %}"
-                alt="{{ item.alt }}"
+                src="{{ item.resolved_img }}"
+                alt="{{ item.alt|default:item.title }}"
                 loading="lazy"
                 class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.04]"
               />
@@ -97,10 +96,10 @@
         <div class="reveal-up flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div>
             <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-              02 · Molded Product Showcase
+              {{ site.gallery_showcase_kicker }}
             </span>
             <h2 class="font-serif font-normal text-3xl sm:text-4xl text-pgp-ink mt-1">
-              Bottles &amp; Jars From Our Molds
+              {{ site.gallery_showcase_title }}
             </h2>
           </div>
           <a
@@ -151,14 +150,13 @@
       <div class="reveal-up w-full px-4 sm:px-6 lg:px-10 xl:px-14 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="flex flex-col gap-2 max-w-2xl">
           <span class="font-mono text-xs uppercase tracking-widest text-pgp-orange">
-            Attingal, Trivandrum · Kerala
+            {{ site.gallery_cta_kicker }}
           </span>
           <h2 class="font-serif font-normal text-3xl sm:text-4xl text-pgp-ink">
-            Want to inspect samples or discuss custom mold tooling?
+            {{ site.gallery_cta_title }}
           </h2>
           <p class="text-sm sm:text-base text-pgp-muted leading-relaxed">
-            Reach out to our team for sample dispatches, resin specifications, and scheduled
-            production runs.
+            {{ site.gallery_cta_subtitle }}
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-3 shrink-0">
