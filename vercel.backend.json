@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "aaplastics_site/wsgi.py",
+      "use": "@vercel/python",
+      "config": { "maxLambdaSize": "50mb" }
+    },
+    {
+      "src": "static/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "public/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "src/assets/images/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/static/assets/(.*)",
+      "dest": "/public/assets/$1"
+    },
+    {
+      "src": "/static/images/(bottle_precision_qc_lab_1796619418774\\.jpg|bulk_bottle_dispatch_bay_1796619417504\\.jpg|pet_bottle_conveyor_dark_1796464279557\\.jpg|plastic_blow_molding_line_1796464280044\\.jpg|plastic_mold_tooling_macro_1796464280508\\.jpg|products_signature_hero_bottles\\.jpg|sustainable_rpet_preforms_1796619417405\\.jpg)",
+      "dest": "/src/assets/images/$1"
+    },
+    {
+      "src": "/static/(.*)",
+      "dest": "/static/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "aaplastics_site/wsgi.py"
+    }
+  ]
+}

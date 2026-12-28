@@ -16,7 +16,7 @@ from core.models import Product, SiteSettings  # noqa: E402
 
 BASE_DIR = Path(settings.BASE_DIR)
 OUT_DIR = BASE_DIR / 'cpanel_public_html'
-ZIP_PATH = BASE_DIR / 'cpanel_public_html.zip'
+ZIP_PATH = BASE_DIR / 'AA-Plastics.zip'
 
 
 SKIP_DIRS = {'aistudio'}
@@ -61,9 +61,9 @@ def rewrite_html(html: str, prefix: str, product_ids: set[str]) -> str:
         count=1,
     )
 
-    # Rewrite asset URLs (/static/... and /media/...)
-    html = re.sub(r'(href|src)=["\']/static/', rf'\1="{prefix}static/', html)
-    html = re.sub(r'(href|src)=["\']/media/', rf'\1="{prefix}media/', html)
+    # Rewrite asset URLs (/static/... and /media/...) including poster and data-img
+    html = re.sub(r'(href|src|poster|data-img)=["\']/static/', rf'\1="{prefix}static/', html)
+    html = re.sub(r'(href|src|poster|data-img)=["\']/media/', rf'\1="{prefix}media/', html)
 
     # Rewrite product detail links (/products/<id>/)
     def _replace_product(match: re.Match) -> str:
@@ -148,16 +148,116 @@ def patch_static_js(js_path: Path, whatsapp_number: str) -> None:
     js_path.write_text(text, encoding='utf-8')
 
 
+def copy_referenced_media(media_root: Path, media_out: Path, rendered_texts: list[str]) -> int:
+    if not media_root.exists():
+        return 0
+    combined = '\n'.join(rendered_texts)
+    found_rel = set(re.findall(r'media/([A-Za-z0-9_./-]+)', combined))
+    copied = 0
+    for rel_str in sorted(found_rel):
+        clean_rel = rel_str.split('?')[0].split('#')[0]
+        src_file = media_root / clean_rel
+        if src_file.is_file():
+            dst_file = media_out / clean_rel
+            dst_file.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src_file, dst_file)
+            copied += 1
+    return copied
+
+
+def write_cpanel_support_files(out_dir: Path, brand_name: str) -> None:
+    htaccess = """DirectoryIndex index.html
+Options -Indexes
+
+<IfModule mod_mime.c>
+  AddType video/mp4 .mp4
+  AddType image/webp .webp
+  AddType image/x-icon .ico
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Resolve extensionless paths (e.g. /about -> about.html) when a matching .html file exists
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType video/mp4 "access plus 30 days"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
+"""
+    (out_dir / '.htaccess').write_text(htaccess, encoding='utf-8')
+
+    robots = "User-agent: *\nAllow: /\n"
+    (out_dir / 'robots.txt').write_text(robots, encoding='utf-8')
+
+    not_found_html = f"""<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="static/assets/aa-plastics-favicon.png" />
+    <title>Page Not Found — {brand_name}</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-[#F2F1EF] text-[#232222] font-sans flex items-center justify-center p-6">
+    <div class="max-w-lg w-full bg-white border border-[#DCD9D4] rounded-2xl p-8 sm:p-10 text-center shadow-sm flex flex-col items-center gap-5">
+      <img src="static/assets/aa-plastics-logo.png" alt="{brand_name}" class="h-14 w-auto object-contain" />
+      <span class="font-mono text-xs uppercase tracking-widest text-[#9C2327]">Error 404</span>
+      <h1 class="font-serif text-3xl sm:text-4xl text-[#232222]">Page Not Found</h1>
+      <p class="text-sm text-[#5C5957] leading-relaxed">
+        The page you requested could not be found. Browse our home page or inspect our full PET &amp; HDPE bottle catalog.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a href="index.html" class="px-6 py-3 rounded-full bg-[#9C2327] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#7A1A1D] transition-colors">
+          Back to Home
+        </a>
+        <a href="products.html" class="px-6 py-3 rounded-full border border-[#DCD9D4] text-[#232222] text-xs font-semibold uppercase tracking-wider hover:border-[#232222] transition-colors">
+          View Products
+        </a>
+      </div>
+    </div>
+  </body>
+</html>
+"""
+    (out_dir / '404.html').write_text(not_found_html, encoding='utf-8')
+
+    favicon_src = out_dir / 'static' / 'assets' / 'aa-plastics-favicon.png'
+    favicon_dst = out_dir / 'favicon.ico'
+    if favicon_src.exists():
+        try:
+            from PIL import Image
+            with Image.open(favicon_src) as im:
+                im.save(favicon_dst, format='ICO', sizes=[(32, 32), (16, 16)])
+        except Exception:
+            shutil.copy2(favicon_src, favicon_dst)
+
+
 def main() -> None:
     if OUT_DIR.exists():
         shutil.rmtree(OUT_DIR)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Copy all static assets and uploaded media
+    # Copy all static assets
     static_out = OUT_DIR / 'static'
     for static_dir in settings.STATICFILES_DIRS:
         copy_tree_merge(Path(static_dir), static_out)
-    copy_tree_merge(Path(settings.MEDIA_ROOT), OUT_DIR / 'media')
 
     site = SiteSettings.load()
     wa_digits = re.sub(r'\D', '', site.whatsapp_number or '') or '918111863109'
@@ -177,6 +277,7 @@ def main() -> None:
     for p in active_products:
         pages.append((f'/products/{p.url_id}/', OUT_DIR / 'products' / f'{p.url_id}.html', '../'))
 
+    rendered_pages = []
     for url_path, out_file, prefix in pages:
         resp = client.get(url_path)
         if resp.status_code != 200:
@@ -184,6 +285,10 @@ def main() -> None:
         out_file.parent.mkdir(parents=True, exist_ok=True)
         rendered = rewrite_html(resp.content.decode('utf-8'), prefix, product_ids)
         out_file.write_text(rendered, encoding='utf-8')
+        rendered_pages.append(rendered)
+
+    copied_media = copy_referenced_media(Path(settings.MEDIA_ROOT), OUT_DIR / 'media', rendered_pages)
+    write_cpanel_support_files(OUT_DIR, site.brand_name)
 
     if ZIP_PATH.exists():
         ZIP_PATH.unlink()
@@ -194,7 +299,10 @@ def main() -> None:
 
     total_files = sum(1 for p in OUT_DIR.rglob('*') if p.is_file())
     zip_mb = ZIP_PATH.stat().st_size / (1024 * 1024)
-    print(f'Exported {len(pages)} HTML pages and {total_files} total files to {OUT_DIR}')
+    print(
+        f'Exported {len(pages)} HTML pages, {copied_media} referenced media files, '
+        f'and {total_files} total files to {OUT_DIR}'
+    )
     print(f'Created zip package: {ZIP_PATH} ({zip_mb:.2f} MB)')
 
 
