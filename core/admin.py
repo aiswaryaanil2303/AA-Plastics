@@ -234,3 +234,8 @@ class QuoteInquiryAdmin(admin.ModelAdmin):
     list_editable = ('status',)
     search_fields = ('name', 'phone', 'email', 'company_volume')
     readonly_fields = ('created_at',)
+
+
+admin.site.site_header = 'A.A. Plastics Administration'
+admin.site.site_title = 'A.A. Plastics Admin'
+admin.site.index_title = 'Site Database, Catalog & User Management'

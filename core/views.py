@@ -7,7 +7,6 @@ from django.core.validators import validate_email
 from django.http import Http404, JsonResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_GET, require_POST
-from .forms import ProductForm
 from .models import (
     AboutJourneyStep,
     GalleryItem,
@@ -110,8 +109,7 @@ def services(request):
 @require_GET
 def products(request):
     site = _get_site_settings()
-    is_staff = bool(request.user.is_authenticated and request.user.is_staff)
-    all_products = _get_products_for_view(include_inactive=is_staff)
+    all_products = _get_products_for_view(include_inactive=False)
     subcategories = _get_pet_subcategories()
     requested_cat = request.GET.get('category', 'all').strip().lower()
     if requested_cat not in ('all', 'pet', 'hdpe', 'jar'):
@@ -130,8 +128,6 @@ def products(request):
         'initial_category': requested_cat,
         'pet_subcategories': subcategories,
         'initial_subcategory': requested_sub,
-        'is_staff': is_staff,
-        'quick_product_form': ProductForm() if is_staff else None,
     }
     return render(request, 'core/products.html', context)
 
@@ -139,8 +135,7 @@ def products(request):
 @require_GET
 def product_detail(request, product_id):
     site = _get_site_settings()
-    is_staff = bool(request.user.is_authenticated and request.user.is_staff)
-    all_products = _get_products_for_view(include_inactive=is_staff)
+    all_products = _get_products_for_view(include_inactive=False)
     product = next(
         (
             item
@@ -158,7 +153,6 @@ def product_detail(request, product_id):
         'brand': _get_brand_dict(site),
         'product': product,
         'related_products': related_products,
-        'is_staff': is_staff,
     }
     return render(request, 'core/product_detail.html', context)
 

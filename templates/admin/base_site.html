@@ -1,0 +1,392 @@
+{% extends "admin/base.html" %}
+{% load i18n static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | A.A. Plastics Admin{% endblock %}
+
+{% block dark-mode-vars %}{% endblock %}
+
+{% block extrahead %}
+<link rel="icon" type="image/png" href="{% static 'assets/aa-plastics-favicon.png' %}" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+{% endblock %}
+
+{% block extrastyle %}
+<style>
+  :root,
+  html[data-theme="light"],
+  html[data-theme="dark"] {
+    --primary: #9C2327;
+    --secondary: #232222;
+    --accent: #9C2327;
+    --primary-fg: #FFFFFF;
+
+    --body-fg: #232222;
+    --body-bg: #F2F1EF;
+    --body-quiet-color: #5C5957;
+    --body-medium-color: #3D3A38;
+    --body-loud-color: #232222;
+
+    --header-color: #232222;
+    --header-bg: #FFFFFF;
+    --header-link-color: #232222;
+    --breadcrumbs-fg: #5C5957;
+    --breadcrumbs-link-fg: #9C2327;
+    --breadcrumbs-bg: #E9E7E4;
+
+    --link-fg: #9C2327;
+    --link-hover-color: #7A1A1D;
+    --link-selected-fg: #7A1A1D;
+
+    --hairline-color: #DCD9D4;
+    --border-color: #DCD9D4;
+
+    --error-fg: #B91C1C;
+    --message-success-bg: #ECFDF5;
+    --message-warning-bg: #FFFBEB;
+    --message-error-bg: #FEF2F2;
+
+    --darkened-bg: #F9F8F6;
+    --selected-bg: #FCEEEF;
+    --selected-row: #FCEEEF;
+
+    --button-fg: #FFFFFF;
+    --button-bg: #232222;
+    --button-hover-bg: #9C2327;
+    --default-button-bg: #9C2327;
+    --default-button-hover-bg: #7A1A1D;
+    --close-button-bg: #5C5957;
+    --close-button-hover-bg: #232222;
+    --delete-button-bg: #B91C1C;
+    --delete-button-hover-bg: #991B1B;
+
+    --object-tools-fg: #232222;
+    --object-tools-bg: #FFFFFF;
+    --object-tools-hover-bg: #FCEEEF;
+
+    --font-family-primary: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-family-monospace: "IBM Plex Mono", ui-monospace, monospace;
+  }
+
+  body {
+    background: #F2F1EF;
+    color: #232222;
+    font-family: var(--font-family-primary);
+  }
+
+  /* Header matching base_dash.html */
+  #header {
+    background: #FFFFFF;
+    color: #232222;
+    border-bottom: 1px solid #DCD9D4;
+    padding: 12px 28px;
+    min-height: 64px;
+    align-items: center;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  }
+
+  #branding {
+    display: flex;
+    align-items: center;
+  }
+
+  .aa-admin-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .aa-admin-brand img {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .aa-admin-badge {
+    font-family: var(--font-family-monospace);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #9C2327;
+    border-left: 1px solid #DCD9D4;
+    padding-left: 12px;
+  }
+
+  #user-tools {
+    font-family: var(--font-family-monospace);
+    font-size: 12px;
+    color: #5C5957;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+  }
+
+  #user-tools strong {
+    color: #232222;
+    margin-right: 4px;
+  }
+
+  #user-tools a,
+  #logout-form button {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 9999px;
+    border: 1px solid #DCD9D4;
+    background: #FFFFFF;
+    color: #232222;
+    font-family: var(--font-family-monospace);
+    font-size: 11px;
+    font-weight: 500;
+    text-decoration: none;
+    text-transform: none;
+    letter-spacing: 0;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  #user-tools a:hover {
+    border-color: #9C2327;
+    color: #9C2327;
+  }
+
+  #user-tools a.aa-dash-pill {
+    background: #9C2327;
+    border-color: #9C2327;
+    color: #FFFFFF;
+  }
+
+  #user-tools a.aa-dash-pill:hover {
+    background: #7A1A1D;
+    border-color: #7A1A1D;
+    color: #FFFFFF;
+  }
+
+  #logout-form button {
+    background: #232222;
+    border-color: #232222;
+    color: #FFFFFF;
+  }
+
+  #logout-form button:hover {
+    background: #9C2327;
+    border-color: #9C2327;
+  }
+
+  /* Breadcrumbs */
+  div.breadcrumbs {
+    background: #E9E7E4;
+    color: #5C5957;
+    border-bottom: 1px solid #DCD9D4;
+    padding: 10px 28px;
+    font-family: var(--font-family-monospace);
+    font-size: 12px;
+  }
+
+  div.breadcrumbs a {
+    color: #9C2327;
+    font-weight: 500;
+  }
+
+  /* Content Headings */
+  #content h1 {
+    font-family: "DM Serif Display", Georgia, serif;
+    font-weight: 400;
+    font-size: 28px;
+    color: #232222;
+    margin-bottom: 18px;
+  }
+
+  /* Module Cards */
+  .module {
+    background: #FFFFFF;
+    border: 1px solid #DCD9D4;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 22px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+  }
+
+  .module caption,
+  .module h2,
+  .inline-group h2 {
+    background: #232222;
+    color: #FFFFFF;
+    font-family: var(--font-family-monospace);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+  }
+
+  .module caption a.section:link,
+  .module caption a.section:visited {
+    color: #FFFFFF;
+  }
+
+  .dashboard .module table th,
+  .dashboard .module table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid #EFECE8;
+    font-size: 13px;
+  }
+
+  /* Sidebar */
+  #nav-sidebar {
+    background: #FFFFFF;
+    border-right: 1px solid #DCD9D4;
+  }
+
+  #nav-sidebar .current-model {
+    background: #FCEEEF;
+  }
+
+  #nav-filter {
+    border: 1px solid #DCD9D4;
+    border-radius: 10px;
+    background: #F9F8F6;
+    color: #232222;
+  }
+
+  /* Recent Actions */
+  #content-related {
+    background: #FFFFFF;
+    border: 1px solid #DCD9D4;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  #content-related .module {
+    border: none;
+    box-shadow: none;
+    margin-bottom: 0;
+  }
+
+  #content-related h2 {
+    background: #E9E7E4;
+    color: #232222;
+    border-bottom: 1px solid #DCD9D4;
+    padding: 12px 16px;
+  }
+
+  /* Buttons, Pills, Inputs */
+  .button,
+  input[type="submit"],
+  input[type="button"],
+  .submit-row input,
+  a.button {
+    border-radius: 9999px;
+    font-family: var(--font-family-monospace);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 9px 18px;
+  }
+
+  .object-tools a:link,
+  .object-tools a:visited {
+    background: #9C2327;
+    color: #FFFFFF;
+    border-radius: 9999px;
+    padding: 8px 16px;
+    font-family: var(--font-family-monospace);
+    font-size: 11px;
+  }
+
+  .object-tools a:hover {
+    background: #7A1A1D;
+  }
+
+  input[type="text"],
+  input[type="password"],
+  input[type="email"],
+  input[type="url"],
+  input[type="number"],
+  textarea,
+  select,
+  .vTextField {
+    border: 1px solid #DCD9D4;
+    border-radius: 10px;
+    padding: 8px 12px;
+    background: #FFFFFF;
+    color: #232222;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: #9C2327;
+    outline: none;
+  }
+
+  .submit-row {
+    background: #FFFFFF;
+    border: 1px solid #DCD9D4;
+    border-radius: 14px;
+    padding: 14px 18px;
+  }
+
+  /* Admin Login card */
+  body.login {
+    background: #F2F1EF;
+  }
+
+  body.login #container {
+    background: #FFFFFF;
+    border: 1px solid #DCD9D4;
+    border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+  }
+
+  body.login #header {
+    justify-content: center;
+    padding: 18px 20px;
+  }
+
+  body.login .submit-row {
+    border: none;
+    padding: 8px 0 0;
+  }
+
+  @media (max-width: 767px) {
+    #header {
+      padding: 12px 16px;
+    }
+    .aa-admin-badge {
+      display: none;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block branding %}
+<a href="{% url 'admin:index' %}" class="aa-admin-brand">
+  <img src="{% static 'assets/aa-plastics-logo.png' %}" alt="A.A. Plastics" />
+  <span class="aa-admin-badge">Django Admin</span>
+</a>
+{% endblock %}
+
+{% block userlinks %}
+  <a href="{% url 'core:dashboard_overview' %}" class="aa-dash-pill">← CMS Dashboard</a>
+  {% if site_url %}
+    <a href="{{ site_url }}">View Site →</a>
+  {% endif %}
+  {% if user.has_usable_password %}
+    <a href="{% url 'admin:password_change' %}">Change Password</a>
+  {% endif %}
+  <form id="logout-form" method="post" action="{% url 'admin:logout' %}">
+    {% csrf_token %}
+    <button type="submit">Log out</button>
+  </form>
+{% endblock %}
+
+{% block nav-global %}{% endblock %}
