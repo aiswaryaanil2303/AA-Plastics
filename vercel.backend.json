@@ -21,6 +21,10 @@
   ],
   "routes": [
     {
+      "src": "/static/admin/(.*)",
+      "dest": "aaplastics_site/wsgi.py"
+    },
+    {
       "src": "/static/assets/(.*)",
       "dest": "/public/assets/$1"
     },
