@@ -128,9 +128,18 @@ def dashboard_login(request):
 
     error = ''
     if request.method == 'POST':
-        username = request.POST.get('username', '').strip()
+        identifier = request.POST.get('username', '').strip()
         password = request.POST.get('password', '')
-        user = authenticate(request, username=username, password=password)
+        user = authenticate(request, username=identifier, password=password)
+        if user is None and identifier:
+            User = get_user_model()
+            matched = (
+                User.objects.filter(is_staff=True, is_active=True)
+                .filter(Q(username__iexact=identifier) | Q(email__iexact=identifier))
+                .first()
+            )
+            if matched is not None:
+                user = authenticate(request, username=matched.username, password=password)
         if user is not None and user.is_staff:
             login(request, user)
             next_url = request.GET.get('next') or 'core:dashboard_overview'
