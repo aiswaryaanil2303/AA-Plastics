@@ -6,6 +6,7 @@ node_modules
 dist
 design
 staticfiles
+cpanel_public_html
 cpanel_public_html.zip
 AA-Plastics.zip
 public/assets/aistudio

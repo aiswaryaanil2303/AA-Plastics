@@ -1,8 +1,6 @@
 Django>=5.0,<6.0
 Pillow>=10.0.0
-# Optional for persistent cloud Postgres + media on Vercel / serverless:
-# dj-database-url>=2.1.0
-# psycopg[binary]>=3.1.0
-# django-cloudinary-storage>=0.3.0
-# cloudinary>=1.40.0
-
+dj-database-url>=2.1.0
+psycopg[binary]>=3.1.0
+django-cloudinary-storage>=0.3.0
+cloudinary>=1.40.0

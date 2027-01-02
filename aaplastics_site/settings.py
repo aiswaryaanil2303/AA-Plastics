@@ -12,13 +12,22 @@ SECRET_KEY = os.environ.get(
 
 DEBUG = os.environ.get('DJANGO_DEBUG', 'True').lower() in ('1', 'true', 'yes')
 
-ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',')
+ALLOWED_HOSTS = [
+    h.strip() for h in os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1').split(',') if h.strip()
+]
+CSRF_TRUSTED_ORIGINS = [
+    o.strip() for o in os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', '').split(',') if o.strip()
+]
 if os.environ.get('VERCEL'):
-    ALLOWED_HOSTS.append('.vercel.app')
+    ALLOWED_HOSTS.extend(['.vercel.app', 'aaplastics.co.in', '.aaplastics.co.in'])
     vercel_url = os.environ.get('VERCEL_URL')
     if vercel_url:
         ALLOWED_HOSTS.append(vercel_url)
-    CSRF_TRUSTED_ORIGINS = ['https://*.vercel.app']
+    CSRF_TRUSTED_ORIGINS.extend([
+        'https://*.vercel.app',
+        'https://aaplastics.co.in',
+        'https://www.aaplastics.co.in',
+    ])
 
 if os.environ.get('CLOUDINARY_URL'):
     try:
@@ -73,7 +82,7 @@ WSGI_APPLICATION = 'aaplastics_site.wsgi.application'
 ASGI_APPLICATION = 'aaplastics_site.asgi.application'
 
 DB_PATH = BASE_DIR / 'db.sqlite3'
-if os.environ.get('VERCEL'):
+if os.environ.get('VERCEL') and not os.environ.get('DATABASE_URL'):
     tmp_db = Path('/tmp/db.sqlite3')
     if not tmp_db.exists() and DB_PATH.exists():
         shutil.copy2(DB_PATH, tmp_db)
